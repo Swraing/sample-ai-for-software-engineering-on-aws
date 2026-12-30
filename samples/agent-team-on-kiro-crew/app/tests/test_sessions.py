@@ -187,7 +187,7 @@ def test_a_fix_round_continues_the_same_session_and_a_deleted_session_fails_the_
         gw.slot_rows.pop(first.slot)
         for _ in range(sessions.MISSING_POLLS):
             await mgr.poll()
-        assert fix.done and "找不到这个会话" in fix.error
+        assert fix.done and "找不到此工作階段" in fix.error
         gone = await mgr.continue_conversation_async("s-nope", "x", parent_session_key="aidlc-team:r3", cwd="", model=None)
         assert gone.done and gone.error.startswith("conversation_gone")
 
@@ -216,7 +216,7 @@ def test_state_survives_a_reload_and_cleanup_keeps_a_running_run(tmp_path):
 def test_the_orchestrator_picks_the_team_by_keywords_and_says_why():
     pick = routing.route("双十一官方商城大促：挑 20 款家电打折加满减")
     assert pick["team"]["file"] == "team-taoyuan-promo.json" and pick["matched"] == ["双十一", "大促", "满减", "官方商城"]
-    assert "1.1 意图捕获" in pick["team"]["stages"]
+    assert "1.1 意圖擷取" in pick["team"]["stages"]
     fix = routing.route("大促活动页的到手价算错了，帮我修复")
     assert fix["team"]["file"] == "team-bugfix.json" and [o["file"] for o in fix["others"]] == ["team-taoyuan-promo.json"]
     assert routing.route("debug 一下这个 fixture")["team"]["file"] == "team-aidlc.json"  # word boundaries

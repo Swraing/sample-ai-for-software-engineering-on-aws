@@ -28,7 +28,7 @@ def test_each_role_shows_its_task_reply_and_delivered_files(tmp_path):
         mgr = FakeManager()
         run = await finished_run(tmp_path, mgr)
         pm = await outputs.role_output(run, "pm", mgr=mgr, scrub=str)
-        assert pm["title"] == "产品经理" and pm["branch"] == "team/r1006test/pm" and pm["base"] and pm["head"]
+        assert pm["title"] == "產品經理" and pm["branch"] == "team/r1006test/pm" and pm["base"] and pm["head"]
         assert pm["files"] == [{"path": "docs/product/acceptance.md", "added": 2, "removed": 0, "status": "A",
                                 "output": True, "owner": "pm"}]
         [att] = pm["attempts"]

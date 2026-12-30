@@ -127,7 +127,7 @@ def live_card(run: TeamRun, now: float) -> dict[str, Any] | None:
             return None
         waited = (now - float(run.s.get("ended_at") or now)) / 3600
         return {**base, "state": "wait", "col": "运维", "gate": "签字放行", "role": "", "who": "负责人",
-                "hours": round(max(0.0, waited), 2), "focus": "已交付并通过检查，待签字放行", "pr": (run.pr() or {}).get("number")}
+                "hours": round(max(0.0, waited), 2), "focus": "已交付並通過檢查，等待簽核放行", "pr": (run.pr() or {}).get("number")}
     pending = [k for k in run.order if run.lane(k).get("gate") == "pending"]
     if pending:
         key = pending[0]
@@ -135,11 +135,11 @@ def live_card(run: TeamRun, now: float) -> dict[str, Any] | None:
         label = str(role.get("gate_label") or run.title(key))
         since = max([float(e.get("at") or 0) for e in run.events if e.get("kind") == "gate" and e.get("role") == key] or [now])
         if role.get("plan") or role.get("delivery"):
-            focus = "确认分工、验收标准与交付标签"
+            focus = "確認分工、驗收標準與交付標籤"
         elif not role.get("writable"):
-            focus = "独立审查已出结论，待负责人决定"
+            focus = "獨立審查已完成，等待負責人決定"
         else:
-            focus = f"{label}待负责人确认"
+            focus = f"{label}待負責人確認"
         return {**base, "state": "wait", "col": GATE_COL.get(label, PHASE_COL.get(str(role.get("phase") or ""), "运维")),
                 "gate": f"{label}关卡", "role": key, "who": "负责人", "hours": round(max(0.0, now - since) / 3600, 2),
                 "focus": focus}
@@ -202,11 +202,11 @@ def flow(run: TeamRun, events: list[dict[str, Any]], now: float) -> dict[str, An
             decided.append({"at": rel(e["at"]), "role": key, "gate": verb + label, "note": _short(str(e.get("text") or ""))})
             marks.append({"at": rel(e["at"]), "kind": kind, "role": key, "label": verb + label})
         elif kind == "bounce" and src == "tests":
-            marks.append({"at": rel(e["at"]), "kind": "check", "role": key, "label": f"检查不过，退回{title(key)}"})
+            marks.append({"at": rel(e["at"]), "kind": "check", "role": key, "label": f"檢查未通過，退回{title(key)}"})
         elif kind == "bounce" and src in run.roles and not str(e.get("text") or "").startswith("按人的意见") and float(e["at"]) - told > 2:
             marks.append({"at": rel(e["at"]), "kind": "review", "role": key, "label": f"{title(src)}要改，退回{title(key)}"})
         elif kind == "deployed":
-            marks.append({"at": rel(e["at"]), "kind": "deployed", "role": key, "label": "部署到本机"})
+            marks.append({"at": rel(e["at"]), "kind": "deployed", "role": key, "label": "部署到本機"})
     if curated and len(curated) == len(decided):  # an imported run's own wording, at its decisions' moments
         for d, (gate, note) in zip(decided, curated):
             d.update(gate=str(gate), note=str(note))
@@ -237,7 +237,7 @@ def flow(run: TeamRun, events: list[dict[str, Any]], now: float) -> dict[str, An
             continue
         st = next((x for x in reversed(states) if x["t"] <= a + 0.5), states[0] if states else None)
         if st is None:
-            st = {"col": "构思", "phase": "", "label": "建仓库", "roles": []}
+            st = {"col": "构思", "phase": "", "label": "建立儲存庫", "roles": []}
         if agent and agent[-1]["label"] == st["label"] and abs(agent[-1]["to"] - rel(a)) < 1:
             agent[-1]["to"] = rel(b)
             continue
@@ -255,7 +255,7 @@ def flow(run: TeamRun, events: list[dict[str, Any]], now: float) -> dict[str, An
         marks.append({"at": rel(sig["at"]), "kind": "signoff", "role": None, "label": f"{sig.get('by') or ''} 签字放行"})
         pr = run.pr() or {}
         if pr.get("state") == "merged":
-            marks.append({"at": rel(sig["at"]), "kind": "merged", "role": None, "label": f"PR #{pr.get('number')} 合入 main"})
+            marks.append({"at": rel(sig["at"]), "kind": "merged", "role": None, "label": f"PR #{pr.get('number')} 合併至 main"})
     marks.sort(key=lambda m: m["at"])
 
     t = s["tests"]

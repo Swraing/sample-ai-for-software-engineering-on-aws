@@ -109,7 +109,7 @@ def agent_fields(info: Any) -> dict[str, Any]:
     queued = bool(g("queued", False))
     return {
         "id": str(g("id", "") or ""), "done": bool(g("done", False)), "queued": queued,
-        "queued_reason": str(g("queued_reason", "") or "") or ("在排队，等 Kiro Crew 开始这个会话" if queued else "") or None,
+        "queued_reason": str(g("queued_reason", "") or "") or ("正在排隊，等待 Kiro Crew 開始此工作階段" if queued else "") or None,
         "result": str(g("result", "") or ""), "text": str(g("streaming_text", "") or ""), "error": error or None,
         "outcome": "stopped" if stopped else ("failed" if error else "completed"),
         "turns": int(_num(g("turns"))), "tool_count": int(_num(g("tool_count"))), "last_tool": str(g("last_tool", "") or ""),
@@ -141,7 +141,7 @@ class SessionInfo:
         self.sent_at: float | None = None
         self.done = False
         self.queued = True
-        self.queued_reason: str | None = "正在开 Crew 会话"
+        self.queued_reason: str | None = "正在開啟 Crew 工作階段"
         self.result = ""
         self.streaming_text = ""
         self.error: str | None = None
@@ -188,7 +188,7 @@ def _tool_call(m: dict[str, Any], scrub: Callable[[str], str]) -> dict[str, Any]
                 break
     tool = {"shell": "Running", "execute_bash": "Running", "write": "Writing", "fs_write": "Writing", "read": "Reading",
             "fs_read": "Reading", "glob": "Finding", "grep": "Searching", KNOWLEDGE_TOOL: "查知识库",
-            "knowledge_list_sources": "看知识库来源"}.get(name, name[:1].upper() + name[1:])
+            "knowledge_list_sources": "查看知識庫來源"}.get(name, name[:1].upper() + name[1:])
     for word in (tool, name):  # KiroCrew's row text often starts with the tool's own word ("Reading a.md:1")
         if detail.lower().startswith(word.lower() + " "):
             detail = detail[len(word) + 1:]
@@ -235,7 +235,7 @@ class SessionManager:
             if isinstance(d, dict) and str(d.get("id", "")).startswith(PREFIX):
                 info = SessionInfo.from_dict(d)
                 if not info.done and info.queued and not info.slot:  # it was being opened when the app stopped
-                    info.done, info.error = True, "app 重启时这个会话还没开好"
+                    info.done, info.error = True, "應用程式重新啟動時，此工作階段尚未建立"
                 self._infos[info.id] = info
         self._folders = {k: v for k, v in (data.get("folders") or {}).items() if isinstance(v, dict)}
 
@@ -292,18 +292,18 @@ class SessionManager:
         self._infos[info.id] = info
         self._dirty = True
         if root is None or not root.slot:
-            info.done, info.error = True, "conversation_gone: 找不到这个角色的会话"
+            info.done, info.error = True, "conversation_gone: 找不到此角色的工作階段"
             return info
         busy = [i for i in self._infos.values() if i.slot == root.slot and not i.done and i is not info]
         if busy:
-            info.done, info.error = True, "conversation_busy: 这个会话还有一轮没结束"
+            info.done, info.error = True, "conversation_busy: 此工作階段仍有未完成的回合"
             return info
         info.slot, info.title, info.folder, info.cwd, info.model = root.slot, root.title, root.folder, root.cwd, root.model
         info.agent, info.agent_kind = root.agent, root.agent_kind
         try:
             await self._send(info)
         except Exception as exc:  # noqa: BLE001
-            info.done, info.error = True, f"发不出去：{exc}"[:300]
+            info.done, info.error = True, f"無法傳送：{exc}"[:300]
             return info
         info.queued, info.queued_reason, info.started = False, None, self.now()
         return info
@@ -378,7 +378,7 @@ class SessionManager:
             row = await self._create(info, name, folder_id)
             key = str(row.get("key") or row.get("name") or "")
             if not key:
-                raise GatewayError(0, "创建会话没有返回 key", "no_key")
+                raise GatewayError(0, "建立工作階段時未回傳 key", "no_key")
             info.slot = key
             await self.gw.set_project(key, info.cwd)
             await self.gw.trust(key)
@@ -387,7 +387,7 @@ class SessionManager:
         except asyncio.CancelledError:
             raise
         except Exception as exc:  # noqa: BLE001
-            info.done, info.error = True, f"开 Crew 会话失败：{exc}"[:300]
+            info.done, info.error = True, f"無法開啟 Crew 工作階段：{exc}"[:300]
             self.log.warning("aidlc-team: opening a session for %s failed: %s", info.title, exc)
         self._dirty = True
 
@@ -406,7 +406,7 @@ class SessionManager:
                 raise
             info.agent_kind = kind
             return row
-        raise GatewayError(409, f"开不了 {info.agent} 的会话", "agent_choice_unavailable")  # pragma: no cover
+        raise GatewayError(409, f"無法開啟 {info.agent} 的工作階段", "agent_choice_unavailable")  # pragma: no cover
 
     def knowledge_hits(self, agent_id: str | None) -> list[dict[str, Any]]:
         """What the role's session asked the knowledge base (查知识库 calls), oldest first."""
@@ -457,7 +457,7 @@ class SessionManager:
         if row is None:
             info.missing += 1
             if info.missing >= MISSING_POLLS:
-                info.done, info.error = True, "Crew 里找不到这个会话了（被关掉或删除了）"
+                info.done, info.error = True, "Crew 找不到此工作階段（可能已關閉或刪除）"
                 self._dirty = True
             return
         info.missing = 0
@@ -523,9 +523,9 @@ class SessionManager:
             info.result = str(replies[-1].get("content") or "")
             info.streaming_text = "\n\n".join(str(m.get("content") or "") for m in replies)[-20000:]
         elif errors:
-            info.error = (str(errors[-1].get("content") or "") or "KiroCrew 报错")[:300]
+            info.error = (str(errors[-1].get("content") or "") or "KiroCrew 發生錯誤")[:300]
         else:
-            info.error = "这一轮结束了，但没有回复"
+            info.error = "這一輪已結束，但未收到回覆"
         info.done = True
 
     # ---- cleaning up the demo sessions ----------------------------------------------------------------- #

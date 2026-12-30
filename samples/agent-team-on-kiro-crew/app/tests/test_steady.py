@@ -44,7 +44,7 @@ def test_a_send_back_keeps_its_risk_and_an_approval_does_not(tmp_path):
     assert not asyncio.run(run.gate("compliance", "revise", "价保超了", risk=risk))  # 退回 without 打回给谁 is refused…
     assert "risks" not in run.s  # …and notes nothing
 
-    note = "按上线前体检退回。\n打回：后端开发 #1。价保退差超过 30 万要 CFO 审批"
+    note = "按上线前体检退回。\n打回：後端開發 #1。价保退差超过 30 万要 CFO 审批"
     assert asyncio.run(run.gate("compliance", "revise", note, risk=risk))
     (r,) = run.s["risks"]
     assert (r["what"], r["amount"], r["gate"], r["role"], r["at"]) == ("价保退差超过 30 万审批线", 206000.0, "上线", "compliance", NOW)
@@ -53,13 +53,13 @@ def test_a_send_back_keeps_its_risk_and_an_approval_does_not(tmp_path):
 
     board = mod("board").detail(run, mgr=FakeManager(), scrub=str, now=NOW)
     assert board["risks"] == [{"what": "价保退差超过 30 万审批线", "amount": 206000.0, "gate": "上线", "role": "compliance", "at": NOW}]
-    assert next(x for x in board["roles"] if x["key"] == "compliance")["gate_revise_risk"] == {"what": "价保退差超过 30 万审批线", "amount": 206100.0}
+    assert next(x for x in board["roles"] if x["key"] == "compliance")["gate_revise_risk"] == {"what": "價格保護退差額超過 30 萬核准線", "amount": 206100.0}
 
 
 def test_the_promotion_team_presets_the_risk_of_sending_its_release_back():
     t = team_mod.load_team(constants.TEAM_DIR / "team-taoyuan-promo.json")
     roles = {r["key"]: r for r in t["roles"]}
-    assert team_mod.clean_risk(roles["compliance"]["gate_revise_risk"]) == {"what": "价保退差超过 30 万审批线", "amount": 206100.0}
+    assert team_mod.clean_risk(roles["compliance"]["gate_revise_risk"]) == {"what": "價格保護退差額超過 30 萬核准線", "amount": 206100.0}
     bad = {**t, "roles": [{**r, "gate_revise_risk": {"what": "", "amount": "很多"}} if r["key"] == "compliance" else r for r in t["roles"]]}
     with pytest.raises(ValueError, match="gate_revise_risk"):
         team_mod.check_team(bad)
@@ -74,7 +74,7 @@ def test_a_signed_run_brings_what_it_caught_and_its_risks_to_the_cto_view(tmp_pa
     events = [
         {"seq": 1, "at": t0 + 300, "kind": "bounce", "role": "backend1", "from": "tests", "text": "AC-5 失败，打回后端开发 #1"},
         {"seq": 2, "at": t0 + 590, "kind": "gate", "role": "compliance", "from": None, "text": "上线关卡：等人批准"},
-        {"seq": 3, "at": t0 + 600, "kind": "bounce", "role": "compliance", "from": "person", "text": "人在上线关卡退回：打回：后端开发 #1"},
+        {"seq": 3, "at": t0 + 600, "kind": "bounce", "role": "compliance", "from": "person", "text": "人在上线关卡退回：打回：後端開發 #1"},
         {"seq": 4, "at": t0 + 601, "kind": "bounce", "role": "backend1", "from": "compliance", "text": "按人的意见打回后端开发 #1"},
     ]
     (item,) = [i for i in cto.build({run.rid: run}, NOW, events_of=lambda r: events, history={

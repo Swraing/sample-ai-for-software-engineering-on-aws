@@ -319,7 +319,7 @@ class Service:
         if (decision == "revise" and pending and not spec.get("writable")
                 and not team_mod.review_targets(note, run.team["roles"])
                 and not team_mod.review_targets(run.overrule_review(role), run.team["roles"])):
-            raise AppError("退回時請註明要退給誰，例如「打回：前端开发 #2」", "no_target")
+            raise AppError("退回時請註明要退給誰，例如「打回：前端開發 #2」", "no_target")
         if not await run.gate(role, decision, note, delivery, answers, risk if decision == "revise" else None):
             raise AppError("這個角色目前無須人工核准", "not_gated", 409)
         return {"ok": True, "run": run.rid, "role": role, "decision": decision, "status": run.s["status"]}

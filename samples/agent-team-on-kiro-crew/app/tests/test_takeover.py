@@ -45,8 +45,8 @@ def test_a_review_names_who_fixes_what():
     assert targets("DONE: 要改\n打回：backend、安卓\n（归运维）", roles) == ["backend", "mobile"]  # its own line wins
     assert targets("要改：没说归谁", roles) == [] and targets("（归评审）", roles) == []  # the reviewer writes nothing
     # one 打回 line per role, as list items (r10135470: the second one alone was read, then neither)
-    review = ("DONE: 要改：后端用转义绕过检查\n\n### F-1\n- 怎么改：…\n- 打回：测试（改 `tests/ac-server-password.test.js:165` 的正则）\n"
-              "- 打回：后端（删掉 `sendCheck` 的转义）\n")
+    review = ("DONE: 要改：后端用转义绕过检查\n\n### F-1\n- 怎么改：…\n- 打回：測試（改 `tests/ac-server-password.test.js:165` 的正则）\n"
+              "- 打回：後端（删掉 `sendCheck` 的转义）\n")
     assert targets(review, roles) == ["tester", "backend"]
     assert targets("1. 打回：网页\n2. **打回**：后端", roles) == ["backend", "frontend"]
 
@@ -88,7 +88,7 @@ def test_a_review_that_says_change_it_goes_back_to_the_named_roles_and_is_looked
     assert fix["kind"] == "review" and fix["via"] == "continue" and "邮箱没校验（归后端）" in fix["task"]
     assert any(e["kind"] == "bounce" and e["text"] == "審查要求修改，退回后端（第 1 輪審查）" for e in run.events)
     assert "这是第 2 轮评审" in reviews[1] and "邮箱没校验" in reviews[1]  # the reviewer checks its own list again
-    assert [e["text"] for e in run.events if e["kind"] == "run"][-1] == "运行完成：审查说可以交付"
+    assert [e["text"] for e in run.events if e["kind"] == "run"][-1] == "執行完成：審查判定可以交付"
 
 
 def test_after_its_rounds_a_review_that_still_says_change_it_goes_to_a_person(tmp_path):

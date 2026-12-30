@@ -36,7 +36,7 @@ def test_the_labels_are_the_team_defaults_until_the_planner_proposes_and_a_perso
                                                    "line": "电商", "why": "官方商城的大促活动页"}, ensure_ascii=False))
     run._read_delivery("product", rel)
     assert run.delivery() == {"name": "双十一家电大促活动页", "kind": "新功能", "size": "大", "line": "电商", "why": "官方商城的大促活动页"}
-    assert "产品经理提议交付标签：新功能 · 大 · 电商（双十一家电大促活动页）" in kinds(run, "plan")
+    assert "產品經理提議交付標籤：新功能 · 大 · 电商（双十一家电大促活动页）" in kinds(run, "plan")
 
     run.lane("product")["gate"] = "pending"
     assert asyncio.run(run.gate("product", "approve", "批准。", {"size": "中", "kind": "新应用", "line": "外星"}))
@@ -187,9 +187,9 @@ def test_runs_not_signed_off_are_cards_that_open_the_run(tmp_path):
     assert set(cards) == {"r1020gate", "r1020plan", "r1020work", "r1020done"}
     gate = cards["r1020gate"]
     assert (gate["state"], gate["col"], gate["gate"], gate["role"], gate["hours"]) == ("wait", "运维", "上线关卡", "compliance", 0.5)
-    assert gate["focus"] == "独立审查已出结论，待负责人决定" and gate["live"] and gate["t"] == "双十一官方商城大促"
+    assert gate["focus"] == "獨立審查已完成，等待負責人決定" and gate["live"] and gate["t"] == "双十一官方商城大促"
     assert (cards["r1020plan"]["col"], cards["r1020plan"]["gate"]) == ("启动", "需求关卡")
-    assert "交付标签" in cards["r1020plan"]["focus"]
+    assert "交付標籤" in cards["r1020plan"]["focus"]
     assert (cards["r1020work"]["state"], cards["r1020work"]["col"], cards["r1020work"]["members"]) == ("agent", "构建", 2)
     assert (cards["r1020done"]["gate"], cards["r1020done"]["col"], cards["r1020done"]["hours"]) == ("签字放行", "运维", 2.0)
 
@@ -223,7 +223,7 @@ def test_the_value_stream_of_a_run_says_where_its_time_went_and_what_happened(tm
                    (701.0, 800.0, "agent", "构建", "返工", None), (800.0, 900.0, "person", "运维", "等人批准 · 上线关卡", "批准"),
                    (901.0, 960.0, "agent", "运维", "运维", None), (960.0, 1500.0, "person", "运维", "签字放行", None)]
     assert f["segments"][2]["roles"] == ["backend1", "tester"] and f["segments"][2]["phase"] == "construction"
-    assert [m["key"] for m in f["team"]] == run.order and f["team"][0] == {"key": "product", "title": "产品经理", "icon": run.roles["product"].get("icon") or "product", "skipped": False, "credits": 0}
+    assert [m["key"] for m in f["team"]] == run.order and f["team"][0] == {"key": "product", "title": "產品經理", "icon": run.roles["product"].get("icon") or "product", "skipped": False, "credits": 0}
     assert [m["kind"] for m in f["marks"]] == ["gate", "approved", "gate", "bounce", "check", "gate", "approved", "deployed"]
     assert f["sent_back"] == {"person": 1, "review": 0, "checks": 1} and f["rework"] == 1 and f["gates"] == 3
     assert (f["agent_s"], f["person_s"]) == (457.0, 1040.0) and f["end"] == 960.0

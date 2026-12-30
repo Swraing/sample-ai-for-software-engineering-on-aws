@@ -1153,7 +1153,7 @@ class TeamRun:
             self.emit("plan", f"{self.title(key)}没有提出交付标签（{rel}），按团队配置：{delivery_mod.label(self.delivery())}", role=key)
             return
         self.s["delivery_proposed"] = delivery_mod.clean(data, self._delivery_defaults())
-        self.emit("plan", f"{self.title(key)}提议交付标签：{delivery_mod.label(self.s['delivery_proposed'])}", role=key,
+        self.emit("plan", f"{self.title(key)}提議交付標籤：{delivery_mod.label(self.s['delivery_proposed'])}", role=key,
                   data={"delivery": self.s["delivery_proposed"]})
 
     def _read_questions(self, key: str, rel: str) -> None:
