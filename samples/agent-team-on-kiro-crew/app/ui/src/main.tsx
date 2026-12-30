@@ -57,7 +57,7 @@ interface Effects {
 
 /** 填入预设意见: the note the team file suggests for a gate (by its label); the person can still write their own. */
 const GATE_PRESETS: Record<string, string> = {
-  方案: '批准。补充一条：库存少于 5 件时，列表和详情页的商品显示「仅剩 N 件」。',
+  方案: '核准。補充一條：庫存少於 5 件時，清單和詳情頁的商品顯示「僅剩 N 件」。',
 }
 
 const NO_EFFECTS: Effects = { run: null, flips: {}, flashes: {}, bumps: {}, merges: new Set(), fresh: new Set(), announce: '' }
@@ -339,7 +339,7 @@ export function TeamPage({ pollMs = POLL_MS, entry, onCto, onItem, onRun, onBack
     setCleanupMsg('正在清理…')
     try {
       const r = await api.post<{ sessions: number; folders: number }>(paths.cleanup(), {})
-      setCleanupMsg(`清理了 ${r.sessions} 个已结束的会话，收起了 ${r.folders} 个空文件夹`)
+      setCleanupMsg(`清理了 ${r.sessions} 個已結束的工作階段，收合了 ${r.folders} 個空資料夾`)
     } catch (e) {
       setCleanupMsg(errorText(e))
     }
@@ -391,16 +391,16 @@ export function TeamPage({ pollMs = POLL_MS, entry, onCto, onItem, onRun, onBack
         {!projection && folderOpen && run && <FolderPanel api={api} run={run.id} folder={run.folder} onClose={() => setFolderOpen(false)} />}
         {retryErr && (
           <div className="kt-banner is-error" role="alert">
-            重试没成：{retryErr}
+            重試沒成：{retryErr}
           </div>
         )}
         {error && (
           <div className="kt-banner" role="status">
-            {missing ? '后端还没有看板接口（GET /board 回 404）' : `看板刷新失败：${error}`}
-            {board ? '，显示的是上一次拿到的数据' : ''}
+            {missing ? '後端還沒有看板介面（GET /board 回 404）' : `看板重新整理失敗：${error}`}
+            {board ? '，顯示的是上一次拿到的資料' : ''}
           </div>
         )}
-        {!board && loading && <p className="kt-loading">正在连接看板…</p>}
+        {!board && loading && <p className="kt-loading">正在連線看板…</p>}
         {!projection && !inReplay && startOpen && run && <StartForm onStart={start} preview={preview} models={models} onCancel={() => setStartOpen(false)} />}
         {!projection && !inReplay && stopAsk && run && <StopConfirm run={run} onConfirm={stop} onCancel={() => setStopAsk(false)} />}
         {gateAsk && run && <GateDialog key={`${gateAsk.role}-${gateAsk.decision}-${gateLane?.talk.length ?? 0}`} label={gateLane?.gate_label || gateLane?.title || gateAsk.role} who={gateLane?.title} questions={gateLane?.questions} talk={gateLane?.talk} outputs={gateDocs.length > 1 ? gateDocs : []} decision={gateAsk.decision} preset={gateAsk.decision === 'discuss' ? undefined : (gateAsk.decision === 'revise' ? gateLane?.gate_revise_preset : gateLane?.gate_preset) || GATE_PRESETS[gateLane?.gate_label || '']} presetRisk={gateAsk.decision === 'revise' ? gateLane?.gate_revise_risk : undefined} split={gateLane && gateLane.writable.length === 0 ? undefined : run.roles.filter((l) => l.key !== gateAsk.role && l.status !== 'skipped' && !(l.key in run.plan_skip)).map((l) => ({ key: l.key, title: l.title, icon: l.icon, assignment: l.assignment }))} skips={gateLane && gateLane.writable.length > 0 ? Object.entries(run.plan_skip).map(([k, why]) => ({ key: k, title: run.roles.find((l) => l.key === k)?.title ?? k, why })) : undefined} overrule={gateLane?.overrule} delivery={gateLane?.delivery_gate && gateAsk.decision === 'approve' ? run.delivery : undefined} report={gateLane && gateLane.writable.length === 0 ? gateLane.summary || '' : undefined} onReport={gateLane && gateLane.writable.length === 0 ? () => openOutputs(gateLane.key) : undefined} onConfirm={gate} onCancel={() => setGateAsk(null)} />}
@@ -420,7 +420,7 @@ export function TeamPage({ pollMs = POLL_MS, entry, onCto, onItem, onRun, onBack
                 {!projection && <Conveyor run={run} fresh={fx.merges} focus={focus} onRole={onRole} />}
                 <Lanes run={run} focus={focus} phase={phase} follow={followKey} bumps={fx.bumps} onRole={onRole} reducedMotion={reducedMotion} projection={projection} onOutputs={openOutputs} onRetry={projection || inReplay || run.imported ? undefined : (k) => void retry(k)} />
               </div>
-              <aside className="kt-side" aria-label="测试和事件">
+              <aside className="kt-side" aria-label="測試和事件">
                 <TestWall tests={run.tests} roles={run.roles} focus={focus} onRole={onRole} flips={fx.flips} />
                 <EventFeed run={run} focus={focus} onRole={onRole} fresh={fx.fresh} milestones={projection} />
               </aside>
@@ -443,7 +443,7 @@ function momentAt(run: RunDetail, rp: { id: string | null; t: number }, at: { ph
   return lanes.length ? Math.max(0, Math.round(Math.min(...lanes.map((l) => l.started_at as number)) - run.started_at)) : undefined
 }
 
-const FOCUS_NAME: Record<string, string> = { signoff: '签字单', tests: '测试墙', cost: '指标', lanes: '各成员泳道' }
+const FOCUS_NAME: Record<string, string> = { signoff: '簽核單', tests: '測試牆', cost: '指標', lanes: '各成員泳道' }
 
 /** Where the board is when another view opened it: CTO 视图 › the delivery › 团队看板 · its phase or gate · the replay's
  * moment; why this run when the newest 实测 stood in; and ← 返回 to the view it came from. */
@@ -454,25 +454,25 @@ function WhereBar({ run, entry, phase, focus, replayAt, playing, onCto, onItem, 
   const lane = focus ? run.roles.find((l) => l.key === focus) : undefined
   const ph = phase ? PHASES.find((x) => x.key === phase) : undefined
   const parts = [
-    ph ? `${ph.title}阶段` : '',
-    lane ? (lane.gate_label ? `${lane.gate_label}关卡` : lane.title) : '',
+    ph ? `${ph.title}階段` : '',
+    lane ? (lane.gate_label ? `${lane.gate_label}關卡` : lane.title) : '',
     entry.focus ? FOCUS_NAME[entry.focus] : '',
-    replayAt !== null ? `回放 ${fmtClock(replayAt)}${playing ? '' : '（暂停）'}` : '',
+    replayAt !== null ? `重播 ${fmtClock(replayAt)}${playing ? '' : '（暫停）'}` : '',
   ].filter(Boolean)
   const why = entry.pick !== 'latest' ? ''
-    : entry.phase ? `此刻没有运行在「${ph?.title ?? entry.phase}」这一列，这里打开的是最近一次实测。`
-      : entry.gate ? '此刻没有运行停在人的关卡上，这里打开的是最近一次实测的第一个关卡。'
-        : '此刻没有 agent 在做的运行，这里回放的是最近一次实测。'
+    : entry.phase ? `此刻沒有執行在「${ph?.title ?? entry.phase}」這一列，這裡開啟的是最近一次實測。`
+      : entry.gate ? '此刻沒有執行停在人的關卡上，這裡開啟的是最近一次實測的第一個關卡。'
+        : '此刻沒有 agent 在做的執行，這裡重播的是最近一次實測。'
   return (
     <nav className="kit-crumb kt-where" aria-label="位置" data-testid="kt-where">
-      {onCto ? <button type="button" onClick={onCto}>CTO 视图</button> : <span>CTO 视图</span>}
+      {onCto ? <button type="button" onClick={onCto}>CTO 檢視</button> : <span>CTO 檢視</span>}
       <span aria-hidden="true">›</span>
-      {onItem ? <button type="button" onClick={onItem} title="这次交付的交付详情">{run.delivery?.name || run.title}</button> : <span>{run.delivery?.name || run.title}</span>}
+      {onItem ? <button type="button" onClick={onItem} title="這次交付的交付詳情">{run.delivery?.name || run.title}</button> : <span>{run.delivery?.name || run.title}</span>}
       <span aria-hidden="true">›</span>
-      <b>团队看板{parts.length ? ` · ${parts.join(' · ')}` : ''}</b>
+      <b>團隊看板{parts.length ? ` · ${parts.join(' · ')}` : ''}</b>
       {why && <span className="kt-where-why">{why}</span>}
       <span className="kt-grow" />
-      {onBack && <button type="button" className="kt-btn" onClick={onBack}>← 返回{entry.from === 'item' ? '交付详情' : ' CTO 视图'}</button>}
+      {onBack && <button type="button" className="kt-btn" onClick={onBack}>← 返回{entry.from === 'item' ? '交付詳情' : ' CTO 檢視'}</button>}
     </nav>
   )
 }
@@ -483,8 +483,8 @@ function PhaseBar({ run, phase, onClear, onItem }: { run: RunDetail; phase: stri
   const n = run.roles.filter((l) => l.status !== 'skipped' && phaseOfLane(l.phase) === phase).length
   return (
     <div className="kt-focuschip" role="status" data-testid="kt-phasebar">
-      {p ? `${p.n} ${p.title}` : phase} · {n} 个角色
-      {onItem && <button type="button" className="kt-chip-link" onClick={onItem}>这次交付的价值流 ↗</button>}
+      {p ? `${p.n} ${p.title}` : phase} · {n} 個角色
+      {onItem && <button type="button" className="kt-chip-link" onClick={onItem}>這次交付的價值流程 ↗</button>}
       <button type="button" onClick={onClear} aria-label="看全部" title="看全部（Esc）">
         ✕
       </button>
@@ -498,7 +498,7 @@ function FocusBar({ run, focus, onClear, onItem }: { run: RunDetail; focus: stri
   return (
     <div className="kt-focuschip" role="status" data-testid="kt-focusbar">
       <RoleIcon role={lane.icon || lane.key} size={14} /> {lane.title}
-      {onItem && <button type="button" className="kt-chip-link" onClick={onItem}>这次交付的价值流 ↗</button>}
+      {onItem && <button type="button" className="kt-chip-link" onClick={onItem}>這次交付的價值流程 ↗</button>}
       <button type="button" onClick={onClear} aria-label="看全部" title="看全部（Esc）">
         ✕
       </button>

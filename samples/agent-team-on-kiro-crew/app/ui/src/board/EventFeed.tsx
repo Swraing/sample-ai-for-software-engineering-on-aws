@@ -41,11 +41,11 @@ export function EventFeed({ run, focus, onRole, fresh, milestones = false }: Eve
         )}
         <label className="kt-check">
           <input type="checkbox" checked={tools} onChange={(e) => setTools(e.target.checked)} />
-          工具调用
+          工具呼叫
         </label>
       </header>
       <ol className="kt-feed-list">
-        {shown.length === 0 && <li className="kt-dim kt-feed-empty">{focus ? '这个角色还没有事件' : '还没有事件'}</li>}
+        {shown.length === 0 && <li className="kt-dim kt-feed-empty">{focus ? '這個角色還沒有事件' : '還沒有事件'}</li>}
         {shown.map((e) => {
           const meta = EVENT_META[e.kind] ?? { icon: '•', label: e.kind, tone: 'idle' }
           return (

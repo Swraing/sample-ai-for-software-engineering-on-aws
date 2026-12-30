@@ -27,10 +27,10 @@ describe('V3：知识库、适用规范、签字单', () => {
     render(<TeamPage pollMs={60_000} />)
     const kb = await screen.findByTestId('kt-kb')
     expect(within(kb).getByText(/《年会抽奖规则》/)).toBeTruthy()
-    expect(within(kb).getByText(/数据《员工花名册》/)).toBeTruthy()
-    expect(within(kb).getByText('查知识库「年会抽奖规则 RULE-1」')).toBeTruthy()
-    expect(within(kb).getByText('读数据 employees.json')).toBeTruthy()
-    expect(within(kb).getByText(/9 份文档 · 已同步/)).toBeTruthy()
+    expect(within(kb).getByText(/資料《员工花名册》/)).toBeTruthy()
+    expect(within(kb).getByText('查知識庫「年会抽奖规则 RULE-1」')).toBeTruthy()
+    expect(within(kb).getByText('讀資料 employees.json')).toBeTruthy()
+    expect(within(kb).getByText(/9 份文件 · 已同步/)).toBeTruthy()
     expect(screen.queryByTestId('kt-sign')).toBeNull() // still running: nothing to sign yet
   })
 
@@ -46,11 +46,11 @@ describe('V3：知识库、适用规范、签字单', () => {
     })
     render(<TeamPage pollMs={60_000} />)
     const card = await screen.findByTestId('kt-sign')
-    expect(within(card).getByText('发布前由负责人确认')).toBeTruthy()
-    await user.type(within(card).getByLabelText('签字人'), '研发负责人')
-    await user.click(within(card).getByRole('button', { name: '签字放行' }))
+    expect(within(card).getByText('發布前由負責人確認')).toBeTruthy()
+    await user.type(within(card).getByLabelText('簽核人'), '研发负责人')
+    await user.click(within(card).getByRole('button', { name: '簽核放行' }))
     expect(apiCalls.filter((c) => c.method === 'POST' && c.path.endsWith('/signoff')).map((c) => c.body)).toEqual([{ by: '研发负责人', note: '' }])
-    expect(await within(await screen.findByTestId('kt-sign')).findByText(/签字放行/)).toBeTruthy()
+    expect(await within(await screen.findByTestId('kt-sign')).findByText(/簽核放行/)).toBeTruthy()
   })
 })
 
@@ -64,7 +64,7 @@ describe('谁这次不参与、什么能签字', () => {
     render(<TeamPage pollMs={60_000} />)
     const card = await screen.findByTestId('kt-sign')
     expect(within(card).getByTestId('kt-sign-blocked')).toHaveTextContent('运行失败了，没有交付')
-    expect(within(card).queryByLabelText('签字人')).toBeNull()
+    expect(within(card).queryByLabelText('簽核人')).toBeNull()
   })
 
   test('a member sitting the run out has no node or lane of its own, and the board says why', async () => {
@@ -74,7 +74,7 @@ describe('谁这次不参与、什么能签字', () => {
     designer.summary = '未入职'
     setApiRoutes({ [`GET ${API}/board*`]: () => b })
     const { container } = render(<TeamPage pollMs={60_000} />)
-    expect(await screen.findByTestId('kt-lanes-out')).toHaveTextContent('这次不参与：UI 设计（未入职）')
+    expect(await screen.findByTestId('kt-lanes-out')).toHaveTextContent('這次不參與：UI 设计（未入职）')
     expect(container.querySelector('.kt-nodes [data-role="designer"]')).toBeNull()
     expect(container.querySelector('.kt-nodes [data-role="backend"]')).not.toBeNull()
   })
@@ -102,7 +102,7 @@ describe('谁这次不参与、什么能签字', () => {
     render(<TeamPage pollMs={60_000} />)
     const card = await screen.findByTestId('kt-sign')
     const items = within(card).getAllByRole('listitem').map((li) => li.textContent)
-    expect(items.slice(0, 3)).toEqual(['批准需求：补充一条：每人限购 2 台', '在上线关卡退回：电视改 9 折', '批准上线：价保退差按 28 万预留'])
+    expect(items.slice(0, 3)).toEqual(['核准需求：补充一条：每人限购 2 台', '在上线关卡退回：电视改 9 折', '核准上线：价保退差按 28 万预留'])
   })
 
   test('an overruled review is one of the decisions people made, on the sign-off card', async () => {
@@ -113,7 +113,7 @@ describe('谁这次不参与、什么能签字', () => {
     setApiRoutes({ [`GET ${API}/board*`]: () => clone(b) })
     render(<TeamPage pollMs={60_000} />)
     const card = await screen.findByTestId('kt-sign')
-    expect(within(card).getByTestId('kt-sign-overruled')).toHaveTextContent('推翻审查结论，批准上线：风险我担，活动后财务复核')
+    expect(within(card).getByTestId('kt-sign-overruled')).toHaveTextContent('推翻審查結論，核准上线：风险我担，活动后财务复核')
   })
 })
 
@@ -137,9 +137,9 @@ describe('V3：阶段、悬停卡片、合规关卡', () => {
     await screen.findByTestId('kt-orch')
     const titles = [...container.querySelectorAll('.kt-phase-title')].map((t) => t.textContent ?? '')
     expect(titles[0]).toMatch(/^0 初始化/)
-    expect(titles.some((t) => t.startsWith('1–2 构思 · 启动'))).toBe(true)
+    expect(titles.some((t) => t.startsWith('1–2 構思 · 啟動'))).toBe(true)
     expect(titles.some((t) => t.includes('评审关卡'))).toBe(false)
-    expect(titles.some((t) => t.startsWith('3 构建'))).toBe(true)
+    expect(titles.some((t) => t.startsWith('3 建置'))).toBe(true)
   })
 
   test('resting the pointer on a member shows what it did, with 看产出 and its session', async () => {
@@ -149,9 +149,9 @@ describe('V3：阶段、悬停卡片、合规关卡', () => {
     await screen.findByTestId('kt-orch')
     await user.hover(container.querySelector('.kt-node[data-role="backend"]')!)
     const card = await screen.findByTestId('kt-ncard', {}, { timeout: 2000 })
-    expect(within(card).getByRole('button', { name: '看产出' })).toBeTruthy()
-    expect(within(card).getByRole('button', { name: '在 Crew 里打开会话' })).toBeTruthy()
-    expect(within(card).getByText(/负责的检查/)).toBeTruthy()
+    expect(within(card).getByRole('button', { name: '看產出' })).toBeTruthy()
+    expect(within(card).getByRole('button', { name: '在 Crew 裡開啟工作階段' })).toBeTruthy()
+    expect(within(card).getByText(/負責的檢查/)).toBeTruthy()
   })
 })
 
@@ -177,7 +177,7 @@ test('the roster lists the whole company team: the picked in green, the rest gre
   setApiRoutes({ [`GET ${API}/board*`]: () => clone(b) })
   const { container } = render(<TeamPage pollMs={60_000} />)
   const roster = await screen.findByTestId('kt-roster')
-  expect(within(roster).getByText(`团队 ${roles.length + 2} 人 · 这次 ${roles.length} 位`)).toBeTruthy()
+  expect(within(roster).getByText(`團隊 ${roles.length + 2} 人 · 這次 ${roles.length} 位`)).toBeTruthy()
   const bench = [...roster.querySelectorAll('[data-state="bench"] > text')].map((t) => t.textContent)
   expect(bench).toEqual(['后端开发 #2', '合规审查'])
   expect(roster.querySelectorAll('.kt-roster-item').length).toBe(roles.length + 2)
@@ -196,8 +196,8 @@ test('a run imported from another Mac says so and offers nothing that needs its 
   b.run!.imported = { from: '另一台 Mac' }
   setApiRoutes({ [`GET ${API}/board*`]: () => clone(b) })
   render(<TeamPage pollMs={60_000} />)
-  expect(await screen.findByText('导入 · 另一台 Mac')).toBeTruthy()
-  expect(screen.queryByRole('button', { name: '📁 文件夹' })).toBeNull()
-  expect(screen.queryByRole('button', { name: /重试失败的/ })).toBeNull()
-  expect(screen.getByRole('button', { name: '▶ 回放' })).toBeTruthy()
+  expect(await screen.findByText('匯入 · 另一台 Mac')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: '📁 資料夾' })).toBeNull()
+  expect(screen.queryByRole('button', { name: /重試失敗的/ })).toBeNull()
+  expect(screen.getByRole('button', { name: '▶ 重播' })).toBeTruthy()
 })

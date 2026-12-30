@@ -80,12 +80,12 @@ export function Mini({ label, height, children }: { label: string; height: numbe
   )
 }
 
-/** 更多: 前 12 周 and 近 12 周 as stacked bars on one scale, segments by type, each bar's count at its end. */
+/** 更多: 前 12 週 and 近 12 週 as stacked bars on one scale, segments by type, each bar's count at its end. */
 export function MiniMore({ m }: { m: Metrics }) {
   const bh = 22, gap = 14, H = 2 * bh + gap + 4, L = 64, R = 70
-  const rows: [string, typeof m.agent][] = [['前 12 周', m.before], ['近 12 周', m.agent]]
+  const rows: [string, typeof m.agent][] = [['前 12 週', m.before], ['近 12 週', m.agent]]
   return (
-    <Mini label={`交付量：前 12 周 ${m.before.length} 项，近 12 周 ${m.agent.length} 项`} height={H}>
+    <Mini label={`交付量：前 12 週 ${m.before.length} 項，近 12 週 ${m.agent.length} 項`} height={H}>
       {(W, onTip) => {
         const max = Math.max(m.before.length, m.agent.length, 1), pw = Math.max(10, W - L - R)
         return rows.map(([lab, arr], r) => {
@@ -103,8 +103,8 @@ export function MiniMore({ m }: { m: Metrics }) {
             <g key={lab}>
               <text x={0} y={y0 + bh / 2 + 4} className={now ? 'is-strong' : undefined}>{lab}</text>
               {marks}
-              <text x={end + 8} y={y0 + bh / 2 + 4} className={now ? 'is-strong' : undefined}>{fmt(arr.length)} 项</text>
-              <Hit x={L - 4} y={y0 - 3} w={end - L + 8} h={bh + 6} onTip={onTip} rows={[[fmt(arr.length), `${lab} 合计`], ...KINDS.map((k) => [fmt(m.count(arr, k)), KIND[k], KIND_VAR[k]] as TipRow)]} />
+              <text x={end + 8} y={y0 + bh / 2 + 4} className={now ? 'is-strong' : undefined}>{fmt(arr.length)} 項</text>
+              <Hit x={L - 4} y={y0 - 3} w={end - L + 8} h={bh + 6} onTip={onTip} rows={[[fmt(arr.length), `${lab} 合計`], ...KINDS.map((k) => [fmt(m.count(arr, k)), KIND[k], KIND_VAR[k]] as TipRow)]} />
             </g>
           )
         })
@@ -119,7 +119,7 @@ export function MiniFast({ m, base, onPick }: { m: Metrics; base: Record<Size, n
   const rows = ([['大型', 'L'], ['中型', 'M'], ['小型', 'S']] as [string, Size][]).map(([lab, s]) => [lab, base[s], m.cycle(s)] as [string, number, number])
   const rh = 26, H = rows.length * rh, L = 40, R = 104
   return (
-    <Mini label={'交付周期，以前与现在：' + rows.map(([l, b, a]) => `${l} ${day1(b)} 天 → ${day1(a)} 天`).join('，')} height={H}>
+    <Mini label={'交付週期，以前與現在：' + rows.map(([l, b, a]) => `${l} ${day1(b)} 天 → ${day1(a)} 天`).join('，')} height={H}>
       {(W, onTip) => {
         const max = Math.max(...rows.map(([, b, a]) => Math.max(b, a)), 1), pw = Math.max(10, W - L - R)
         const x = (v: number) => L + (v / max) * pw
@@ -137,8 +137,8 @@ export function MiniFast({ m, base, onPick }: { m: Metrics; base: Record<Size, n
                   <text x={W} y={cy + 4} textAnchor="end">
                     {day1(b)} → <tspan style={{ fill: 'var(--text-strong)', fontWeight: 600 }}>{day1(a)} 天</tspan>
                   </text>
-                  <Hit x={0} y={cy - rh / 2 + 1} w={W} h={rh - 2} onTip={onTip} rows={[[`${day1(b)} 天`, '以前', 'var(--deemph)'], [`${day1(a)} 天`, '现在', 'var(--s4)'], [b ? `${Math.round((1 - a / b) * 100)}%` : '—', '缩短'], ...(onPick ? [['点击', '看这一规模的交付'] as TipRow] : [])]}
-                    onPick={onPick ? () => onPick(sizes[r]) : undefined} label={`${lab}：看这一规模的交付`} />
+                  <Hit x={0} y={cy - rh / 2 + 1} w={W} h={rh - 2} onTip={onTip} rows={[[`${day1(b)} 天`, '以前', 'var(--deemph)'], [`${day1(a)} 天`, '現在', 'var(--s4)'], [b ? `${Math.round((1 - a / b) * 100)}%` : '—', '縮短'], ...(onPick ? [['點選', '看這一規模的交付'] as TipRow] : [])]}
+                    onPick={onPick ? () => onPick(sizes[r]) : undefined} label={`${lab}：看這一規模的交付`} />
                 </g>
               )
             })}
@@ -153,7 +153,7 @@ export function MiniFast({ m, base, onPick }: { m: Metrics; base: Record<Size, n
 export function MiniCycle({ size, before, days, now }: { size: string; before: number; days: number; now: string }) {
   const rh = 26, L = 40, R = 132
   return (
-    <Mini label={`${size}，以前约 ${day1(before)} 天，这次 ${now}`} height={rh}>
+    <Mini label={`${size}，以前約 ${day1(before)} 天，這次 ${now}`} height={rh}>
       {(W, onTip) => {
         const pw = Math.max(10, W - L - R), x = (v: number) => L + (Math.min(v, before) / Math.max(before, days, 1e-6)) * pw, cy = rh / 2
         return (
@@ -166,7 +166,7 @@ export function MiniCycle({ size, before, days, now }: { size: string; before: n
             <text x={W} y={cy + 4} textAnchor="end">
               {day1(before)} 天 → <tspan style={{ fill: 'var(--text-strong)', fontWeight: 600 }}>{now}</tspan>
             </text>
-            <Hit x={0} y={1} w={W} h={rh - 2} onTip={onTip} rows={[[`${day1(before)} 天`, `以前同规模（${size}）平均`, 'var(--deemph)'], [now, '这次', 'var(--s4)']]} />
+            <Hit x={0} y={1} w={W} h={rh - 2} onTip={onTip} rows={[[`${day1(before)} 天`, `以前同規模（${size}）平均`, 'var(--deemph)'], [now, '這次', 'var(--s4)']]} />
           </>
         )
       }}
@@ -180,7 +180,7 @@ export function MiniSplit({ parts, total }: { parts: { label: string; s: number;
   const shown = parts.filter((p) => p.s > 0)
   const sum = shown.reduce((a, p) => a + p.s, 0) || 1
   return (
-    <Mini label={'时间花在哪：' + shown.map((p) => `${p.label} ${fmtSec(p.s)}`).join('，')} height={H}>
+    <Mini label={'時間分配：' + shown.map((p) => `${p.label} ${fmtSec(p.s)}`).join('，')} height={H}>
       {(W, onTip) => {
         const pw = Math.max(10, W - R - 8)
         let x = 0
@@ -194,7 +194,7 @@ export function MiniSplit({ parts, total }: { parts: { label: string; s: number;
               return (
                 <g key={p.label}>
                   {mark}
-                  <Hit x={x0} y={0} w={Math.max(8, w)} h={H} onTip={onTip} rows={[[fmtSec(p.s), p.label, p.color], [`${Math.round((p.s / sum) * 100)}%`, '占整段时间']]}
+                  <Hit x={x0} y={0} w={Math.max(8, w)} h={H} onTip={onTip} rows={[[fmtSec(p.s), p.label, p.color], [`${Math.round((p.s / sum) * 100)}%`, '佔整段時間']]}
                     onPick={p.onPick} label={`${p.label} ${fmtSec(p.s)}`} />
                 </g>
               )
@@ -212,9 +212,9 @@ export function fmtSec(sec: number): string {
   const s = Math.max(0, Math.round(sec))
   if (s < 60) return `${s} 秒`
   const m = Math.round(s / 60)
-  if (m < 60) return `${m} 分钟`
+  if (m < 60) return `${m} 分鐘`
   const h = Math.floor(m / 60)
-  return m % 60 ? `${h} 小时 ${m % 60} 分` : `${h} 小时`
+  return m % 60 ? `${h} 小時 ${m % 60} 分` : `${h} 小時`
 }
 
 /** 更省: the cost of a person-day of work, 以前 and 现在 (its split into people's time and the agent subscription on hover). */
@@ -224,11 +224,11 @@ export function MiniSteady({ m }: { m: Metrics }) {
   const bh = 22, gap = 14, H = 2 * bh + gap + 4, L = 40, R = 70
   const rows: [string, number, string, number, number][] = [
     ['以前', st.before, 'var(--deemph)', st.defectsBefore, st.watchedBefore],
-    ['现在', st.now, 'var(--s4)', st.defectsNow, st.watchedNow],
+    ['現在', st.now, 'var(--s4)', st.defectsNow, st.watchedNow],
   ]
   const max = Math.max(st.before, st.now, 0.1)
   return (
-    <Mini label={`每 100 项新应用和新功能的上线后缺陷：以前 ${st.before.toFixed(1)}，现在 ${st.now.toFixed(1)}`} height={H}>
+    <Mini label={`每 100 項新應用程式和新功能的上線後缺陷：以前 ${st.before.toFixed(1)}，現在 ${st.now.toFixed(1)}`} height={H}>
       {(W, onTip) => {
         const pw = Math.max(10, W - L - R)
         return rows.map(([lab, v, fill, d, n], r) => {
@@ -238,7 +238,7 @@ export function MiniSteady({ m }: { m: Metrics }) {
               <text x={0} y={y0 + bh / 2 + 4} className={r === 1 ? 'is-strong' : undefined}>{lab}</text>
               <BarEnd x={L} y={y0} w={Math.max(w, 1)} h={bh} fill={fill} />
               <text x={L + w + 8} y={y0 + bh / 2 + 4} className={r === 1 ? 'is-strong' : undefined}>{v.toFixed(1)}</text>
-              <Hit x={L - 4} y={y0 - 3} w={w + 8} h={bh + 6} onTip={onTip} rows={[[v.toFixed(1), '每 100 项的上线后缺陷'], [fmt(d), '上线后缺陷'], [fmt(n), '新应用和新功能']]} />
+              <Hit x={L - 4} y={y0 - 3} w={w + 8} h={bh + 6} onTip={onTip} rows={[[v.toFixed(1), '每 100 項的上線後缺陷'], [fmt(d), '上線後缺陷'], [fmt(n), '新應用程式和新功能']]} />
             </g>
           )
         })
@@ -250,9 +250,9 @@ export function MiniSteady({ m }: { m: Metrics }) {
 export function MiniCheap({ m, meta }: { m: Metrics; meta: CtoMeta }) {
   const bh = 22, gap = 14, H = 2 * bh + gap + 4, L = 40, R = 70
   const human = m.eq ? (m.human * meta.dayRate) / m.eq : 0, agentPart = m.eq ? m.sub / m.eq : 0
-  const rows: [string, number, string][] = [['以前', meta.dayRate, 'var(--deemph)'], ['现在', m.unit, 'var(--s4)']]
+  const rows: [string, number, string][] = [['以前', meta.dayRate, 'var(--deemph)'], ['現在', m.unit, 'var(--s4)']]
   return (
-    <Mini label={`每人日工作量的成本：以前 ¥${fmt(meta.dayRate)}，现在 ¥${fmt(m.unit)}`} height={H}>
+    <Mini label={`每人日工作量的成本：以前 ¥${fmt(meta.dayRate)}，現在 ¥${fmt(m.unit)}`} height={H}>
       {(W, onTip) => {
         const pw = Math.max(10, W - L - R)
         return rows.map(([lab, v, fill], r) => {
@@ -262,7 +262,7 @@ export function MiniCheap({ m, meta }: { m: Metrics; meta: CtoMeta }) {
               <text x={0} y={y0 + bh / 2 + 4} className={r === 1 ? 'is-strong' : undefined}>{lab}</text>
               <BarEnd x={L} y={y0} w={Math.max(w, 1)} h={bh} fill={fill} />
               <text x={L + w + 8} y={y0 + bh / 2 + 4} className={r === 1 ? 'is-strong' : undefined}>¥{fmt(v)}</text>
-              <Hit x={L - 4} y={y0 - 3} w={w + 8} h={bh + 6} onTip={onTip} rows={r === 0 ? [[`¥${fmt(v)}`, '人工完成，每人日']] : [[`¥${fmt(v)}`, 'agent 协作，每人日'], [`¥${fmt(human)}`, '其中人的时间'], [`¥${fmt(agentPart)}`, '其中 agent 订阅']]} />
+              <Hit x={L - 4} y={y0 - 3} w={w + 8} h={bh + 6} onTip={onTip} rows={r === 0 ? [[`¥${fmt(v)}`, '人工完成，每人日']] : [[`¥${fmt(v)}`, 'agent 協作，每人日'], [`¥${fmt(human)}`, '其中人的時間'], [`¥${fmt(agentPart)}`, '其中 agent 訂閱']]} />
             </g>
           )
         })
@@ -279,7 +279,7 @@ function niceMax(v: number): number {
 
 export const slash = (iso: string) => md(iso).replace(/^0/, '').replace('-0', '-').replace('-', '/')
 
-/** 每周上线: 24 weeks of releases stacked by type, a line where AI-DLC came in; or the same as a table. */
+/** 每週上线: 24 weeks of releases stacked by type, a line where AI-DLC came in; or the same as a table. */
 export function WeeklyChart({ weeks, today, onWeek }: { weeks: Week[]; today: string; onWeek?: (start: string) => void }) {
   const [asTable, setAsTable] = useState(false)
   const [ref, Wd] = useWidth(1100)
@@ -291,15 +291,15 @@ export function WeeklyChart({ weeks, today, onWeek }: { weeks: Week[]; today: st
   const y = (v: number) => T + ph - (v / ymax) * ph
   const xm = Math.round(L + 12 * slot) + 0.5
   return (
-    <section className="cto-card" aria-label="每周上线" data-anchor="weekly">
+    <section className="cto-card" aria-label="每週上線" data-anchor="weekly">
       <div className="cto-chart-head">
-        <h3>每周上线</h3>
+        <h3>每週上線</h3>
         <span className="cto-dim">
-          前 12 周平均每周 {fmt(before)} 项 → 近 12 周平均每周 {fmt(after)} 项；最近一周 {fmt(weeks[weeks.length - 1]?.total ?? 0)} 项（截至 {md(today)}）
+          前 12 週平均每週 {fmt(before)} 項 → 近 12 週平均每週 {fmt(after)} 項；最近一週 {fmt(weeks[weeks.length - 1]?.total ?? 0)} 項（截至 {md(today)}）
         </span>
         <span className="cto-grow" />
-        <div className="cto-seg cto-noprint" role="group" aria-label="图或表格">
-          <button type="button" aria-pressed={!asTable} onClick={() => setAsTable(false)}>图</button>
+        <div className="cto-seg cto-noprint" role="group" aria-label="圖或表格">
+          <button type="button" aria-pressed={!asTable} onClick={() => setAsTable(false)}>圖</button>
           <button type="button" aria-pressed={asTable} onClick={() => setAsTable(true)}>表格</button>
         </div>
       </div>
@@ -311,7 +311,7 @@ export function WeeklyChart({ weeks, today, onWeek }: { weeks: Week[]; today: st
         </div>
       )}
       <div className="cto-plot" ref={ref} hidden={asTable}>
-        <svg viewBox={`0 0 ${Wd} ${H}`} role="img" aria-label="每周上线数量，按类型堆叠">
+        <svg viewBox={`0 0 ${Wd} ${H}`} role="img" aria-label="每週上線數量，按類型堆疊">
           {[0, 1, 2, 3, 4].map((t) => {
             const v = (ymax / 4) * t, yy = Math.round(y(v)) + 0.5
             return (
@@ -323,7 +323,7 @@ export function WeeklyChart({ weeks, today, onWeek }: { weeks: Week[]; today: st
           })}
           <line x1={xm} x2={xm} y1={T - 8} y2={T + ph} stroke="var(--muted)" strokeWidth={1} />
           <text x={xm + 6} y={T - 10} className="cto-mark">引入 AI-DLC</text>
-          <text x={L + 6 * slot} y={T - 10} className="cto-mark" textAnchor="middle">引入前 12 周</text>
+          <text x={L + 6 * slot} y={T - 10} className="cto-mark" textAnchor="middle">引入前 12 週</text>
           {weeks.map((w, i) => {
             const cx = L + slot * i + slot / 2, x0 = cx - bw / 2
             let cum = 0
@@ -344,9 +344,9 @@ export function WeeklyChart({ weeks, today, onWeek }: { weeks: Week[]; today: st
                 {marks}
                 {i % 2 === 0 && <text x={cx} y={T + ph + 18} textAnchor="middle">{slash(w.start)}</text>}
                 <Hit x={L + slot * i} y={T} w={slot} h={ph} onTip={setTip} tipY={Math.max(0, y(w.total) - 110)}
-                  when={`${slash(w.start)} 起的一周 · ${i < 12 ? '引入前' : `引入后第 ${i - 11} 周`}`}
-                  rows={[[fmt(w.total), '合计'], ...KINDS.map((k) => [fmt(w[k]), KIND[k], KIND_VAR[k]] as TipRow), ...(onWeek ? [['点击', '看这一周的交付'] as TipRow] : [])]}
-                  onPick={onWeek ? () => onWeek(w.start) : undefined} label={`${slash(w.start)} 起的一周：看这一周的交付`} />
+                  when={`${slash(w.start)} 起的一週 · ${i < 12 ? '引入前' : `引入後第 ${i - 11} 周`}`}
+                  rows={[[fmt(w.total), '合計'], ...KINDS.map((k) => [fmt(w[k]), KIND[k], KIND_VAR[k]] as TipRow), ...(onWeek ? [['點選', '看這一週的交付'] as TipRow] : [])]}
+                  onPick={onWeek ? () => onWeek(w.start) : undefined} label={`${slash(w.start)} 起的一週：看這一週的交付`} />
               </g>
             )
           })}
@@ -357,7 +357,7 @@ export function WeeklyChart({ weeks, today, onWeek }: { weeks: Week[]; today: st
         <div className="cto-weeks">
           <table className="cto-table">
             <thead>
-              <tr><th>一周起始</th>{KINDS.map((k) => <th key={k} className="is-num">{KIND[k]}</th>)}<th className="is-num">合计</th></tr>
+              <tr><th>一週起始</th>{KINDS.map((k) => <th key={k} className="is-num">{KIND[k]}</th>)}<th className="is-num">合計</th></tr>
             </thead>
             <tbody>
               {weeks.map((w, i) => (

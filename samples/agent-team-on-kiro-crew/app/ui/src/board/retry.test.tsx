@@ -30,9 +30,9 @@ describe('重试', () => {
     render(<TeamPage pollMs={60_000} />)
     await screen.findAllByTestId('kt-lane')
     expect(within(laneOf('tester')).getByText(NEVER, { exact: false })).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: '↻ 重试失败的 1 个角色' }))
-    await user.click(within(laneOf('tester')).getByRole('button', { name: '↻ 重试' }))
-    await user.click(screen.getByRole('button', { name: '重试测试' }))
+    await user.click(screen.getByRole('button', { name: '↻ 重試失敗的 1 個角色' }))
+    await user.click(within(laneOf('tester')).getByRole('button', { name: '↻ 重試' }))
+    await user.click(screen.getByRole('button', { name: '重試测试' }))
     await waitFor(() =>
       expect(posts()).toEqual([
         [`${API}/runs/r1006a/retry`, {}],
@@ -40,7 +40,7 @@ describe('重试', () => {
         [`${API}/runs/r1006a/retry`, { roles: ['tester'] }],
       ]),
     )
-    expect(within(laneOf('backend')).queryByRole('button', { name: '↻ 重试' })).toBeNull()
+    expect(within(laneOf('backend')).queryByRole('button', { name: '↻ 重試' })).toBeNull()
   })
 
   test('a refused retry says why', async () => {
@@ -53,14 +53,14 @@ describe('重试', () => {
     })
     render(<TeamPage pollMs={60_000} />)
     await screen.findAllByTestId('kt-lane')
-    await user.click(screen.getByRole('button', { name: '↻ 重试失败的 1 个角色' }))
-    expect(await screen.findByText(/重试没成：已经有一个运行在跑（r1006b），一次只跑一个/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '↻ 重試失敗的 1 個角色' }))
+    expect(await screen.findByText(/重試沒成：已经有一个运行在跑（r1006b），一次只跑一个/)).toBeInTheDocument()
   })
 
   test('nothing failed: no retry anywhere', async () => {
     setApiRoutes({ [`GET ${API}/board*`]: () => runningBoard() })
     render(<TeamPage pollMs={60_000} />)
     await screen.findAllByTestId('kt-lane')
-    expect(screen.queryByRole('button', { name: /重试/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /重試/ })).toBeNull()
   })
 })

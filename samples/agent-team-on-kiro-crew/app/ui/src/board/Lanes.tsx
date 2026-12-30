@@ -53,7 +53,7 @@ export function Lanes({ run, focus, follow, bumps, onRole, reducedMotion, projec
       ))}
       {out.length > 0 && (
         <p className="kt-dim kt-lanes-out" data-testid="kt-lanes-out">
-          这次不参与：{out.map((l) => `${l.title}（${l.summary || '本项目用不到'}）`).join('、')}
+          這次不參與：{out.map((l) => `${l.title}（${l.summary || '本專案用不到'}）`).join('、')}
         </p>
       )}
     </section>
@@ -115,7 +115,7 @@ function LanesAxis({ run }: { run: RunDetail }) {
   const dur = t1 - t0
   return (
     <div className="kt-lane kt-lane-axis" aria-hidden="true">
-      <div className="kt-axis-title">时间线（从运行开始）</div>
+      <div className="kt-axis-title">時間線（從執行開始）</div>
       <div className="kt-axis">
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
           <span key={f} className="kt-axis-tick" style={{ left: `${f * 100}%` }}>
@@ -133,18 +133,18 @@ function LaneTrack({ lane, run }: { lane: Lane; run: RunDetail }) {
   const spans = laneSpans(lane, run, now)
   const marks = [
     ...lane.commits.map((c) => ({ at: c.at, kind: 'commit', title: `提交 ${c.sha}：${c.subject}` })),
-    ...run.merges.filter((m) => m.role === lane.key).map((m) => ({ at: m.at, kind: m.status === 'conflict' ? 'conflict' : 'merged', title: m.status === 'conflict' ? `合入冲突：${m.note ?? ''}` : `合入运行分支 ${m.sha}` })),
+    ...run.merges.filter((m) => m.role === lane.key).map((m) => ({ at: m.at, kind: m.status === 'conflict' ? 'conflict' : 'merged', title: m.status === 'conflict' ? `合併衝突：${m.note ?? ''}` : `合併執行分支 ${m.sha}` })),
     ...run.events.filter((e) => (e.kind === 'bounce' && (e.to === lane.key || e.role === lane.key)) || (e.kind === 'violation' && e.role === lane.key)).map((e) => ({ at: e.at, kind: e.kind, title: e.text })),
   ]
   return (
-    <div className="kt-track" role="img" aria-label={`${lane.title}的时间线：${spans.length ? spans.map((s) => `第 ${s.attempt} 轮 ${fmtClock(s.a - run.started_at)}–${s.live ? '现在' : fmtClock(s.b - run.started_at)}`).join('，') : '还没开工'}`}>
+    <div className="kt-track" role="img" aria-label={`${lane.title}的時間線：${spans.length ? spans.map((s) => `第 ${s.attempt} 輪 ${fmtClock(s.a - run.started_at)}–${s.live ? '現在' : fmtClock(s.b - run.started_at)}`).join('，') : '還沒開始工作'}`}>
       <div className="kt-track-line" />
       {spans.map((s, i) => (
         <span
           key={i}
           className={`kt-track-span${s.live ? ' is-live' : ''}${s.attempt > 1 ? ' is-fix' : ''}`}
           style={{ left: `${pct(s.a)}%`, width: `${Math.max(0.6, pct(s.b) - pct(s.a))}%` }}
-          title={`第 ${s.attempt} 轮：${fmtClock(s.a - run.started_at)}–${s.live ? '现在' : fmtClock(s.b - run.started_at)}`}
+          title={`第 ${s.attempt} 輪：${fmtClock(s.a - run.started_at)}–${s.live ? '現在' : fmtClock(s.b - run.started_at)}`}
         />
       ))}
       {marks.map((m, i) => (
@@ -217,13 +217,13 @@ function LaneId({ lane, focused, onRole, onOutputs }: { lane: Lane; focused: boo
   const credits = lane.credits ?? a?.credits ?? null
   return (
     <div className="kt-lane-id">
-      <button type="button" className="kt-avatar" onClick={() => onRole(lane.key)} aria-pressed={focused} aria-label={focused ? `不再只看${lane.title}` : `只看${lane.title}`} title={focused ? '再点一次看全部' : '只看这个角色'}>
+      <button type="button" className="kt-avatar" onClick={() => onRole(lane.key)} aria-pressed={focused} aria-label={focused ? `不再只看${lane.title}` : `只看${lane.title}`} title={focused ? '再點一次看全部' : '只看這個角色'}>
         <RoleIcon role={lane.icon || lane.key} size={20} />
       </button>
       <div className="kt-lane-who">
         <div className="kt-lane-name">
           <span>{lane.title}</span>
-          {lane.attempt > 1 && <span className="kt-badge tone-fix">第 {lane.attempt} 轮</span>}
+          {lane.attempt > 1 && <span className="kt-badge tone-fix">第 {lane.attempt} 輪</span>}
         </div>
         {lane.doing && <div className={`kt-lane-doing${lane.doing !== lane.assignment ? ' is-sent-back' : ''}`}>{lane.doing}</div>}
         <div className="kt-lane-tag">
@@ -238,9 +238,9 @@ function LaneId({ lane, focused, onRole, onOutputs }: { lane: Lane; focused: boo
       </div>
       {lane.status !== 'waiting' && (
         <p className="kt-lane-stats">
-          <span title={live ? '这一轮已经跑了多久' : '它自己干活的时间'}>
+          <span title={live ? '這一輪已經跑了多久' : '它自己工作的時間'}>
             ⏱ <b>{live && a ? <LiveClock base={a.elapsed_s} /> : fmtClock(lane.active_s)}</b>
-            {live && a ? (lane.active_s > a.elapsed_s + 1 ? ` 本轮 · 合计 ${fmtClock(lane.active_s)}` : ' 本轮') : ' 用时'}
+            {live && a ? (lane.active_s > a.elapsed_s + 1 ? ` 本輪 · 合計 ${fmtClock(lane.active_s)}` : ' 本輪') : ' 用時'}
           </span>
           {a && (
             <span>
@@ -249,14 +249,14 @@ function LaneId({ lane, focused, onRole, onOutputs }: { lane: Lane; focused: boo
           )}
           {(credits !== null || live) && (
             <span>
-              <b>{fmtCredits(credits)}</b> credits{live ? (credits !== null ? ' + 本轮未结' : '（本轮未结）') : ''}
+              <b>{fmtCredits(credits)}</b> credits{live ? (credits !== null ? ' + 本輪未結' : '（本輪未結）') : ''}
             </span>
           )}
         </p>
       )}
       {lane.status !== 'waiting' && onOutputs && (
-        <button type="button" className="kt-out-btn" onClick={() => onOutputs(lane.key)} title={`${lane.title}交了什么：文件、回复、任务、每一次工具调用`}>
-          {lane.writable.length ? '看产出' : '看评审报告'} ›
+        <button type="button" className="kt-out-btn" onClick={() => onOutputs(lane.key)} title={`${lane.title}交了什麼：檔案、回覆、任務、每一次工具呼叫`}>
+          {lane.writable.length ? '看產出' : '看審查報告'} ›
         </button>
       )}
     </div>
@@ -271,7 +271,7 @@ function LiveClock({ base }: { base: number }) {
 function Quiet({ at }: { at: number | null }) {
   const now = useServerNow()
   if (!at) return null
-  return <>{fmtAgo(now - at).replace('前', '没动静')}</>
+  return <>{fmtAgo(now - at).replace('前', '沒動靜')}</>
 }
 
 function Ago({ at }: { at: number | null }) {
@@ -288,8 +288,8 @@ function LaneSituation({ lane, run, onRole, onRetry }: { lane: Lane; run: RunDet
       if (lane.awaiting_member) {
         return (
           <div className="kt-situation tone-warn">
-            <strong>⏸ 没开工：app 里还没有 agent {lane.awaiting_member}</strong>
-            <span className="kt-deps">重跑 setup.sh 注册它，加上就自动开工</span>
+            <strong>⏸ 沒開始工作：app 裡還沒有 agent {lane.awaiting_member}</strong>
+            <span className="kt-deps">重跑 setup.sh 註冊它，加上就自動開始工作</span>
           </div>
         )
       }
@@ -312,33 +312,33 @@ function LaneSituation({ lane, run, onRole, onRetry }: { lane: Lane; run: RunDet
     case 'queued':
       return (
         <div className="kt-situation tone-queue">
-          <strong>⏸ 排队：</strong>
-          {a?.queued_reason ?? 'KiroCrew 还没让它开始'}
+          <strong>⏸ 排隊：</strong>
+          {a?.queued_reason ?? 'KiroCrew 還沒讓它開始'}
         </div>
       )
     case 'stalled':
       return (
         <div className="kt-situation tone-warn">
           <strong>⚠ 卡住：</strong>
-          KiroCrew 标记它卡住了{a?.last_activity ? <>，<Quiet at={a.last_activity} /></> : null}
-          {a?.last_tool ? `；最后在 ${a.last_tool}` : ''}
+          KiroCrew 標記它卡住了{a?.last_activity ? <>，<Quiet at={a.last_activity} /></> : null}
+          {a?.last_tool ? `；最後在 ${a.last_tool}` : ''}
         </div>
       )
     case 'awaiting_approval':
       return (
         <div className="kt-situation tone-approve">
-          <strong>✋ 等你批准：</strong>
-          {a?.last_tool ?? '一个工具调用'}（去 KiroCrew 的审批里处理）
+          <strong>✋ 等待你核准：</strong>
+          {a?.last_tool ?? '一個工具呼叫'}（去 KiroCrew 的審核裡處理）
         </div>
       )
     case 'failed':
       return (
         <div className="kt-situation tone-bad">
-          <strong>✕ 失败：</strong>
-          {a?.error ?? '没有说明'}
+          <strong>✕ 失敗：</strong>
+          {a?.error ?? '沒有說明'}
           {onRetry && (
-            <button type="button" className="kt-btn is-small is-danger kt-retry-btn" onClick={() => onRetry(lane.key)} title="再给它一轮：没合进去的从头做，合进去以后失败的接着修">
-              ↻ 重试
+            <button type="button" className="kt-btn is-small is-danger kt-retry-btn" onClick={() => onRetry(lane.key)} title="再給它一輪：沒併入去的從頭做，併入去以後失敗的接著修">
+              ↻ 重試
             </button>
           )}
         </div>
@@ -348,12 +348,12 @@ function LaneSituation({ lane, run, onRole, onRetry }: { lane: Lane; run: RunDet
         return (
           <div className="kt-situation tone-ok">
             <strong>✔ 完成</strong>
-            <span className="kt-summary">{lane.summary ?? '只读角色，不改文件'}</span>
+            <span className="kt-summary">{lane.summary ?? '只讀角色，不改檔案'}</span>
           </div>
         )
       return (
         <div className="kt-situation tone-done">
-          <strong>✓ 完成，等合并进运行分支</strong>
+          <strong>✓ 完成，等合併進執行分支</strong>
           {lane.summary ? <span className="kt-summary">{lane.summary}</span> : null}
         </div>
       )
@@ -361,7 +361,7 @@ function LaneSituation({ lane, run, onRole, onRetry }: { lane: Lane; run: RunDet
       return (
         <div className="kt-situation tone-ok">
           <strong>✔ 交付</strong>
-          <span className="kt-summary">{lane.summary ?? '分支已合进运行分支'}</span>
+          <span className="kt-summary">{lane.summary ?? '分支已併入執行分支'}</span>
         </div>
       )
     default:
@@ -378,11 +378,11 @@ function LiveWork({ lane, reducedMotion }: { lane: Lane; reducedMotion: boolean 
     <>
       {lane.violations.map((v) => (
         <div key={v} className="kt-violation" role="alert">
-          🚫 改了不属于它的 <code>{v}</code>
+          🚫 改了不屬於它的 <code>{v}</code>
         </div>
       ))}
       {live && a?.last_tool && (
-        <div className={`kt-ticker${working ? ' is-working' : ''}`} title="最近一次工具调用">
+        <div className={`kt-ticker${working ? ' is-working' : ''}`} title="最近一次工具呼叫">
           <span className="kt-ticker-arrow" aria-hidden="true">
             ▸
           </span>
@@ -393,7 +393,7 @@ function LiveWork({ lane, reducedMotion }: { lane: Lane; reducedMotion: boolean 
         </div>
       )}
       {live && tail.shown && (
-        <p className={`kt-tail${tail.fresh ? ' is-fresh' : ''}`} title="agent 正在写的内容（最后约 300 字）">
+        <p className={`kt-tail${tail.fresh ? ' is-fresh' : ''}`} title="agent 正在寫的內容（最後約 300 字）">
           <span>
             {tail.shown}
             {tail.typing && <span className="kt-caret" aria-hidden="true" />}
@@ -401,7 +401,7 @@ function LiveWork({ lane, reducedMotion }: { lane: Lane; reducedMotion: boolean 
         </p>
       )}
       {live && a && a.recent_tools.length > 0 && (
-        <ol className="kt-tools" aria-label="最近的工具调用">
+        <ol className="kt-tools" aria-label="最近的工具呼叫">
           {a.recent_tools.map((t, i) => (
             <li key={`${t.at}-${i}`} className={i === a.recent_tools.length - 1 ? 'is-last' : ''} title={`${t.tool}${t.detail ? `：${t.detail}` : ''}`}>
               <span aria-hidden="true">{toolIcon(t.kind, t.tool)}</span>
@@ -438,23 +438,23 @@ function Changes({ lane, run, followed, onOutputs }: { lane: Lane; run: RunDetai
   const cases = new Map(run.tests.cases.map((c) => [c.id, c]))
   const owned = groupCases(lane.owns_tests.map((id) => cases.get(id)).filter((c): c is NonNullable<typeof c> => !!c))
   const commits = lane.commits.slice().reverse()
-  if (!lane.files.length && !commits.length && !owned.length) return <p className="kt-dim kt-nothing">还没有改动</p>
+  if (!lane.files.length && !commits.length && !owned.length) return <p className="kt-dim kt-nothing">還沒有改動</p>
   return (
     <>
       {lane.files.length > 0 && (
         <div className="kt-files-head">
-          <span>改动</span>
+          <span>改動</span>
           <span className="kt-add">+{lane.lines.added}</span>
           <span className="kt-del">−{lane.lines.removed}</span>
-          <span className="kt-dim">{lane.files.length} 个文件</span>
+          <span className="kt-dim">{lane.files.length} 個檔案</span>
         </div>
       )}
       <ul className="kt-files">
         {show.map((f) => (
-          <li key={f.path} className={violated.has(f.path) ? 'is-violation' : ''} title={`${f.path}  +${f.added} −${f.removed}${violated.has(f.path) ? '（越界：不在它能写的目录里）' : ''}`}>
+          <li key={f.path} className={violated.has(f.path) ? 'is-violation' : ''} title={`${f.path}  +${f.added} −${f.removed}${violated.has(f.path) ? '（越界：不在它能寫的目錄裡）' : ''}`}>
             <span className={`kt-file-st is-${f.status}`}>{f.status}</span>
             {onOutputs && f.status !== 'D' ? (
-              <button type="button" className="kt-file-path kt-file-open kt-mono" onClick={() => onOutputs(lane.key, f.path)} title={`打开 ${f.path}`}>
+              <button type="button" className="kt-file-path kt-file-open kt-mono" onClick={() => onOutputs(lane.key, f.path)} title={`開啟 ${f.path}`}>
                 {f.path}
               </button>
             ) : (
@@ -470,7 +470,7 @@ function Changes({ lane, run, followed, onOutputs }: { lane: Lane; run: RunDetai
             </span>
           </li>
         ))}
-        {lane.files.length > show.length && <li className="kt-more kt-dim">还有 {lane.files.length - show.length} 个文件</li>}
+        {lane.files.length > show.length && <li className="kt-more kt-dim">還有 {lane.files.length - show.length} 個檔案</li>}
       </ul>
       {commits.length > 0 && (
         <ul className="kt-commits" aria-label="提交">
@@ -483,8 +483,8 @@ function Changes({ lane, run, followed, onOutputs }: { lane: Lane; run: RunDetai
         </ul>
       )}
       {owned.length > 0 && (
-        <div className="kt-owned" aria-label="它要负责变绿的测试">
-          <span className="kt-dim">负责的测试</span>
+        <div className="kt-owned" aria-label="它要負責變綠的測試">
+          <span className="kt-dim">負責的測試</span>
           {owned.map((g) => (
             <span key={g.key} className={`kt-owned-case is-${g.status}`} title={g.titles.join('\n')}>
               {g.key} {caseMeta(g.status).glyph}

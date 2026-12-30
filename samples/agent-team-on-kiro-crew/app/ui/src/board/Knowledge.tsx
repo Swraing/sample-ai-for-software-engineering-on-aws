@@ -11,17 +11,17 @@ import { RoleIcon } from './RoleIcon'
 function sourceText(run: RunDetail): string {
   const s = run.knowledge.source
   if (!s) return ''
-  if (s.present === null) return '读取中…'
-  if (!s.present) return `还没挂上：在 Crew 侧栏「知识库 → 来源」里加 ${s.path || '~/workplace/taoyuan/knowledge'}`
+  if (s.present === null) return '讀取中…'
+  if (!s.present) return `還沒掛上：在 Crew 側欄「知識庫 → 來源」裡加 ${s.path || '~/workplace/taoyuan/knowledge'}`
   const sync = s.status === 'synced' ? '已同步' : s.files_total ? `正在索引 ${s.files_done ?? 0}/${s.files_total}` : s.status || '索引中'
-  return `${s.items ?? 0} 份文档 · ${sync}`
+  return `${s.items ?? 0} 份文件 · ${sync}`
 }
 
 function Chip({ s }: { s: Standard }) {
   const rules = s.rules.length ? `${s.rules[0]}${s.rules.length > 1 ? `～${s.rules[s.rules.length - 1].split('-')[1]}` : ''}` : ''
   return (
-    <li className={`kt-kb-chip is-${s.kind}`} title={`${s.owner ? `${s.owner}定的` : ''}${s.doc ? ` · 知识库里的 ${s.doc}` : ''}；${s.why}`}>
-      <b>{s.kind === 'data' ? '数据' : '规范'}《{s.title}》</b>
+    <li className={`kt-kb-chip is-${s.kind}`} title={`${s.owner ? `${s.owner}定的` : ''}${s.doc ? ` · 知識庫裡的 ${s.doc}` : ''}；${s.why}`}>
+      <b>{s.kind === 'data' ? '資料' : '規範'}《{s.title}》</b>
       {rules && <span className="kt-mono">{rules}</span>}
     </li>
   )
@@ -36,13 +36,13 @@ export function KnowledgePanel({ run, onRole }: { run: RunDetail; onRole?: (key:
   const searches = run.knowledge.hits.filter((h) => h.kind === 'search').length
   const reads = run.knowledge.hits.length - searches
   return (
-    <section className="kt-kb" aria-label="知识库和公司规范" data-testid="kt-kb">
+    <section className="kt-kb" aria-label="知識庫和公司規範" data-testid="kt-kb">
       <div className="kt-kb-col">
         <p className="kt-kb-head">
-          <b><RoleIcon role="book" size={16} /> 知识库{src ? `「${src.name}」` : ''}</b>
+          <b><RoleIcon role="book" size={16} /> 知識庫{src ? `「${src.name}」` : ''}</b>
           <span className={`kt-dim${src && src.present === false ? ' kt-warn' : ''}`}>{sourceText(run)}</span>
         </p>
-        <ul className="kt-kb-chips" aria-label="适用的公司规范和数据">
+        <ul className="kt-kb-chips" aria-label="適用的公司規範和資料">
           {run.standards.map((s) => (
             <Chip key={s.id} s={s} />
           ))}
@@ -50,13 +50,13 @@ export function KnowledgePanel({ run, onRole }: { run: RunDetail; onRole?: (key:
       </div>
       <div className="kt-kb-col is-hits">
         <p className="kt-kb-head">
-          <b>agent 查了什么</b>
+          <b>agent 查了什麼</b>
           <span className="kt-dim">
-            查知识库 {searches} 次 · 读数据 {reads} 次
+            查知識庫 {searches} 次 · 讀資料 {reads} 次
           </span>
         </p>
         {hits.length === 0 ? (
-          <p className="kt-dim kt-kb-empty">还没有查询</p>
+          <p className="kt-dim kt-kb-empty">還沒有查詢</p>
         ) : (
           <ol className="kt-kb-hits">
             {hits.slice(0, 8).map((h, i) => {
@@ -66,7 +66,7 @@ export function KnowledgePanel({ run, onRole }: { run: RunDetail; onRole?: (key:
                   <button type="button" className="kt-kb-who" onClick={() => onRole?.(h.role)}>
                     <RoleIcon role={lane?.icon || h.role} size={13} /> {lane?.title ?? h.role}
                   </button>
-                  <span className="kt-kb-what">{h.kind === 'search' ? `查知识库「${h.text}」` : `读数据 ${h.text}`}</span>
+                  <span className="kt-kb-what">{h.kind === 'search' ? `查知識庫「${h.text}」` : `讀資料 ${h.text}`}</span>
                   <small className="kt-dim">{fmtAgo(now - h.at)}</small>
                 </li>
               )

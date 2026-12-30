@@ -57,25 +57,25 @@ export function TestWall({ tests, roles, focus, onRole, flips }: TestWallProps) 
   for (const c of failing) byOwner.set(c.owner ?? '', (byOwner.get(c.owner ?? '') ?? 0) + 1)
   const green = tests.total > 0 && tests.failed === 0
   return (
-    <section className={`kt-card kt-wall${green ? ' is-green' : ''}`} data-testid="kt-wall" aria-label="测试墙">
+    <section className={`kt-card kt-wall${green ? ' is-green' : ''}`} data-testid="kt-wall" aria-label="測試牆">
       <header className="kt-card-head">
-        <h2>测试墙</h2>
+        <h2>測試牆</h2>
         <span className={`kt-wall-score${green ? ' tone-ok' : tests.failed ? ' tone-bad' : ''}`}>
           {tests.passed}/{tests.total}
         </span>
-        <span className="kt-wall-src" title={`编排器每次合并后自己在运行分支上跑：${tests.command}（不信 agent 自报）`}>
-          公司下发 {tests.cases.filter((c) => c.file.startsWith('tests/enterprise/')).length} · 团队按验收标准写 {tests.cases.filter((c) => !c.file.startsWith('tests/enterprise/')).length}
+        <span className="kt-wall-src" title={`協調器每次合併後自己在執行分支上跑：${tests.command}（不信 agent 自報）`}>
+          公司提供 {tests.cases.filter((c) => c.file.startsWith('tests/enterprise/')).length} · 團隊按驗收標準寫 {tests.cases.filter((c) => !c.file.startsWith('tests/enterprise/')).length}
         </span>
         <TestedAt at={tests.at} />
       </header>
       {tests.history.length > 0 && (
         <div className="kt-spark-row">
-          <span title="app 每次在运行分支上跑测试记一个点">通过数</span>
+          <span title="app 每次在執行分支上執行測試記一個點">通過數</span>
           <Sparkline history={tests.history} total={tests.total} />
         </div>
       )}
       {tests.cases.length === 0 ? (
-        <p className="kt-dim kt-wall-empty">{tests.at ? '这次测试没有用例' : '还没有测试：测试角色先写测试（一开始应该全红），合并以后 app 自己跑'}</p>
+        <p className="kt-dim kt-wall-empty">{tests.at ? '這次測試沒有用例' : '還沒有測試：測試角色先寫測試（一開始應該全紅），合併以後 app 自己跑'}</p>
       ) : (
         <div className="kt-wall-grid">
           {groups.map((g, gi) => (
@@ -87,7 +87,7 @@ export function TestWall({ tests, roles, focus, onRole, flips }: TestWallProps) 
                   const owner = c.owner ? byRole.get(c.owner) : undefined
                   const flip = flips[c.id] ?? 0
                   const meta = caseMeta(c.status)
-                  const label = `${c.name}：${meta.label}${c.message ? `，${c.message}` : ''}${owner ? `（归${owner.title}）` : ''}`
+                  const label = `${c.name}：${meta.label}${c.message ? `，${c.message}` : ''}${owner ? `（歸${owner.title}）` : ''}`
                   return (
                     <button
                       key={c.id}
@@ -132,7 +132,7 @@ export function TestWall({ tests, roles, focus, onRole, flips }: TestWallProps) 
             <span className="kt-mono kt-dim">{current.file}</span>
             {current.owner && byRole.get(current.owner) && (
               <span>
-                <RoleIcon role={byRole.get(current.owner)?.icon || current.owner} size={13} /> 归{byRole.get(current.owner)!.title}
+                <RoleIcon role={byRole.get(current.owner)?.icon || current.owner} size={13} /> 歸{byRole.get(current.owner)!.title}
               </span>
             )}
             {current.ms !== null && <span className="kt-dim">{current.ms} ms</span>}
@@ -140,19 +140,19 @@ export function TestWall({ tests, roles, focus, onRole, flips }: TestWallProps) 
           </>
         ) : failing.length ? (
           <span>
-            <strong className="tone-bad">{failing.length} 个失败</strong>
+            <strong className="tone-bad">{failing.length} 個失敗</strong>
             {[...byOwner.entries()].map(([k, n]) => {
               const l = byRole.get(k)
               return (
                 <span key={k || 'none'} className="kt-inspect-owner">
-                  {l ? <><RoleIcon role={l.icon || l.key} size={13} /> {l.title}</> : '没有归属'} {n}
+                  {l ? <><RoleIcon role={l.icon || l.key} size={13} /> {l.title}</> : '沒有歸屬'} {n}
                 </span>
               )
             })}
-            <span className="kt-dim"> · 悬停或聚焦格子看失败原因</span>
+            <span className="kt-dim"> · 滑鼠移入或聚焦格子看失敗原因</span>
           </span>
         ) : (
-          <strong className="tone-ok">全部通过 ✓</strong>
+          <strong className="tone-ok">全部通過 ✓</strong>
         )}
       </div>
       )}
@@ -162,7 +162,7 @@ export function TestWall({ tests, roles, focus, onRole, flips }: TestWallProps) 
 
 function TestedAt({ at }: { at: number | null }) {
   const now = useServerNow()
-  return <span className="kt-dim kt-wall-at">{at ? `${fmtAgo(now - at)}测过` : '还没测过'}</span>
+  return <span className="kt-dim kt-wall-at">{at ? `${fmtAgo(now - at)}測過` : '還沒測過'}</span>
 }
 
 export function Sparkline({ history, total }: { history: Wall['history']; total: number }) {
@@ -180,7 +180,7 @@ export function Sparkline({ history, total }: { history: Wall['history']; total:
   const last = history[history.length - 1]
   const area = `${d} V${H - 5} H${x(history[0].at).toFixed(1)} Z`
   return (
-    <svg className="kt-spark" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`通过数随时间：${history.map((h) => h.passed).join(' → ')}`}>
+    <svg className="kt-spark" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`通過數隨時間：${history.map((h) => h.passed).join(' → ')}`}>
       <line className="kt-spark-total" x1={0} x2={W} y1={y(max)} y2={y(max)} />
       <path className="kt-spark-area" d={area} />
       <path className="kt-spark-line" d={d} />
