@@ -251,7 +251,15 @@ def test_the_offline_page_carries_the_data_and_when_it_was_made(tmp_path):
 def test_the_shipped_history_is_the_data_the_page_reads():
     h = json.loads(cto.HISTORY.read_text(encoding="utf-8"))
     assert {"today", "agentStart", "weeks", "lines", "peoplePerLine", "eq", "human", "dayRate"} <= set(h["meta"])
-    assert h["meta"]["lines"] == list(delivery.LINES) and len(h["meta"]["weeks"]) == 24
+    display_lines = {
+        "电商": "電商",
+        "移动应用": "移動應用",
+        "客户关系管理": "客戶關係管理",
+        "供应链": "供應鏈",
+        "内部系统": "內部系統",
+    }
+    assert h["meta"]["lines"] == [display_lines[line] for line in delivery.LINES]
+    assert len(h["meta"]["weeks"]) == 24
     assert {i["kind"] for i in h["items"]} == {"app", "feat", "fix"} and {i["size"] for i in h["items"]} == {"S", "M", "L"}
     assert {i["period"] for i in h["items"]} == {"base", "agent"} and not any(i["real"] for i in h["items"])
     assert {w["state"] for w in h["wip"]} == {"pool", "agent", "wait"}
