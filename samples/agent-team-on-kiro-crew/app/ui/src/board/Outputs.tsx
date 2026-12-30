@@ -21,7 +21,7 @@ export interface OutputsTarget {
   tab?: OutputsTab | null
 }
 
-const TAB_LABEL: Record<OutputsTab, string> = { files: '产出文件', reply: '它的回复', task: '接到的任务', calls: '做了什么', site: '网站' }
+const TAB_LABEL: Record<OutputsTab, string> = { files: '產出檔案', reply: '它的回覆', task: '接到的任務', calls: '做了什麼', site: '網站' }
 
 export function tabsFor(role: string, writable: boolean): OutputsTab[] {
   if (role === PRODUCT) return ['site', 'files']
@@ -38,12 +38,12 @@ export function OutputsDrawer({ api, run, target, onTarget, onClose }: { api: Ap
     const next = order[at + d]
     if (next) onTarget({ role: next })
   }
-  const title = target.role === PRODUCT ? '整个产品' : (run.roles[index]?.title ?? target.role)
+  const title = target.role === PRODUCT ? '整個產品' : (run.roles[index]?.title ?? target.role)
   return (
     <div className="kt-drawer-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <aside className="kt-drawer" role="dialog" aria-modal="true" aria-label={`${title}的产出`} data-testid="kt-outputs">
+      <aside className="kt-drawer" role="dialog" aria-modal="true" aria-label={`${title}的產出`} data-testid="kt-outputs">
         <div className="kt-drawer-top">
-          <h2>每一步的产出</h2>
+          <h2>每一步的產出</h2>
           <span className="kt-dim">{run.title}</span>
           <span className="kt-grow" />
           <button type="button" className="kt-btn" onClick={() => step(-1)} disabled={at <= 0} aria-label="上一步">
@@ -52,11 +52,11 @@ export function OutputsDrawer({ api, run, target, onTarget, onClose }: { api: Ap
           <button type="button" className="kt-btn" onClick={() => step(1)} disabled={at < 0 || at >= order.length - 1} aria-label="下一步">
             下一步 ›
           </button>
-          <button ref={closeRef} type="button" className="kt-btn" onClick={onClose} aria-label="关闭产出">
+          <button ref={closeRef} type="button" className="kt-btn" onClick={onClose} aria-label="關閉產出">
             ✕
           </button>
         </div>
-        <nav className="kt-steps" aria-label="团队的每一步">
+        <nav className="kt-steps" aria-label="團隊的每一步">
           {run.roles.map((l, i) => (
             <button key={l.key} type="button" className={`kt-step tone-${laneMeta(l).tone}${l.key === target.role ? ' is-on' : ''}`} aria-current={l.key === target.role ? 'step' : undefined} onClick={() => onTarget({ role: l.key })} title={laneMeta(l).label}>
               <span className="kt-step-n">{i + 1}</span>
@@ -66,12 +66,12 @@ export function OutputsDrawer({ api, run, target, onTarget, onClose }: { api: Ap
           ))}
           <button type="button" className={`kt-step is-product${target.role === PRODUCT ? ' is-on' : ''}`} aria-current={target.role === PRODUCT ? 'step' : undefined} onClick={() => onTarget({ role: PRODUCT })}>
             <span aria-hidden="true">📦</span>
-            <span>整个产品</span>
+            <span>整個產品</span>
           </button>
         </nav>
         {run.imported && (
           <p className="kt-banner" role="note">
-            这次运行是从「{run.imported.from}」导入的，只带运行记录：每位成员的任务、回复和做了什么都在，改了哪些文件、文件内容要在原来那台 Mac 上看。
+            這次執行是從「{run.imported.from}」匯入的，只帶執行記錄：每位成員的任務、回覆和做了什麼都在，改了哪些檔案、檔案內容要在原來那台 Mac 上看。
           </p>
         )}
         <RolePane key={target.role} api={api} run={run} target={target} />
@@ -85,8 +85,8 @@ export function OutputsDrawer({ api, run, target, onTarget, onClose }: { api: Ap
 export function OpenSession({ slot, title }: { slot: string; title: string }) {
   const { openChat } = useChatLauncher()
   return (
-    <button type="button" className="kt-btn is-primary" onClick={() => openChat({ slotKey: slot, autoSend: false })} title={`「${title} agent」是 Kiro Crew 里的一个会话：每一步都能看，也能直接打字插话`}>
-      在 Crew 里打开会话
+    <button type="button" className="kt-btn is-primary" onClick={() => openChat({ slotKey: slot, autoSend: false })} title={`「${title} agent」是 Kiro Crew 裡的一個工作階段：每一步都能看，也能直接打字插話`}>
+      在 Crew 裡開啟工作階段
     </button>
   )
 }
@@ -128,7 +128,7 @@ function RolePane({ api, run, target }: { api: AppApi; run: RunDetail; target: O
           <span className="kt-pane-emoji" aria-hidden="true">
             <RoleIcon role={product ? 'product' : lane?.icon || lane?.key} size={26} />
           </span>
-          <h3>{product ? '整个产品' : `${lane?.title ?? role}的产出`}</h3>
+          <h3>{product ? '整個產品' : `${lane?.title ?? role}的產出`}</h3>
           <span className={`kt-pill tone-${meta.tone}`}>{meta.label}</span>
           {data?.branch && (
             <code className="kt-dim" title={data.base ? `和 ${data.base} 比` : undefined}>
@@ -137,17 +137,17 @@ function RolePane({ api, run, target }: { api: AppApi; run: RunDetail; target: O
             </code>
           )}
         </div>
-        {lane && <p className="kt-dim kt-pane-scope">{lane.writable.length ? `能写：${lane.writable.join('、')}` : '只读：不改任何文件'}</p>}
+        {lane && <p className="kt-dim kt-pane-scope">{lane.writable.length ? `能寫：${lane.writable.join('、')}` : '只讀：不改任何檔案'}</p>}
         {(data?.folder || lane?.session) && (
           <div className="kt-pane-folder">
             {lane?.session && <OpenSession slot={lane.session} title={lane.title} />}
             {data?.folder && <FolderActions api={api} run={run.id} role={product ? null : role} path={data.folder} />}
           </div>
         )}
-        <div className="kt-tabs" role="tablist" aria-label="看什么">
+        <div className="kt-tabs" role="tablist" aria-label="看什麼">
           {tabs.map((t) => (
             <button key={t} type="button" role="tab" className="kt-tab" aria-selected={tab === t} onClick={() => setTab(t)}>
-              {t === 'reply' && !lane?.writable.length ? '评审报告' : TAB_LABEL[t]}
+              {t === 'reply' && !lane?.writable.length ? '審查報告' : TAB_LABEL[t]}
               {t === 'files' && data ? <sub>{data.files.length}</sub> : null}
             </button>
           ))}
@@ -156,10 +156,10 @@ function RolePane({ api, run, target }: { api: AppApi; run: RunDetail; target: O
       <div className="kt-pane-body" role="tabpanel">
         {err && (
           <p className="kt-error" role="alert">
-            读不了：{err}
+            讀不了：{err}
           </p>
         )}
-        {!data && !err && <p className="kt-dim">读取中…</p>}
+        {!data && !err && <p className="kt-dim">讀取中…</p>}
         {data && tab === 'files' && <FilesTab api={api} run={run} data={data} initial={target.path ?? null} />}
         {data && (tab === 'reply' || tab === 'task' || tab === 'calls') && <AttemptTab data={data} tab={tab} />}
         {tab === 'site' && <SiteTab api={api} run={run} />}
@@ -185,7 +185,7 @@ function FilesTab({ api, run, data, initial }: { api: AppApi; run: RunDetail; da
     if (!sel && files[0]) setSel(files[0].path)
   }, [files, sel])
   const owners = useMemo(() => new Map(run.roles.map((l) => [l.key, l])), [run.roles])
-  if (!files.length) return <p className="kt-dim">{data.role === PRODUCT ? '还没有合进运行分支的改动。' : '它还没有提交任何文件。'}</p>
+  if (!files.length) return <p className="kt-dim">{data.role === PRODUCT ? '還沒有併入執行分支的改動。' : '它還沒有提交任何檔案。'}</p>
   const outputs = files.filter((f) => f.output)
   const others = files.filter((f) => !f.output)
   const row = (f: OutputFile) => {
@@ -212,13 +212,13 @@ function FilesTab({ api, run, data, initial }: { api: AppApi; run: RunDetail; da
       <div className="kt-flist">
         {outputs.length > 0 && (
           <>
-            <p className="kt-flist-h">{data.role === PRODUCT ? '约定的产出' : '约定它交的'}</p>
+            <p className="kt-flist-h">{data.role === PRODUCT ? '約定的產出' : '約定它交的'}</p>
             <ul>{outputs.map(row)}</ul>
           </>
         )}
         {others.length > 0 && (
           <>
-            <p className="kt-flist-h">{outputs.length ? '其他改动' : '改动的文件'}</p>
+            <p className="kt-flist-h">{outputs.length ? '其他改動' : '改動的檔案'}</p>
             <ul>{others.map(row)}</ul>
           </>
         )}
@@ -258,15 +258,15 @@ function FileViewer({ api, run, role, path, head, file }: { api: AppApi; run: Ru
         <span className="kt-grow" />
         {markdown && (
           <button type="button" className="kt-btn is-small" aria-pressed={md === 'source'} onClick={() => setMd((m) => (m === 'rendered' ? 'source' : 'rendered'))}>
-            源码
+            原始碼
           </button>
         )}
-        <div className="kt-seg" role="group" aria-label="看内容还是看改动">
+        <div className="kt-seg" role="group" aria-label="看內容還是看改動">
           <button type="button" className="kt-btn is-small" aria-pressed={view === 'content'} onClick={() => setView('content')} disabled={file?.status === 'D'}>
-            内容
+            內容
           </button>
           <button type="button" className="kt-btn is-small" aria-pressed={view === 'diff'} onClick={() => setView('diff')}>
-            改动
+            改動
           </button>
         </div>
       </div>
@@ -276,9 +276,9 @@ function FileViewer({ api, run, role, path, head, file }: { api: AppApi; run: Ru
             {err}
           </p>
         )}
-        {!got && !err && <p className="kt-dim kt-pad">读取中…</p>}
-        {got && got.binary && <p className="kt-dim kt-pad">二进制文件，不显示内容</p>}
-        {got && !got.binary && !got.text && <p className="kt-dim kt-pad">{view === 'diff' ? '没有改动' : '空文件'}</p>}
+        {!got && !err && <p className="kt-dim kt-pad">讀取中…</p>}
+        {got && got.binary && <p className="kt-dim kt-pad">二進位制檔案，不顯示內容</p>}
+        {got && !got.binary && !got.text && <p className="kt-dim kt-pad">{view === 'diff' ? '沒有改動' : '空檔案'}</p>}
         {got && !got.binary && got.text && (markdown && md === 'rendered' ? (
           <div className="kt-md msg-content">
             <MarkdownRenderer content={got.text} />
@@ -286,7 +286,7 @@ function FileViewer({ api, run, role, path, head, file }: { api: AppApi; run: Ru
         ) : (
           <CodeLines text={got.text} diff={view === 'diff'} />
         ))}
-        {got?.truncated && <p className="kt-dim kt-pad">只显示了前 300 KB</p>}
+        {got?.truncated && <p className="kt-dim kt-pad">只顯示了前 300 KB</p>}
       </div>
     </div>
   )
@@ -320,15 +320,15 @@ function CodeLines({ text, diff }: { text: string; diff: boolean }) {
 function AttemptTab({ data, tab }: { data: RoleOutput; tab: 'reply' | 'task' | 'calls' }) {
   const [n, setN] = useState<number | null>(null)
   const atts = data.attempts
-  if (!atts.length) return <p className="kt-dim">它还没开工。</p>
+  if (!atts.length) return <p className="kt-dim">它還沒開始工作。</p>
   const att = atts.find((a) => a.n === n) ?? atts[atts.length - 1]
   return (
     <div className="kt-attempt">
       {atts.length > 1 && (
-        <div className="kt-rounds" role="group" aria-label="哪一轮">
+        <div className="kt-rounds" role="group" aria-label="哪一輪">
           {atts.map((a) => (
             <button key={a.n} type="button" className="kt-btn is-small" aria-pressed={a.n === att.n} onClick={() => setN(a.n)}>
-              第 {a.n} 轮{a.label ? ` · ${a.label}` : a.kind === 'work' ? ' · 开工' : ''}
+              第 {a.n} 輪{a.label ? ` · ${a.label}` : a.kind === 'work' ? ' · 開始工作' : ''}
             </button>
           ))}
         </div>
@@ -345,8 +345,8 @@ function AttemptMeta({ att }: { att: OutputAttempt }) {
   const took = att.started && att.ended ? fmtClock(att.ended - att.started) : null
   return (
     <p className="kt-dim kt-attempt-meta">
-      {att.live ? '还在做' : took ? `用时 ${took}` : '没跑起来'}
-      {att.calls.length > 0 && ` · ${att.calls.length} 次工具调用`}
+      {att.live ? '還在做' : took ? `用時 ${took}` : '沒跑起來'}
+      {att.calls.length > 0 && ` · ${att.calls.length} 次工具呼叫`}
       {att.credits !== null && ` · ${att.credits.toFixed(1)} credits`}
       {att.agent && <span className="kt-mono"> · KiroCrew 子 agent {att.agent}</span>}
     </p>
@@ -354,11 +354,11 @@ function AttemptMeta({ att }: { att: OutputAttempt }) {
 }
 
 function Reply({ att }: { att: OutputAttempt }) {
-  if (att.error && !att.reply) return <p className="kt-error">没做成：{att.error}</p>
-  if (!att.reply) return <p className="kt-dim">{att.live ? '它还在做，回复还没出来。' : '没有留下回复。'}</p>
+  if (att.error && !att.reply) return <p className="kt-error">沒做成：{att.error}</p>
+  if (!att.reply) return <p className="kt-dim">{att.live ? '它還在做，回覆還沒出來。' : '沒有留下回復。'}</p>
   return (
     <>
-      {att.error && <p className="kt-error">没做成：{att.error}</p>}
+      {att.error && <p className="kt-error">沒做成：{att.error}</p>}
       <div className="kt-md kt-reply msg-content" data-testid="kt-reply">
         <MarkdownRenderer content={att.reply} />
       </div>
@@ -367,10 +367,10 @@ function Reply({ att }: { att: OutputAttempt }) {
 }
 
 function Calls({ att }: { att: OutputAttempt }) {
-  if (!att.calls.length) return <p className="kt-dim">{att.live ? '还没有工具调用。' : '没有记下工具调用。'}</p>
+  if (!att.calls.length) return <p className="kt-dim">{att.live ? '還沒有工具呼叫。' : '沒有記下工具呼叫。'}</p>
   const t0 = att.started ?? att.calls[0].at
   return (
-    <ol className="kt-calls" aria-label="它做了什么">
+    <ol className="kt-calls" aria-label="它做了什麼">
       {att.calls.map((c, i) => (
         <li key={`${c.at}-${i}`}>
           <time className="kt-mono kt-dim">{fmtClock(Math.max(0, c.at - t0))}</time>
@@ -415,21 +415,21 @@ function SiteTab({ api, run }: { api: AppApi; run: RunDetail }) {
       .catch((e) => setErr(errorText(e)))
       .finally(() => setBusy(false))
   }
-  if (!ended) return <p className="kt-dim">运行结束以后才能打开网站：运行中 app 要在运行分支的目录里合并和跑测试。</p>
+  if (!ended) return <p className="kt-dim">執行結束以後才能開啟網站：執行中 app 要在執行分支的目錄裡合併和執行測試。</p>
   const up = st?.state === 'running' && st.url
   return (
     <div className="kt-site">
       <div className="kt-site-bar">
         {up ? (
           <>
-            <span className="kt-pill tone-ok">● 在跑</span>
+            <span className="kt-pill tone-ok">● 執行中</span>
             <a className="kt-mono" href={st.url!} target="_blank" rel="noreferrer">
               {st.url} ↗
             </a>
             <span className="kt-dim">{st.entry}</span>
             <span className="kt-grow" />
             <button type="button" className="kt-btn is-small" onClick={() => setReload((n) => n + 1)}>
-              刷新
+              重新整理
             </button>
             <button type="button" className="kt-btn is-small is-danger" onClick={() => act(paths.siteStop(run.id))} disabled={busy}>
               停止
@@ -438,9 +438,9 @@ function SiteTab({ api, run }: { api: AppApi; run: RunDetail }) {
         ) : (
           <>
             <button type="button" className="kt-btn is-primary" onClick={() => act(paths.site(run.id))} disabled={busy}>
-              {busy ? '启动中…' : '启动网站'}
+              {busy ? '啟動中…' : '啟動網站'}
             </button>
-            <span className="kt-dim">在本机一个空闲端口上运行团队写的服务（`npm start` 的入口），半小时后自己停。</span>
+            <span className="kt-dim">在本機一個閒置埠上執行團隊寫的服務（`npm start` 的入口），半小時後自己停。</span>
           </>
         )}
       </div>
@@ -454,10 +454,10 @@ function SiteTab({ api, run }: { api: AppApi; run: RunDetail }) {
           {st.error}
         </p>
       )}
-      {up && <iframe key={reload} src={st.url!} title="团队做出来的网站" className="kt-site-frame" />}
+      {up && <iframe key={reload} src={st.url!} title="團隊做出來的網站" className="kt-site-frame" />}
       {st && st.log.length > 0 && (
         <details className="kt-site-log" open={st.state === 'failed'}>
-          <summary>服务的输出（{st.log.length} 行）</summary>
+          <summary>服務的輸出（{st.log.length} 行）</summary>
           <pre className="kt-mono">{st.log.join('\n')}</pre>
         </details>
       )}

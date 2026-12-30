@@ -1,4 +1,4 @@
-# 活动配置
+# 活動設定
 
-- `campaign.json`：这次活动的配置，从知识库《双十一活动方案》写的路径（`mall-campaign.json`）原样复制来。之后方案要改（比如关卡上人定的折扣），改这个文件。
-- `clock.json`：演示环境的服务器时间（见 `../lib/clock.js`）。
+- `campaign.json`：本次活動的設定。從知識庫《雙十一活動方案》指定的路徑原樣複製 `mall-campaign.json`。方案需要調整時，例如人員在關卡決定改折扣，請修改此檔案。
+- `clock.json`：示範環境的伺服器時間（參閱 `../lib/clock.js`）。

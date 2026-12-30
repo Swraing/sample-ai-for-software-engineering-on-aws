@@ -125,7 +125,7 @@ export function TeamGraph({ run, lay, focus, onRole, flashes, reducedMotion, fee
 
   const working = run.roles.filter((l) => WORKING.has(l.status)).length
   const merged = run.roles.filter((l) => l.status === 'merged').length
-  const label = `团队图：${run.roles.length} 个角色，${working} 个在跑，${merged} 个已合并；测试 ${run.tests.passed}/${run.tests.total}。点一个角色只看它。`
+  const label = `團隊圖：${run.roles.length} 個角色，${working} 個執行中，${merged} 個已合併；測試 ${run.tests.passed}/${run.tests.total}。點一個角色只看它。`
 
   return (
     <div className={`kt-graph${lay.orch ? ' is-phased' : ''}`} data-testid="kt-graph">
@@ -173,7 +173,7 @@ export function TeamGraph({ run, lay, focus, onRole, flashes, reducedMotion, fee
             ...(right ? { right: `${((lay.width - (box.x - NODE_W / 2 - 10)) / lay.width) * 100}%` } : { left: `${((box.x + NODE_W / 2 + 10) / lay.width) * 100}%` }),
           }
           return (
-            <div key={card} ref={fitCard} className="kt-ncard" style={style} data-testid="kt-ncard" role="dialog" aria-label={`${byKey.get(card)!.title}做了什么`}
+            <div key={card} ref={fitCard} className="kt-ncard" style={style} data-testid="kt-ncard" role="dialog" aria-label={`${byKey.get(card)!.title}做了什麼`}
                  onMouseEnter={() => hover(card, 0)} onMouseLeave={() => hover(null, 200)}>
               <NodeCard run={run} lane={byKey.get(card)!} onOutputs={onOutputs} />
             </div>
@@ -232,7 +232,7 @@ function Stages({ run, lay, byKey, reducedMotion }: { run: RunDetail; lay: Graph
                 <rect x={-52} y={-12} width={104} height={24} rx={12} />
                 <ParallelDot reducedMotion={reducedMotion} />
                 <text x={6} y={4.5} textAnchor="middle">
-                  同时在跑 {working}
+                  同時執行中 {working}
                 </text>
               </g>
             )}
@@ -276,11 +276,11 @@ function Phases({ run, lay, byKey, reducedMotion, phase, onPhase }: { run: RunDe
               )}
             </text>
             <text className="kt-phase-stages" x={cx} y={48} textAnchor="middle">
-              {p.key === 'init' ? '选流程 · 组队 · 建仓库' : clip([...new Set(lanes.flatMap((l) => l.stage.split(/\s*·\s*/)).filter(Boolean))].join(' · '), Math.max(6, (p.x2 - p.x1) / 13))}
+              {p.key === 'init' ? '選流程 · 組隊 · 建儲存庫' : clip([...new Set(lanes.flatMap((l) => l.stage.split(/\s*·\s*/)).filter(Boolean))].join(' · '), Math.max(6, (p.x2 - p.x1) / 13))}
             </text>
             {!p.used && (
               <text className="kt-phase-note" x={cx} y={lay.rail.y / 2} textAnchor="middle">
-                {p.key === 'operation' ? '本次未执行' : '这次不需要'}
+                {p.key === 'operation' ? '本次未執行' : '這次不需要'}
               </text>
             )}
             {working >= 2 && (
@@ -288,7 +288,7 @@ function Phases({ run, lay, byKey, reducedMotion, phase, onPhase }: { run: RunDe
                 <rect x={-52} y={-12} width={104} height={24} rx={12} />
                 <ParallelDot reducedMotion={reducedMotion} />
                 <text x={6} y={4.5} textAnchor="middle">
-                  同时在跑 {working}
+                  同時執行中 {working}
                 </text>
               </g>
             )}
@@ -306,16 +306,16 @@ function Orchestrator({ run, lay, flash }: { run: RunDetail; lay: GraphLayout; f
   const active = run.status !== 'done' && run.status !== 'failed' && run.status !== 'stopped'
   return (
     <g className={`kt-orch${active ? ' is-active' : ''}`} transform={`translate(${o.x},${o.y})`} data-testid="kt-orch">
-      <title>{`编排器：做 AI-DLC 初始化阶段的事（选流程、组队、建仓库），之后按依赖派活、合入、跑检查、打回。它是确定性的程序，不是模型。实现：${run.team.orchestrator}`}</title>
+      <title>{`協調器：做 AI-DLC 初始化階段的事（選流程、組隊、建儲存庫），之後按依賴派工、合併、跑檢查、退回。它是確定性的程式，不是模型。實現：${run.team.orchestrator}`}</title>
       <rect className="kt-orch-body" x={-w / 2} y={-h / 2} width={w} height={h} rx={18} />
       <text className="kt-orch-title" y={-14} textAnchor="middle">
         Orchestrator
       </text>
       <text className="kt-orch-cn" y={6} textAnchor="middle">
-        编排器
+        協調器
       </text>
       <text className="kt-orch-sub" y={26} textAnchor="middle">
-        0 初始化 · 组队、建仓库
+        0 初始化 · 組隊、建儲存庫
       </text>
       {flash && <rect key={flash.n} className={`kt-node-flash is-${flash.tone}`} x={-w / 2 - 5} y={-h / 2 - 5} width={w + 10} height={h + 10} rx={22} />}
     </g>
@@ -351,7 +351,7 @@ function Roster({ run, lay }: { run: RunDetail; lay: GraphLayout }) {
   return (
     <g className="kt-roster" transform={`translate(${o.x},${top})`} data-testid="kt-roster">
       <text className="kt-roster-title" y={0} textAnchor="middle">
-        {run.roster?.length ? `团队 ${run.roster.length} 人 · 这次 ${picked} 位` : `团队 · ${picked} 人`}
+        {run.roster?.length ? `團隊 ${run.roster.length} 人 · 這次 ${picked} 位` : `團隊 · ${picked} 人`}
       </text>
       {groups.map((g) => {
         const head = y
@@ -364,7 +364,7 @@ function Roster({ run, lay }: { run: RunDetail; lay: GraphLayout }) {
             const title = l?.title ?? people.get(key)?.title ?? key
             return (
               <g key={key} className="kt-roster-item is-bench" transform={`translate(0,${at})`} data-state="bench">
-                <title>{`${title}：${l?.status === 'skipped' && l.summary ? `${l.summary}，` : '这次的需求用不到这个岗位，'}不进工作流`}</title>
+                <title>{`${title}：${l?.status === 'skipped' && l.summary ? `${l.summary}，` : '這次的需求用不到這個角色，'}不進工作流`}</title>
                 <rect x={-w / 2 + 8} y={-7.5} width={w - 8} height={15} rx={7.5} />
                 <circle cx={-w / 2 + 18} cy={0.5} r={3.5} />
                 <text x={-w / 2 + 28} y={4.5}>
@@ -389,7 +389,7 @@ function Roster({ run, lay }: { run: RunDetail; lay: GraphLayout }) {
         return (
           <g key={g.key}>
             <text className="kt-roster-group" x={-w / 2} y={head + 4}>
-              {expertName(g.key)}专家{g.keys.length > 1 ? ` ×${g.keys.length}` : ''}
+              {expertName(g.key)}專家{g.keys.length > 1 ? ` ×${g.keys.length}` : ''}
             </text>
             {rows}
           </g>
@@ -412,16 +412,16 @@ function Rail({ run, lay, head, byKey, focus, flash }: { run: RunDetail; lay: Gr
       <line className="kt-rail-base" x1={x1} y1={y} x2={x2} y2={y} />
       {anyMerged && <line className="kt-rail-fill" x1={x1} y1={y} x2={head} y2={y} />}
       <text className="kt-rail-label" x={x1} y={y - 18}>
-        运行分支 <tspan className="kt-mono">{run.branch}</tspan>
+        執行分支 <tspan className="kt-mono">{run.branch}</tspan>
       </text>
       <text className="kt-rail-sub" x={x1} y={y + 24}>
-        基线 <tspan className="kt-mono">{run.base}</tspan>
+        基線 <tspan className="kt-mono">{run.base}</tspan>
       </text>
       {[...latest.entries()].map(([role, m]) => {
         const mx = lay.mergeX.get(role)
         const lane = byKey.get(role)
         if (mx === undefined || !lane) return null
-        const tip = `${lane.title}：${m.status === 'conflict' ? `合入冲突${m.note ? `（${m.note}）` : ''}` : `已合入 ${m.sha}`}${m.count > 1 ? `，共合入 ${m.count} 次` : ''}`
+        const tip = `${lane.title}：${m.status === 'conflict' ? `合併衝突${m.note ? `（${m.note}）` : ''}` : `已合併 ${m.sha}`}${m.count > 1 ? `，共合併 ${m.count} 次` : ''}`
         return (
           <g key={role} className={`kt-rail-dot is-${m.status}${focus && focus !== role ? ' is-dim' : ''}`} transform={`translate(${mx},${y})`}>
             <title>{tip}</title>
@@ -448,7 +448,7 @@ function Station({ run, lay, flash }: { run: RunDetail; lay: GraphLayout; flash?
   const fail = total ? (failed / total) * c : 0
   const tone = !total ? 'none' : failed ? 'fail' : 'pass'
   return (
-    <g className={`kt-station is-${tone}`} transform={`translate(${st.x},${st.y})`} data-testid="kt-station" role="img" aria-label={total ? `测试 ${passed}/${total}` : '还没跑过测试'}>
+    <g className={`kt-station is-${tone}`} transform={`translate(${st.x},${st.y})`} data-testid="kt-station" role="img" aria-label={total ? `測試 ${passed}/${total}` : '還沒跑過測試'}>
       <circle className="kt-station-bg" r={st.r} />
       <circle className="kt-station-track" r={r} />
       {pass > 0 && <circle className="kt-station-pass" r={r} strokeDasharray={`${pass} ${c}`} transform="rotate(-90)" />}
@@ -457,7 +457,7 @@ function Station({ run, lay, flash }: { run: RunDetail; lay: GraphLayout; flash?
         {total ? `${passed}/${total}` : '—'}
       </text>
       <text className="kt-station-label" y={-st.r - 9} textAnchor="middle">
-        🧪 测试
+        🧪 測試
       </text>
       {flash && <circle key={flash.n} className={`kt-station-flash is-${flash.tone}`} r={st.r + 3} />}
     </g>
@@ -476,41 +476,41 @@ function Quiet({ lane }: { lane: Lane }) {
   const last = lane.agent?.last_activity
   if (!last) return <>卡住</>
   const s = Math.max(0, now - last)
-  return <>静了 {s < 60 ? `${Math.round(s)} 秒` : `${Math.round(s / 60)} 分钟`}</>
+  return <>靜了 {s < 60 ? `${Math.round(s)} 秒` : `${Math.round(s / 60)} 分鐘`}</>
 }
 
 function subLine(lane: Lane, lanes: Lane[]) {
-  if (lane.status === 'merged' && lane.gate === 'pending') return `等人批准${lane.gate_label || ''}`
+  if (lane.status === 'merged' && lane.gate === 'pending') return `等待人工核准${lane.gate_label || ''}`
   switch (lane.status) {
     case 'skipped':
-      return clip(lane.summary || '跳过：本项目用不到', 8.2)
+      return clip(lane.summary || '略過：本專案用不到', 8.2)
     case 'waiting':
-      if (lane.awaiting_member) return '等人加成员'
+      if (lane.awaiting_member) return '等人加成員'
       return clip(waitingText(lane, lanes), 8.2)
     case 'queued':
       return '等 KiroCrew 放行'
     case 'running':
       return (
         <>
-          在跑 · <Elapsed lane={lane} />
+          執行中 · <Elapsed lane={lane} />
         </>
       )
     case 'fixing':
       return (
         <>
-          修复中 · <Elapsed lane={lane} />
+          修正中 · <Elapsed lane={lane} />
         </>
       )
     case 'stalled':
       return <Quiet lane={lane} />
     case 'awaiting_approval':
-      return '✋ 等你批准'
+      return '✋ 等待你核准'
     case 'done':
-      return lane.writable.length ? '完成 · 待合并' : `完成 · ${fmtClock(lane.active_s)}`
+      return lane.writable.length ? '完成 · 待合併' : `完成 · ${fmtClock(lane.active_s)}`
     case 'merged':
-      return lane.deployed ? `已部署 · :${lane.deployed.url.split(':').pop()?.replace(/\/$/, '')}` : `已合并 · ${fmtClock(lane.active_s)}`
+      return lane.deployed ? `已部署 · :${lane.deployed.url.split(':').pop()?.replace(/\/$/, '')}` : `已合併 · ${fmtClock(lane.active_s)}`
     case 'failed':
-      return '✕ 失败'
+      return '✕ 失敗'
     default:
       return laneMeta(lane).label
   }
@@ -523,14 +523,14 @@ function GraphNode({ lane, lanes, box, focus, off = false, flash, onRole, reduce
   const working = WORKING.has(lane.status)
   const ticker = !quiet && LIVE.has(lane.status) && lane.agent?.last_tool ? lane.agent.last_tool : null
   const badges: Array<{ text: string; tone: string }> = []
-  if (lane.attempt > 1) badges.push({ text: `第 ${lane.attempt} 轮`, tone: 'fix' })
+  if (lane.attempt > 1) badges.push({ text: `第 ${lane.attempt} 輪`, tone: 'fix' })
   if (lane.violations.length) badges.push({ text: `越界 ${lane.violations.length}`, tone: 'bad' })
-  if (lane.status === 'queued') badges.push({ text: '排队', tone: 'queue' })
+  if (lane.status === 'queued') badges.push({ text: '排隊', tone: 'queue' })
   if (lane.status === 'stalled') badges.push({ text: '⚠ 卡住', tone: 'warn' })
-  if (lane.gate === 'pending') badges.push({ text: '等你批准', tone: 'gate' })
-  if (lane.awaiting_member && lane.status === 'waiting') badges.push({ text: '缺成员', tone: 'warn' })
+  if (lane.gate === 'pending') badges.push({ text: '等待你核准', tone: 'gate' })
+  if (lane.awaiting_member && lane.status === 'waiting') badges.push({ text: '缺成員', tone: 'warn' })
   const isFocus = focus === lane.key
-  const name = `${lane.stage ? `${lane.stage} · ` : ''}${lane.title}${lane.doing ? `（${lane.doing}）` : ''}：${meta.label}${lane.attempt > 1 ? `，第 ${lane.attempt} 轮` : ''}${lane.violations.length ? `，越界改了 ${lane.violations.join('、')}` : ''}${lane.status === 'waiting' ? `，${waitingText(lane, lanes)}` : ''}${ticker ? `，正在：${ticker}` : ''}`
+  const name = `${lane.stage ? `${lane.stage} · ` : ''}${lane.title}${lane.doing ? `（${lane.doing}）` : ''}：${meta.label}${lane.attempt > 1 ? `，第 ${lane.attempt} 輪` : ''}${lane.violations.length ? `，越界改了 ${lane.violations.join('、')}` : ''}${lane.status === 'waiting' ? `，${waitingText(lane, lanes)}` : ''}${ticker ? `，正在：${ticker}` : ''}`
   const onKey = (e: KeyboardEvent<SVGGElement>) => {
     if (e.key !== 'Enter' && e.key !== ' ') return
     e.preventDefault()
@@ -613,7 +613,7 @@ function RetryChip({ lane, box, onRetry }: { lane: Lane; box: NodeBox; onRetry: 
       transform={`translate(${box.x + NODE_W / 2 - 34},${box.y + NODE_H / 2 + 14})`}
       role="button"
       tabIndex={0}
-      aria-label={`重试${lane.title}`}
+      aria-label={`重試${lane.title}`}
       onClick={go}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -622,10 +622,10 @@ function RetryChip({ lane, box, onRetry }: { lane: Lane; box: NodeBox; onRetry: 
         }
       }}
     >
-      <title>{`重试${lane.title}：再给它一轮`}</title>
+      <title>{`重試${lane.title}：再給它一輪`}</title>
       <rect x={-32} y={-12} width={64} height={24} rx={12} />
       <text y={4.5} textAnchor="middle">
-        ↻ 重试
+        ↻ 重試
       </text>
     </g>
   )
@@ -637,9 +637,9 @@ function GateChips({ lane, box, onGate }: { lane: Lane; box: NodeBox; onGate?: (
   if (lane.gate === 'discussing') {
     return (
       <g className="kt-gate" transform={`translate(${box.x},${box.y + NODE_H / 2 + 22})`} data-testid="kt-gate">
-        <g className="kt-gate-chip is-talking is-static" aria-label={`${lane.title}在回答你的讨论`}>
+        <g className="kt-gate-chip is-talking is-static" aria-label={`${lane.title}在回答你的討論`}>
           <rect x={-56} y={-13} width={112} height={26} rx={13} />
-          <text y={5} textAnchor="middle">讨论中 · 在回答</text>
+          <text y={5} textAnchor="middle">討論中 · 在回答</text>
         </g>
       </g>
     )
@@ -672,14 +672,14 @@ function GateChips({ lane, box, onGate }: { lane: Lane; box: NodeBox; onGate?: (
     <g className="kt-gate" transform={`translate(${box.x},${box.y + NODE_H / 2 + 22})`} data-testid="kt-gate">
       {lane.can_discuss ? (
         <>
-          {lane.overrule ? chip('approve', '仍然批准', -52, 104) : chip('approve', `✓ 批准${label}`, -52, 104)}
-          {chip('discuss', '讨论', 26, 44)}
-          {chip('revise', lane.overrule ? '再改一轮' : '退回', lane.overrule ? 92 : 80, lane.overrule ? 60 : 44)}
+          {lane.overrule ? chip('approve', '仍然核准', -52, 104) : chip('approve', `✓ 核准${label}`, -52, 104)}
+          {chip('discuss', '討論', 26, 44)}
+          {chip('revise', lane.overrule ? '再改一輪' : '退回', lane.overrule ? 92 : 80, lane.overrule ? 60 : 44)}
         </>
       ) : (
         <>
-          {lane.overrule ? chip('approve', '仍然批准', -28, 104) : chip('approve', `✓ 批准${label}`, -28, 104)}
-          {chip('revise', lane.overrule ? '再改一轮' : '退回', lane.overrule ? 60 : 52, lane.overrule ? 68 : 52)}
+          {lane.overrule ? chip('approve', '仍然核准', -28, 104) : chip('approve', `✓ 核准${label}`, -28, 104)}
+          {chip('revise', lane.overrule ? '再改一輪' : '退回', lane.overrule ? 60 : 52, lane.overrule ? 68 : 52)}
         </>
       )}
     </g>
@@ -687,21 +687,21 @@ function GateChips({ lane, box, onGate }: { lane: Lane; box: NodeBox; onGate?: (
 }
 
 const LEGEND: Array<{ status: Lane['status']; text: string }> = [
-  { status: 'running', text: '在跑' },
-  { status: 'fixing', text: '修复中' },
-  { status: 'queued', text: '排队' },
+  { status: 'running', text: '執行中' },
+  { status: 'fixing', text: '修正中' },
+  { status: 'queued', text: '排隊' },
   { status: 'stalled', text: '卡住' },
-  { status: 'awaiting_approval', text: '等你批准' },
-  { status: 'done', text: '完成·待合并' },
-  { status: 'merged', text: '已合并' },
-  { status: 'failed', text: '失败' },
+  { status: 'awaiting_approval', text: '等待你核准' },
+  { status: 'done', text: '完成·待合併' },
+  { status: 'merged', text: '已合併' },
+  { status: 'failed', text: '失敗' },
   { status: 'waiting', text: '等上游' },
-  { status: 'skipped', text: '跳过' },
+  { status: 'skipped', text: '略過' },
 ]
 
 function Legend() {
   return (
-    <div className="kt-legend" role="note" aria-label="图例">
+    <div className="kt-legend" role="note" aria-label="圖例">
       {LEGEND.map((l) => (
         <span key={l.status} className={`kt-legend-item is-${l.status}`}>
           <i aria-hidden="true" />
@@ -715,15 +715,15 @@ function Legend() {
       </span>
       <span className="kt-legend-item is-p-merge">
         <b aria-hidden="true" />
-        合入运行分支
+        合併執行分支
       </span>
       <span className="kt-legend-item is-p-pass">
         <b aria-hidden="true" />
-        测试全绿
+        測試全綠
       </span>
       <span className="kt-legend-item is-p-fail">
         <b aria-hidden="true" />
-        测试有红 / 打回
+        測試有紅 / 退回
       </span>
     </div>
   )

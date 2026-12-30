@@ -6,7 +6,7 @@
  * run's replay, a decision at its gate, the checks on the 测试墙, the PR on the 签字单.
  *
  * One look with the other two views: the board's title row (the delivery's name, its Issue and status pills), the CTO
- * view's cards (eyebrow, big number, a mini chart, the links at the foot), charts (stream.tsx, in the 每周上线 style, with
+ * view's cards (eyebrow, big number, a mini chart, the links at the foot), charts (stream.tsx, in the 每週上线 style, with
  * a table view) and tables, and the board's line icons for the roles and the moments.
  *
  * A run of this app (实测, or still going) has its 价值流 from `GET /cto/flow`; a delivery of the simulated history has
@@ -20,8 +20,8 @@ import { RoleIcon } from '../board/RoleIcon'
 import { errorText } from '../board/useBoard'
 import type { BoardEntry, CtoEntry, ItemEntry } from '../nav'
 import { MiniCycle, MiniSplit, fmtSec } from './charts'
-import { KIND, SIZE, baseCycles, day1, md, money, waited } from './metrics'
-import { StreamChart, VS_COLOR, VS_NAME, boardAt, markAt, segAt, segKind } from './stream'
+import { COL_LABEL, GATE_LABEL, KIND, SIZE, baseCycles, day1, md, money, waited } from './metrics'
+import { StreamChart, VS_COLOR, VS_NAME, boardAt, markAt, segAt, segKind, flowLabel } from './stream'
 import { CTO_CSS } from './styles'
 import { KIT_CSS } from '../kit'
 import type { CtoData, CtoFlow, CtoItem, CtoWip } from './types'
@@ -44,7 +44,7 @@ export function similarReal(items: CtoItem[], x: { line: number; kind: string })
 }
 
 const BACK_KINDS = new Set(['bounce', 'check', 'review'])
-const PR_STATE: Record<string, string> = { open: '待合并', merged: '已合入 main', signed: '已签字放行' }
+const PR_STATE: Record<string, string> = { open: '待合併', merged: '已合併 main', signed: '已簽核放行' }
 const localDay = (t: number) => {
   const d = new Date(t * 1000)
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -96,7 +96,7 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
   useEffect(() => {
     if (!flow || looked.current || entry.at === undefined || returning) return
     looked.current = true
-    setTimeout(() => document.querySelector('[data-testid="item-root"] section[aria-label="价值流"]')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 80)
+    setTimeout(() => document.querySelector('[data-testid="item-root"] section[aria-label="價值流程"]')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 80)
   }, [flow]) // eslint-disable-line react-hooks/exhaustive-deps
   // the tab with no delivery in hand: the newest 实测
   useEffect(() => {
@@ -104,7 +104,7 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
     if (newest?.real) onItem({ run: newest.real })
   }, [data]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const backBtn = onBack && <button type="button" className="kt-btn" onClick={onBack}>← 返回{entry.from === 'board' ? '团队看板' : ' CTO 视图'}</button>
+  const backBtn = onBack && <button type="button" className="kt-btn" onClick={onBack}>← 返回{entry.from === 'board' ? '團隊看板' : ' CTO 檢視'}</button>
   const shell = (body: ReactNode) => (
     <div className={`kt-root cto-root cto-item${projection ? ' is-projection' : ''}`} data-testid="item-root">
       <style>{BOARD_CSS}</style>
@@ -113,14 +113,14 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
       {body}
     </div>
   )
-  if (!data || !base) return shell(<p className="cto-dim">{error ? `交付详情的数据拿不到：${error}` : '正在读取交付…'}</p>)
+  if (!data || !base) return shell(<p className="cto-dim">{error ? `交付詳情的資料拿不到：${error}` : '正在讀取交付…'}</p>)
   const { item, wip } = findSubject(data, entry)
   const x = item ?? wip
   if (!x) {
     return shell(
       <>
-        <div className="cto-top"><Crumb name="没有这项交付" onCto={() => onCto({})} /><span className="cto-grow" />{backBtn}</div>
-        <p className="cto-dim">CTO 视图里没有这项交付（{entry.run ?? entry.issue}）：它可能已从列表中删除。</p>
+        <div className="cto-top"><Crumb name="沒有這項交付" onCto={() => onCto({})} /><span className="cto-grow" />{backBtn}</div>
+        <p className="cto-dim">CTO 檢視裡沒有這項交付（{entry.run ?? entry.issue}）：它可能已從清單中刪除。</p>
       </>,
     )
   }
@@ -130,7 +130,7 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
   const real = !!item?.real
   const going = !item && !!wip?.live
   const twin = run ? undefined : similarReal(data.items, x)
-  const cycle = item ? (item.mins != null ? `${item.mins} 分钟` : `${day1(item.cyc)} 天`) : flow ? fmtSec(flow.end) : '—'
+  const cycle = item ? (item.mins != null ? `${item.mins} 分鐘` : `${day1(item.cyc)} 天`) : flow ? fmtSec(flow.end) : '—'
   const cycleDays = item ? (item.mins != null ? item.mins / 1440 : item.cyc) : flow ? flow.end / 86400 : 0
   const created = item?.created ?? (flow ? localDay(flow.issue.created_at) : undefined)
   const fix = (issue: string) => data.items.find((i) => i.issue === issue)
@@ -153,61 +153,61 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
         <Crumb name={x.t} onCto={() => onCto({ hl: key })} />
         <span className="cto-grow" />
         <div className="cto-item-act cto-noprint">
-          {going && wip?.state === 'wait' && wip.role && <button type="button" className="kt-btn is-primary" onClick={() => onBoard({ run, gate: wip.role })}>去审批 ↗</button>}
-          {run && <button type="button" className="kt-btn" onClick={() => onBoard({ run })}>在团队看板中查看 ↗</button>}
-          {real && <button type="button" className="kt-btn" onClick={() => onBoard({ run, replay: 30 })}>▶ 回放 ↗</button>}
+          {going && wip?.state === 'wait' && wip.role && <button type="button" className="kt-btn is-primary" onClick={() => onBoard({ run, gate: wip.role })}>前往審核 ↗</button>}
+          {run && <button type="button" className="kt-btn" onClick={() => onBoard({ run })}>在團隊看板中檢視 ↗</button>}
+          {real && <button type="button" className="kt-btn" onClick={() => onBoard({ run, replay: 30 })}>▶ 重播 ↗</button>}
           {backBtn}
         </div>
       </div>
       <header className="cto-item-head">
         <h2 className="kt-run-title">{x.t}</h2>
         {x.issue && (
-          <button type="button" className="kt-pill tone-info kt-mono kt-pill-btn" onClick={() => onCto({ hl: key })} title="在 CTO 视图的交付清单中找到这一项">{x.issue}</button>
+          <button type="button" className="kt-pill tone-info kt-mono kt-pill-btn" onClick={() => onCto({ hl: key })} title="在 CTO 檢視的交付清單中找到這一項">{x.issue}</button>
         )}
         <span className={`kt-pill ${real ? 'tone-ok' : going ? 'tone-run is-live' : 'tone-idle'}`}>
           <i aria-hidden="true">{real ? '✔' : going ? '●' : '○'}</i>
-          {real ? '实测' : going ? '进行中' : item ? '模拟' : '模拟 · 进行中'}
+          {real ? '實測' : going ? '進行中' : item ? '模擬' : '模擬 · 進行中'}
         </span>
         <span className="cto-org">{x.reporter ? `${x.reporter}提出 · ` : ''}{M.lines[x.line]} · {KIND[x.kind]} · {sizeName}</span>
       </header>
       {wip && (
         <p className="cto-item-now" data-testid="item-now">
-          {wip.state === 'wait' ? `此刻：${wip.gate}，已等 ${waited(wip.hours ?? 0)}，${wip.focus ?? ''}` : wip.state === 'agent' ? `此刻：agent 在做 · ${wip.col} · ${wip.members} 位成员` : `此刻：在需求池，${wip.mins} 分钟前提交，待组队`}
+          {wip.state === 'wait' ? `此刻：${GATE_LABEL[wip.gate ?? ''] ?? wip.gate}，已等 ${waited(wip.hours ?? 0)}，${wip.focus ?? ''}` : wip.state === 'agent' ? `此刻：agent 在做 · ${COL_LABEL[wip.col] ?? wip.col} · ${wip.members} 位成員` : `此刻：在需求池，${wip.mins} 分鐘前提交，待組隊`}
         </p>
       )}
 
-      <section className="cto-cards cto-item-cards" aria-label="这项交付的四个数">
-        <article className="cto-card" aria-label="周期">
-          <div className="cto-eyebrow">周期</div>
+      <section className="cto-cards cto-item-cards" aria-label="這項交付的四個數">
+        <article className="cto-card" aria-label="週期">
+          <div className="cto-eyebrow">週期</div>
           <div className="cto-value" data-testid="item-cycle">{cycle}</div>
-          <div className="cto-desc">{created ? `Issue ${md(created)} 创建` : 'Issue 创建'}{item ? ` → ${md(item.ship)} 签字放行` : ' → 进行中'}</div>
+          <div className="cto-desc">{created ? `Issue ${md(created)} 建立` : 'Issue 建立'}{item ? ` → ${md(item.ship)} 簽核放行` : ' → 進行中'}</div>
           <MiniCycle size={sizeName} before={base[x.size]} days={cycleDays} now={cycle} />
           <div className="cto-legend">
-            <span><i className="cto-dot" style={{ background: 'var(--deemph)' }} />以前同规模</span>
-            <span><i className="cto-dot" style={{ background: 'var(--s4)' }} />这次</span>
+            <span><i className="cto-dot" style={{ background: 'var(--deemph)' }} />以前同規模</span>
+            <span><i className="cto-dot" style={{ background: 'var(--s4)' }} />這次</span>
           </div>
-          <div className="cto-foot"><button type="button" className="cto-link" onClick={() => onCto({ at: 'fast' })}>CTO 视图「更快」↗</button></div>
+          <div className="cto-foot"><button type="button" className="cto-link" onClick={() => onCto({ at: 'fast' })}>CTO 檢視「更快」↗</button></div>
         </article>
 
         {flow ? (
-          <article className="cto-card" aria-label="时间花在哪">
-            <div className="cto-eyebrow">时间花在哪</div>
+          <article className="cto-card" aria-label="時間分配">
+            <div className="cto-eyebrow">時間分配</div>
             <div className="cto-value">{fmtSec(flow.agent_s)}</div>
-            <div className="cto-desc">agent 在做 · 等人批准 {fmtSec(flow.person_s)}（{flow.gates} 次关卡）</div>
+            <div className="cto-desc">agent 在做 · 等待人工核准 {fmtSec(flow.person_s)}（{flow.gates} 次關卡）</div>
             <MiniSplit total={fmtSec(flow.end)} parts={split.map(({ k, s }) => ({ label: VS_NAME[k], s, color: VS_COLOR[k], onPick: () => toPart(k) }))} />
             <div className="cto-legend">
               {split.filter((p) => p.s > 0).map(({ k, s }) => (
-                <button type="button" key={k} onClick={() => toPart(k)} title={k === 'person' ? '到看板上的第一个关卡' : '在看板上回放'}>
+                <button type="button" key={k} onClick={() => toPart(k)} title={k === 'person' ? '到看板上的第一個關卡' : '在看板上重播'}>
                   <i className="cto-sw" style={{ background: VS_COLOR[k] }} />{VS_NAME[k]}<b>{fmtSec(s)}</b>
                 </button>
               ))}
             </div>
           </article>
         ) : (
-          <article className="cto-card" aria-label="签字">
-            <div className="cto-eyebrow">签字放行</div>
+          <article className="cto-card" aria-label="簽核">
+            <div className="cto-eyebrow">簽核放行</div>
             <div className="cto-value">{item ? md(item.ship) : '—'}</div>
-            <div className="cto-desc">{item?.signer ? `${item.signer} 签字` : '还没有交付'}</div>
+            <div className="cto-desc">{item?.signer ? `${item.signer} 簽核` : '還沒有交付'}</div>
           </article>
         )}
 
@@ -215,61 +215,61 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
           <article className="cto-card" aria-label="成本">
             <div className="cto-eyebrow">成本</div>
             <div className="cto-value">{flow.credits ?? '—'}<span className="cto-of">credits</span></div>
-            <div className="cto-desc">{members.length} 位 agent 成员 · 人做了 {flow.decisions.length} 个决定{item ? '、1 次签字' : ''}</div>
-            <div className="cto-chips" aria-label="成员">
+            <div className="cto-desc">{members.length} 位 agent 成員 · 人做了 {flow.decisions.length} 個決定{item ? '、1 次簽核' : ''}</div>
+            <div className="cto-chips" aria-label="成員">
               {flow.team.map((m) => (
-                <span key={m.key} className={`cto-chip${m.skipped ? ' is-idle' : ''}`} title={m.skipped ? `${m.title}：这次不参与` : `${m.title}：${m.credits} credits`}>
+                <span key={m.key} className={`cto-chip${m.skipped ? ' is-idle' : ''}`} title={m.skipped ? `${m.title}：這次不參與` : `${m.title}：${m.credits} credits`}>
                   <RoleIcon role={m.icon} size={16} />
                 </span>
               ))}
             </div>
-            <div className="cto-foot"><button type="button" className="cto-link" onClick={() => onBoard({ run, focus: 'lanes' })}>看每位成员的用量 ↗</button></div>
+            <div className="cto-foot"><button type="button" className="cto-link" onClick={() => onBoard({ run, focus: 'lanes' })}>看每位成員的用量 ↗</button></div>
           </article>
         ) : (
-          <article className="cto-card" aria-label="Issue 与 PR">
+          <article className="cto-card" aria-label="Issue 與 PR">
             <div className="cto-eyebrow">Issue → PR</div>
             <div className="cto-value kt-mono">{x.issue ?? '—'}</div>
-            <div className="cto-desc">{x.pr ? `PR #${x.pr} 合入 main` : '还没有 PR'}</div>
+            <div className="cto-desc">{x.pr ? `PR #${x.pr} 合併 main` : '還沒有 PR'}</div>
           </article>
         )}
 
-        <article className={`cto-card${flow && flow.tests.total ? (flow.tests.passed === flow.tests.total ? ' is-ok' : ' is-bad') : ''}`} aria-label="更稳">
-          <div className="cto-eyebrow">更稳</div>
+        <article className={`cto-card${flow && flow.tests.total ? (flow.tests.passed === flow.tests.total ? ' is-ok' : ' is-bad') : ''}`} aria-label="更穩">
+          <div className="cto-eyebrow">更穩</div>
           {flow ? (
             <>
               <div className="cto-value">{flow.tests.passed}<span className="cto-of">/{flow.tests.total}</span></div>
-              <div className="cto-desc">检查 {flow.tests.passed}/{flow.tests.total} 通过 · 企业统一下发 {flow.tests.enterprise} 项，agent 改不了</div>
-              <button type="button" className="kt-segs cto-segs" aria-label="在团队看板的测试墙上看每一项" onClick={() => onBoard({ run, focus: 'tests' })}>
+              <div className="cto-desc">檢查 {flow.tests.passed}/{flow.tests.total} 通過 · 企業統一下發 {flow.tests.enterprise} 項，agent 改不了</div>
+              <button type="button" className="kt-segs cto-segs" aria-label="在團隊看板的測試牆上看每一項" onClick={() => onBoard({ run, focus: 'tests' })}>
                 {Array.from({ length: flow.tests.total }, (_, i) => <i key={i} className={i < flow.tests.passed ? 'is-pass' : 'is-fail'} />)}
               </button>
               <div className="cto-legend">
-                <button type="button" disabled={!firstBack} onClick={() => firstBack && onBoard(markAt(run as string, firstBack))} title={firstBack ? '看板回放到第一次退回' : undefined}>
-                  <RoleIcon role="bounce" size={14} />退回 {sentBack} 次：人 {flow.sent_back.person} · 审查 {flow.sent_back.review} · 检查 {flow.sent_back.checks}{firstBack ? ' ↗' : ''}
+                <button type="button" disabled={!firstBack} onClick={() => firstBack && onBoard(markAt(run as string, firstBack))} title={firstBack ? '看板重播到第一次退回' : undefined}>
+                  <RoleIcon role="bounce" size={14} />退回 {sentBack} 次：人 {flow.sent_back.person} · 審查 {flow.sent_back.review} · 檢查 {flow.sent_back.checks}{firstBack ? ' ↗' : ''}
                 </button>
               </div>
               {flow.risks.map((r, i) => (
                 <div className="cto-legend" key={i}>
-                  <button type="button" data-testid="cto-item-risk" onClick={() => onBoard({ run: run as string, ...(r.role ? { role: r.role } : {}), at: Math.round(r.at) })} title="看板回放到这次退回">
-                    拦下的风险：{r.what}{r.amount != null ? ` ${money(r.amount)}` : ''}（{r.gate}关卡）↗
+                  <button type="button" data-testid="cto-item-risk" onClick={() => onBoard({ run: run as string, ...(r.role ? { role: r.role } : {}), at: Math.round(r.at) })} title="看板重播到這次退回">
+                    攔下的風險：{r.what}{r.amount != null ? ` ${money(r.amount)}` : ''}（{flowLabel(r.gate)}關卡）↗
                   </button>
                 </div>
               ))}
             </>
           ) : (
-            <div className="cto-value">{item?.origin ? '缺陷修复' : `${item?.defects?.length ?? 0}`}{!item?.origin && <span className="cto-of">项上线后缺陷</span>}</div>
+            <div className="cto-value">{item?.origin ? '缺陷修正' : `${item?.defects?.length ?? 0}`}{!item?.origin && <span className="cto-of">項上線後缺陷</span>}</div>
           )}
           <Defects x={x} fix={fix} onItem={onItem} />
         </article>
       </section>
 
-      <section className="cto-card" aria-label="价值流">
+      <section className="cto-card" aria-label="價值流程">
         <div className="cto-chart-head">
-          <h3>价值流</h3>
-          <span className="cto-dim">{flow ? `从 Issue 创建到${flow.marks.some((m) => m.kind === 'signoff') ? '签字放行' : '此刻'}，共 ${fmtSec(flow.end)} · 点任一段或任一时刻，到团队看板的那个环节` : '模拟交付，没有运行记录：环节明细只有真实运行才有。'}</span>
+          <h3>價值流程</h3>
+          <span className="cto-dim">{flow ? `從 Issue 建立到${flow.marks.some((m) => m.kind === 'signoff') ? '簽核放行' : '此刻'}，共 ${fmtSec(flow.end)} · 點任一段或任一時刻，到團隊看板的那個階段` : '模擬交付，沒有執行記錄：階段明細只有真實執行才有。'}</span>
           <span className="cto-grow" />
           {flow && (
-            <div className="cto-seg cto-noprint" role="group" aria-label="图或表格">
-              <button type="button" aria-pressed={!asTable} onClick={() => setAsTable(false)}>图</button>
+            <div className="cto-seg cto-noprint" role="group" aria-label="圖或表格">
+              <button type="button" aria-pressed={!asTable} onClick={() => setAsTable(false)}>圖</button>
               <button type="button" aria-pressed={asTable} onClick={() => setAsTable(true)}>表格</button>
             </div>
           )}
@@ -278,20 +278,20 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
           <>
             <div className="cto-legend">
               {(['agent', 'rework', 'person'] as const).map((k) => <span key={k}><i className="cto-sw" style={{ background: VS_COLOR[k] }} />{VS_NAME[k]}</span>)}
-              <span className="cto-dim">· 色块上方是参与的角色，下方是关键时刻</span>
-              {atSeg && entry.at !== undefined && <span className="kt-where-why" data-testid="item-at">团队看板上的 {fmtClock(entry.at)} 在「{atSeg.label}」这一段，已框出</span>}
+              <span className="cto-dim">· 色塊上方是參與的角色，下方是關鍵時刻</span>
+              {atSeg && entry.at !== undefined && <span className="kt-where-why" data-testid="item-at">團隊看板上的 {fmtClock(entry.at)} 在「{flowLabel(atSeg.label)}」這一段，已框出</span>}
             </div>
             {asTable ? (
               <table className="cto-table">
-                <thead><tr><th>时间</th><th>环节</th><th>谁</th><th className="is-num">用时</th><th>结论</th><th /></tr></thead>
+                <thead><tr><th>時間</th><th>階段</th><th>誰</th><th className="is-num">用時</th><th>結論</th><th /></tr></thead>
                 <tbody>
                   {flow.segments.map((s, i) => (
                     <tr key={`${s.from}-${s.label}`} className={i === segAt(flow.segments, entry.at) ? 'is-hl' : undefined}>
                       <td className="kt-mono">{fmtClock(s.from)}–{fmtClock(s.to)}</td>
-                      <td><span className="cto-kind"><i className="cto-sw" style={{ background: VS_COLOR[segKind(s)] }} />{s.label}</span></td>
-                      <td>{s.who === 'person' ? '负责人' : s.roles.map((k) => flow.titles[k] ?? k).join('、')}</td>
+                      <td><span className="cto-kind"><i className="cto-sw" style={{ background: VS_COLOR[segKind(s)] }} />{flowLabel(s.label)}</span></td>
+                      <td>{s.who === 'person' ? '負責人' : s.roles.map((k) => flow.titles[k] ?? k).join('、')}</td>
                       <td className="is-num">{fmtSec(s.to - s.from)}</td>
-                      <td>{s.decision ?? ''}</td>
+                      <td>{flowLabel(s.decision ?? '')}</td>
                       <td><button type="button" className="cto-link" onClick={() => onBoard(boardAt(run, s))}>看板 ↗</button></td>
                     </tr>
                   ))}
@@ -305,34 +305,34 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
           twin?.real && (
             <div className="cto-item-twinrow" data-testid="item-twin">
               <div>
-                <div className="cto-eyebrow">同类实测</div>
+                <div className="cto-eyebrow">同類實測</div>
                 <b>{twin.t}</b>
-                <div className="cto-dim">{M.lines[twin.line]} · {KIND[twin.kind]} · {twin.mins} 分钟 · 检查 {twin.tests} 通过</div>
+                <div className="cto-dim">{M.lines[twin.line]} · {KIND[twin.kind]} · {twin.mins} 分鐘 · 檢查 {twin.tests} 通過</div>
               </div>
-              <button type="button" className="kt-btn is-primary" onClick={() => onItem({ run: twin.real as string })}>看它的价值流 ↗</button>
-              <button type="button" className="kt-btn" onClick={() => onBoard({ run: twin.real as string, replay: 30 })}>在团队看板中回放 ↗</button>
+              <button type="button" className="kt-btn is-primary" onClick={() => onItem({ run: twin.real as string })}>看它的價值流程 ↗</button>
+              <button type="button" className="kt-btn" onClick={() => onBoard({ run: twin.real as string, replay: 30 })}>在團隊看板中重播 ↗</button>
             </div>
           )
         )}
       </section>
 
       {flow && run && flow.decisions.length > 0 && (
-        <section className="cto-card" aria-label="负责人的决定">
+        <section className="cto-card" aria-label="負責人的決定">
           <div className="cto-chart-head">
-            <h3>负责人的决定</h3>
-            <span className="cto-dim">{flow.decisions.length} 个 · 每一个都能在团队看板上回放到那一刻</span>
+            <h3>負責人的決定</h3>
+            <span className="cto-dim">{flow.decisions.length} 個 · 每一個都能在團隊看板上重播到那一刻</span>
           </div>
           <table className="cto-table">
-            <thead><tr><th>时间</th><th>决定</th><th>意见</th><th /></tr></thead>
+            <thead><tr><th>時間</th><th>決定</th><th>意見</th><th /></tr></thead>
             <tbody>
               {flow.decisions.map((d) => {
                 const ok = d.gate.startsWith('批准')
                 return (
                   <tr key={`${d.at}-${d.gate}`}>
                     <td className="kt-mono cto-dim">{fmtClock(d.at)}</td>
-                    <td><span className="cto-gatecell"><span className={`cto-chip is-small${ok ? '' : ' is-back'}`}><RoleIcon role={ok ? 'approved' : 'bounce'} size={14} /></span>{d.gate}</span></td>
+                    <td><span className="cto-gatecell"><span className={`cto-chip is-small${ok ? '' : ' is-back'}`}><RoleIcon role={ok ? 'approved' : 'bounce'} size={14} /></span>{flowLabel(d.gate)}</span></td>
                     <td>{d.note}</td>
-                    <td><button type="button" className="cto-link" onClick={() => onBoard({ run, gate: d.role, at: Math.round(d.at) })}>看板 · 回放到这一刻 ↗</button></td>
+                    <td><button type="button" className="cto-link" onClick={() => onBoard({ run, gate: d.role, at: Math.round(d.at) })}>看板 · 重播到這一刻 ↗</button></td>
                   </tr>
                 )
               })}
@@ -342,17 +342,17 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
       )}
 
       {flow && (
-        <section className={`cto-card${flow.pr?.state === 'merged' ? ' is-ok' : ''}`} aria-label="Issue 与 PR">
+        <section className={`cto-card${flow.pr?.state === 'merged' ? ' is-ok' : ''}`} aria-label="Issue 與 PR">
           <div className="cto-chart-head">
             <h3>Issue → PR</h3>
-            <span className="cto-dim">需求从哪里来，代码怎样合入 main</span>
+            <span className="cto-dim">需求從哪裡來，程式碼怎樣合併 main</span>
           </div>
           <div className="cto-item-chain">
             <div className="cto-chainpart">
               <span className="cto-chip is-plain"><RoleIcon role="issue" size={16} /></span>
               <div>
                 <b className="kt-mono">{x.issue ?? '—'}</b>
-                <div className="cto-dim">{flow.issue.kind}{x.reporter ? ` · ${x.reporter}提出` : ''}{created ? ` · ${md(created)} 创建` : ''}</div>
+                <div className="cto-dim">{flow.issue.kind}{x.reporter ? ` · ${x.reporter}提出` : ''}{created ? ` · ${md(created)} 建立` : ''}</div>
               </div>
             </div>
             <span className="cto-item-arrow" aria-hidden="true">→</span>
@@ -362,17 +362,17 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
                 {flow.pr ? (
                   <button type="button" className="cto-link kt-mono" onClick={() => onBoard({ run, focus: 'signoff' })}>PR #{flow.pr.number} ↗</button>
                 ) : (
-                  <b className="kt-mono">还没有</b>
+                  <b className="kt-mono">還沒有</b>
                 )}
                 <div className="cto-dim">
-                  {flow.pr ? `${flow.pr.head} → main · ${flow.pr.files} 个文件 +${flow.pr.added} −${flow.pr.removed} · ${PR_STATE[flow.pr.state]}` : '交付后开出，签字放行时合入 main'}
+                  {flow.pr ? `${flow.pr.head} → main · ${flow.pr.files} 個檔案 +${flow.pr.added} −${flow.pr.removed} · ${PR_STATE[flow.pr.state]}` : '交付後開出，簽核放行時合併 main'}
                 </div>
               </div>
             </div>
           </div>
         </section>
       )}
-      {error && <div className="kt-banner" role="status">交付详情刷新失败：{error}，显示的是上一次拿到的数据</div>}
+      {error && <div className="kt-banner" role="status">交付詳情重新整理失敗：{error}，顯示的是上一次拿到的資料</div>}
     </>,
   )
 }
@@ -380,7 +380,7 @@ export function ItemView({ entry, onCto, onItem, onBoard, onBack, returning = fa
 function Crumb({ name, onCto }: { name: string; onCto: () => void }) {
   return (
     <nav className="kit-crumb" aria-label="位置">
-      <button type="button" onClick={onCto}>CTO 视图</button>
+      <button type="button" onClick={onCto}>CTO 檢視</button>
       <span aria-hidden="true">›</span>
       <b>{name}</b>
     </nav>
@@ -392,14 +392,14 @@ function Defects({ x, fix, onItem }: { x: CtoItem | CtoWip; fix: (issue: string)
   if (!item) return null
   if (item.origin) {
     return (
-      <div className="cto-foot"><button type="button" className="cto-link" onClick={() => onItem({ issue: item.origin })}>修复 {item.origin} 上线后的缺陷 ↗</button></div>
+      <div className="cto-foot"><button type="button" className="cto-link" onClick={() => onItem({ issue: item.origin })}>修正 {item.origin} 上線後的缺陷 ↗</button></div>
     )
   }
   const ds = item.defects ?? []
-  if (!ds.length) return <div className="cto-foot">上线后缺陷 0</div>
+  if (!ds.length) return <div className="cto-foot">上線後缺陷 0</div>
   return (
     <div className="cto-foot cto-defect">
-      上线后缺陷 {ds.length}：
+      上線後缺陷 {ds.length}：
       {ds.map((d) => {
         const f = fix(d)
         return (

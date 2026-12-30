@@ -9,11 +9,11 @@ describe('format', () => {
     expect(fmtClock(1500)).toBe('25:00')
     expect(fmtClock(3723)).toBe('1:02:03')
     expect(fmtSpan(45)).toBe('45 秒')
-    expect(fmtSpan(1400)).toBe('23 分钟')
-    expect(fmtSpan(3900)).toBe('1 小时 5 分')
-    expect(fmtAgo(2)).toBe('刚刚')
+    expect(fmtSpan(1400)).toBe('23 分鐘')
+    expect(fmtSpan(3900)).toBe('1 小時 5 分')
+    expect(fmtAgo(2)).toBe('剛剛')
     expect(fmtAgo(31)).toBe('31 秒前')
-    expect(fmtAgo(185)).toBe('3 分钟前')
+    expect(fmtAgo(185)).toBe('3 分鐘前')
     expect(fmtCredits(null)).toBe('—')
     expect(fmtCredits(66.5)).toBe('66.5')
   })
@@ -22,7 +22,7 @@ describe('format', () => {
     const r = runningBoard().run!
     const s = saving(r)
     expect(s.saved_s).toBe(1400)
-    expect(fmtSpan(s.saved_s)).toBe('23 分钟')
+    expect(fmtSpan(s.saved_s)).toBe('23 分鐘')
     expect(s.speedup).toBeCloseTo(1.93, 2)
     expect(saving({ wall_s: 100, serial_s: 80 }).saved_s).toBe(0)
   })
@@ -32,7 +32,7 @@ describe('format', () => {
     const reviewer = r.roles.find((l) => l.key === 'reviewer')!
     expect(waitingText(reviewer, r.roles)).toBe('等 后端、前端、运维')
     const tester = { depends_on: ['architect'] }
-    expect(waitingText(tester, r.roles)).toBe('上游都合并了，马上开工')
+    expect(waitingText(tester, r.roles)).toBe('上游都合併了，馬上開始工作')
   })
 
   it('parses a tests event score and clips by rendered width', () => {

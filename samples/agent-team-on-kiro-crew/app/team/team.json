@@ -8,7 +8,7 @@
   "roles": [
     {
       "key": "pm",
-      "title": "产品经理",
+      "title": "產品經理",
       "emoji": "🧭",
       "depends_on": [],
       "writable": [
@@ -17,11 +17,11 @@
       "outputs": [
         "docs/product/acceptance.md"
       ],
-      "brief": "把 README 里的需求写成编号的验收标准 AC-1、AC-2……，每条一句话、可测；写进 docs/product/acceptance.md。"
+      "brief": "把 README 裡的需求寫成編號的驗收標準 AC-1、AC-2……，每條一句話、可測；寫進 docs/product/acceptance.md。"
     },
     {
       "key": "architect",
-      "title": "架构师",
+      "title": "架構師",
       "emoji": "🏛️",
       "depends_on": [
         "pm"
@@ -34,11 +34,11 @@
         "contracts/api.md",
         "docs/architecture/layout.md"
       ],
-      "brief": "按验收标准定 HTTP 接口契约（路径、请求、响应、错误码）写进 contracts/api.md；定后端、前端、测试、运维各自的文件布局写进 docs/architecture/layout.md。"
+      "brief": "按驗收標準定 HTTP 介面契約（路徑、請求、回應、錯誤碼）寫進 contracts/api.md；定後端、前端、測試、維運各自的檔案版面配置寫進 docs/architecture/layout.md。"
     },
     {
       "key": "designer",
-      "title": "UI 设计",
+      "title": "UI 設計",
       "emoji": "🎨",
       "depends_on": [
         "pm"
@@ -51,11 +51,11 @@
         "docs/design/pages.md",
         "frontend/styles/main.css"
       ],
-      "brief": "设计首页、活动详情、报名表单、名单页的结构和交互写进 docs/design/pages.md；写一份能直接用的 frontend/styles/main.css，手机上也好用。"
+      "brief": "設計首頁、活動詳情、報名表單、名單頁的結構和互動寫進 docs/design/pages.md；寫一份能直接用的 frontend/styles/main.css，手機上也好用。"
     },
     {
       "key": "tester",
-      "title": "测试",
+      "title": "測試",
       "emoji": "🧪",
       "depends_on": [
         "architect"
@@ -66,11 +66,11 @@
       "outputs": [
         "tests/"
       ],
-      "brief": "按验收标准和接口契约写测试，用 node --test，零依赖。接口的测试放 tests/api-*.test.js，页面的测试放 tests/web-*.test.js（页面测试直接读 frontend/ 下的文件或调用前端的纯函数，不开浏览器），项目级的检查（npm 脚本、ops/start.sh、Dockerfile，不用起服务就能判断的）放 tests/ops-*.test.js。文件名决定测试失败时打回给谁。每个测试名以验收标准编号开头，比如 `AC-3: 名额满了不能报名`。接口测试自己在随机端口起 backend/server.js。现在实现还没写，测试应该是红的，这是对的。"
+      "brief": "按驗收標準和介面契約寫測試，用 node --test，零相依套件。介面的測試放 tests/api-*.test.js，頁面的測試放 tests/web-*.test.js（頁面測試直接讀 frontend/ 下的檔案或呼叫前端的純函式，無須開啟瀏覽器），整個專案的的檢查（npm 指令碼、ops/start.sh、Dockerfile，不用啟動服務就能判斷的）放 tests/ops-*.test.js。檔名決定測試失敗時打回給誰。每個測試名以驗收標準編號開頭，比如 `AC-3: 名额满了不能报名`。介面測試自己在隨機連接埠起 backend/server.js。目前還沒有實作，預期測試會失敗。"
     },
     {
       "key": "backend",
-      "title": "后端",
+      "title": "後端",
       "emoji": "⚙️",
       "depends_on": [
         "architect",
@@ -82,7 +82,7 @@
       "outputs": [
         "backend/server.js"
       ],
-      "brief": "照 contracts/api.md 实现后端，入口 backend/server.js，同时把 frontend/ 当静态文件提供；零依赖，数据存内存。让 tests/ 里的接口测试变绿。"
+      "brief": "照 contracts/api.md 實作後端，入口 backend/server.js，同時把 frontend/ 當靜態檔案提供；零相依套件，資料存於記憶體。讓 tests/ 裡的介面測試通過。"
     },
     {
       "key": "frontend",
@@ -99,11 +99,11 @@
       "outputs": [
         "frontend/index.html"
       ],
-      "brief": "照 docs/design/pages.md 和 contracts/api.md 写前端页面，只通过 HTTP 接口拿数据；用 frontend/styles/main.css。报名失败要显示原因。"
+      "brief": "照 docs/design/pages.md 和 contracts/api.md 寫前端頁面，只透過 HTTP 介面拿資料；用 frontend/styles/main.css。報名失敗要顯示原因。"
     },
     {
       "key": "ops",
-      "title": "运维",
+      "title": "維運",
       "emoji": "🚀",
       "depends_on": [
         "architect"
@@ -118,11 +118,11 @@
         "ops/start.sh",
         "Dockerfile"
       ],
-      "brief": "写 ops/start.sh（检查 Node 版本、起服务、健康检查）、Dockerfile 和 .dockerignore；根目录 package.json 的 scripts 也归你，保证 `npm start` 能起服务、`npm test` 能跑全部测试。不改别人的目录。"
+      "brief": "寫 ops/start.sh（檢查 Node 版本、啟動服務、健康檢查）、Dockerfile 和 .dockerignore；根目錄 package.json 的 scripts 也歸你，保證 `npm start` 能啟動服務、`npm test` 能執行全部測試。不改別人的目錄。"
     },
     {
       "key": "reviewer",
-      "title": "评审",
+      "title": "評審",
       "emoji": "🔍",
       "depends_on": [
         "backend",
@@ -131,7 +131,7 @@
       ],
       "writable": [],
       "outputs": [],
-      "brief": "只读，不改任何文件。看运行分支相对需求提交的全部改动，对照 docs/product/acceptance.md 逐条核：有没有漏、有没有明显的缺陷、有没有越界改别人的目录。最后一条回复第一行写 `DONE: 可以交付` 或 `DONE: 要改`，要改就逐条列出归哪个角色。"
+      "brief": "只讀，不改任何檔案。看執行分支相對需求提交的全部改動，對照 docs/product/acceptance.md 逐條核：有沒有漏、有沒有明顯的缺陷、有沒有越界改別人的目錄。最後一則回覆的第一行寫 `DONE: 可以交付` 或 `DONE: 要改`，要改就每個問題各列出一行，如「归後端」。"
     }
   ],
   "defaults": {

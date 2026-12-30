@@ -45,18 +45,18 @@ def match(requirement: str, team: dict[str, Any], app_root: Path = APP_ROOT) -> 
             continue
         out.append({"id": s["id"], "title": s["title"], "kind": s.get("kind") or "standard", "owner": s.get("owner") or "",
                     "doc": s.get("doc") or "", "rules": [r for r in s.get("rules") or [] if isinstance(r, str)],
-                    "why": f"需求提到「{'、'.join(words[:3])}」" if words else "这类项目都要遵守"})
+                    "why": f"需求提到「{'、'.join(words[:3])}」" if words else "這類專案都須遵守"})
     return out
 
 
 def task_lines(found: list[dict[str, Any]], source: str = "", source_id: str = "") -> str:
     """The part of a role's task that names them: what to look up in the knowledge base (in *source_id* only, if given)."""
     if not found:
-        return "（这次需求不涉及公司规范）"
-    where = f"知识库来源「{source}」" if source else "知识库"
-    scope = f"，带上 `source_id: \"{source_id}\"` 只查这一个来源" if source_id else ""
-    lines = [f"这次需求涉及的公司规范和数据（原文在 Kiro Crew {where}里，用 `local_knowledge_search` 按标题查{scope}，不要凭记忆写）："]
+        return "（這次需求未涉及公司規範）"
+    where = f"知識庫來源「{source}」" if source else "知識庫"
+    scope = f"，帶上 `source_id: \"{source_id}\"` 只查這個來源" if source_id else ""
+    lines = [f"這次需求涉及的公司規範與資料（原文位於 Kiro Crew 的{where}，請用 `local_knowledge_search` 依標題查詢{scope}）："]
     for s in found:
         rules = f"：{'、'.join(s['rules'])}" if s["rules"] else ""
-        lines.append(f"- {'数据' if s['kind'] == 'data' else '规范'}《{s['title']}》{rules}")
+        lines.append(f"- {'資料' if s['kind'] == 'data' else '規範'}《{s['title']}》{rules}")
     return "\n".join(lines)

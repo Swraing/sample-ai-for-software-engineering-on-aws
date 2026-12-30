@@ -83,8 +83,8 @@ def lines(found):
 
 def test_a_role_task_names_the_standards_to_look_up_in_the_knowledge_base():
     text = lines(standards.match(DIRECTORY_REQ, team("team-aidlc.json")))
-    assert "知识库来源「桃源科技」" in text and "《个人信息展示规范》：PII-1" in text and "数据《员工花名册》" in text
-    assert lines([]) == "（这次需求不涉及公司规范）"
+    assert "知識庫來源「桃源科技」" in text and "《個人資料顯示規範》：PII-1" in text and "資料《員工名冊》" in text
+    assert lines([]) == "（這次需求未涉及公司規範）"
 
 
 def _wall(wt, t):
@@ -162,7 +162,7 @@ def test_the_split_the_product_role_proposes_becomes_the_assignments_and_the_tas
     assert state["plan"] == {"backend1": "价格引擎：划线价、毛利底线、价保", "frontend1": "活动页"}
     assert run.assignment("backend1") == "价格引擎：划线价、毛利底线、价保"
     assert run.assignment("motion") == next(r for r in t["roles"] if r["key"] == "motion")["assignment"]
-    assert run.events[-1][0] == "plan" and "后端开发 #1 · 价格引擎" in run.events[-1][1]
+    assert run.events[-1][0] == "plan" and "後端開發 #1 · 价格引擎" in run.events[-1][1]
 
 
 def test_a_finished_run_shows_the_team_as_it_was_when_it_ended_and_a_live_one_the_team_now(tmp_path):
@@ -200,4 +200,4 @@ def test_only_the_motion_designer_is_an_optional_post_and_the_planner_is_told_ho
     t = team("team-taoyuan-promo.json")
     assert [r["key"] for r in t["roles"] if r.get("optional")] == ["motion"]
     planner = next(r for r in t["roles"] if r.get("plan"))
-    assert '"skip": {"motion": "一句理由"}' in planner["brief"] and "未入职" in planner["brief"]
+    assert '"skip": {"motion": "一句理由"}' in planner["brief"] and "未到職" in planner["brief"]

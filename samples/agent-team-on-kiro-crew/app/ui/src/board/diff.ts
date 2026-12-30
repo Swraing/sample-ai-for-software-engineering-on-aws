@@ -225,8 +225,8 @@ export function diffRuns(prev: RunDetail | null, next: RunDetail, opts: DiffOpti
 /** One sentence for the polite live region: the most important change of this poll (or null). */
 function announce(prev: RunDetail, next: RunDetail, fresh: TeamEvent[]): string | null {
   const parts: string[] = []
-  if (prev.status !== next.status) parts.push(`运行${runMeta(next.status).label}`)
-  if (prev.tests.passed !== next.tests.passed || prev.tests.total !== next.tests.total) parts.push(`测试 ${prev.tests.passed}/${prev.tests.total} → ${next.tests.passed}/${next.tests.total}`)
+  if (prev.status !== next.status) parts.push(`執行${runMeta(next.status).label}`)
+  if (prev.tests.passed !== next.tests.passed || prev.tests.total !== next.tests.total) parts.push(`測試 ${prev.tests.passed}/${prev.tests.total} → ${next.tests.passed}/${next.tests.total}`)
   const loud = [...fresh].reverse().find((e) => e.kind === 'bounce' || e.kind === 'conflict' || e.kind === 'violation' || e.kind === 'failed')
   if (loud) parts.push(loud.text)
   if (parts.length < 2) {

@@ -13,13 +13,13 @@ export function FolderActions({ api, run, role, path }: { api: AppApi; run: stri
     setMsg(null)
     api
       .post<{ ok: boolean; path: string; app: string }>(paths.open(run), { role, app })
-      .then((r) => setMsg({ ok: true, text: app === 'kiro' ? '已经用 Kiro 打开' : '已经在 Finder 里打开' }))
+      .then((r) => setMsg({ ok: true, text: app === 'kiro' ? '已經用 Kiro 開啟' : '已經在 Finder 裡開啟' }))
       .catch((e) => setMsg({ ok: false, text: errorText(e) }))
   }
   const copy = () => {
     if (!path) return
-    const done = () => setMsg({ ok: true, text: '路径已复制' })
-    const fail = () => setMsg({ ok: false, text: '复制不了，手动选中上面的路径' })
+    const done = () => setMsg({ ok: true, text: '路徑已複製' })
+    const fail = () => setMsg({ ok: false, text: '複製不了，手動選中上面的路徑' })
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(path).then(done, fail)
     else fail()
   }
@@ -32,14 +32,14 @@ export function FolderActions({ api, run, role, path }: { api: AppApi; run: stri
       )}
       <span className="kt-folder-acts">
         <button type="button" className="kt-btn is-small" onClick={() => open('finder')}>
-          📁 在 Finder 打开
+          📁 在 Finder 開啟
         </button>
         <button type="button" className="kt-btn is-small" onClick={() => open('kiro')}>
-          用 Kiro 打开
+          用 Kiro 開啟
         </button>
         {path && (
           <button type="button" className="kt-btn is-small" onClick={copy}>
-            复制路径
+            複製路徑
           </button>
         )}
         {msg && (
@@ -55,12 +55,12 @@ export function FolderActions({ api, run, role, path }: { api: AppApi; run: stri
 /** Under the top bar: the run's own folder. */
 export function FolderPanel({ api, run, folder, onClose }: { api: AppApi; run: string; folder: string; onClose: () => void }) {
   return (
-    <section className="kt-folder-panel" aria-label="项目文件夹">
+    <section className="kt-folder-panel" aria-label="專案資料夾">
       <div className="kt-folder-panel-head">
-        <strong>项目文件夹</strong>
-        <span className="kt-dim">运行分支检出在这里：团队合并进来的全部代码。每个角色自己的工作目录在「产出」里打开。</span>
+        <strong>專案資料夾</strong>
+        <span className="kt-dim">執行分支檢出在這裡：團隊合併進來的全部程式碼。每個角色自己的工作目錄在「產出」裡開啟。</span>
         <span className="kt-grow" />
-        <button type="button" className="kt-btn is-small" onClick={onClose} aria-label="收起项目文件夹">
+        <button type="button" className="kt-btn is-small" onClick={onClose} aria-label="收合專案資料夾">
           ✕
         </button>
       </div>

@@ -2,15 +2,15 @@
 inclusion: always
 ---
 
-# 桃源科技内部网页：目录
+# 桃源科技內部網頁：目錄
 
-| 路径 | 是什么 |
+| 路徑 | 用途 |
 |---|---|
-| `server/routes/` | 接口 |
-| `server/data/` | 数据（从知识库取来，原样放） |
-| `web/pages/` | 页面：每个页面一个 `<页面名>.js`，在 `index.js` 里登记 |
-| `web/styles/` | 样式：`tokens.css` 品牌变量、`base.css` 全站组件，每个页面一个 `<页面名>.css` |
-| `web/motion/` | 品牌动效 |
-| `deploy/` | 部署配置 |
-| `tests/` | 测试；`tests/enterprise/` 是公司下发的检查 |
-| `docs/aidlc/` | 各阶段的产出 |
+| `server/routes/` | API |
+| `server/data/` | 資料（從知識庫原樣複製） |
+| `web/pages/` | 每頁各有一個 `<页面名>.js`，並在 `index.js` 登記 |
+| `web/styles/` | 樣式：`tokens.css` 放品牌變數，`base.css` 放全站元件，每頁各有一個 `<页面名>.css` |
+| `web/motion/` | 品牌動態效果 |
+| `deploy/` | 部署設定 |
+| `tests/` | 測試。公司提供的檢查在 `tests/enterprise/`。 |
+| `docs/aidlc/` | 各階段的成果 |

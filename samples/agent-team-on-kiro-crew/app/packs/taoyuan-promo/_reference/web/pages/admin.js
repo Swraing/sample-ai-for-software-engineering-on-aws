@@ -2,24 +2,24 @@
 import { html, yuan } from '../lib/format.js'
 
 export function render(state) {
-  if (state.status === 'loading') return String(html`<section class="state">加载中…</section>`)
+  if (state.status === 'loading') return String(html`<section class="state">載入中…</section>`)
   if (state.status === 'error') return String(html`<section class="state state--error">${state.error}</section>`)
   const k = state.check
   const pp = k.priceProtect
   return String(html`<section class="panel glass">
-    <h1 class="title">${k.campaign.name} · 活动配置</h1>
+    <h1 class="title">${k.campaign.name} · 活動設定</h1>
     <table class="table">
-      <tr><th>商品</th><th>折扣</th><th>满减</th><th>到手价</th><th>划线价</th><th>毛利底线</th></tr>
+      <tr><th>商品</th><th>折扣</th><th>滿額折抵</th><th>實付價</th><th>劃線原價</th><th>毛利底線</th></tr>
       ${k.items.map((i) => html`<tr data-sku="${i.sku}" data-ok="${String(i.marginOk)}">
         <td>${i.name}</td>
         <td><input type="number" data-pct value="${i.pct}" min="50" max="100" /></td>
         <td><input type="checkbox" data-fr ${i.fullReduction ? 'checked' : ''} /></td>
-        <td>${yuan(i.final)}</td><td>${yuan(i.linePrice)}</td><td>${i.marginOk ? '达标' : `低于 ${yuan(i.floor)}`}</td>
+        <td>${yuan(i.final)}</td><td>${yuan(i.linePrice)}</td><td>${i.marginOk ? '達標' : `低於 ${yuan(i.floor)}`}</td>
       </tr>`)}
     </table>
-    <p data-pp>价保退差 ${pp.orders} 单，${yuan(pp.amount)}${pp.needsCfo ? '，要 CFO 审批' : ''}</p>
+    <p data-pp>價格保護退差額 ${pp.orders} 筆，${yuan(pp.amount)}${pp.needsCfo ? '，須經 CFO 核准' : ''}</p>
     <ul data-blockers>${k.blockers.map((b) => html`<li>${b}</li>`)}</ul>
-    ${k.status === 'live' ? html`<p class="chip chip--done">已上线</p>` : html`<button class="btn btn--primary" data-action="launch" ${k.canLaunch ? '' : 'disabled'}>一键上线</button>`}
+    ${k.status === 'live' ? html`<p class="chip chip--done">已上線</p>` : html`<button class="btn btn--primary" data-action="launch" ${k.canLaunch ? '' : 'disabled'}>一鍵上線</button>`}
   </section>`)
 }
 

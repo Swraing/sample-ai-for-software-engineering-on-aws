@@ -42,10 +42,10 @@ export function errorText(e: unknown): string {
   } catch {
     /* not JSON */
   }
-  if (status === '401') return '需要登录 KiroCrew dashboard（401）'
-  if (status === '403') return '没有权限：只接受 dashboard 主人本人的请求（403）'
-  if (status === '404') return '后端还没有这个接口（404）'
-  return `请求失败（${status}）${body.trim() ? `：${body.trim().slice(0, 200)}` : ''}`
+  if (status === '401') return '請先登入 Kiro Crew 儀表板（401）'
+  if (status === '403') return '沒有權限：只接受儀表板擁有者的請求（403）'
+  if (status === '404') return '後端還沒有這個介面（404）'
+  return `請求失敗（${status}）${body.trim() ? `：${body.trim().slice(0, 200)}` : ''}`
 }
 
 export function errorStatus(e: unknown): number {

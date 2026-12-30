@@ -2,18 +2,18 @@
 inclusion: always
 ---
 
-# 桃源科技官方商城：目录
+# 桃源科技官方商城：目錄
 
-| 路径 | 是什么 |
+| 路徑 | 用途 |
 |---|---|
-| `server/lib/pricing.js` | 价格引擎：到手价、划线价、上线前体检、购物车算价 |
-| `server/routes/` | 接口 |
-| `server/data/` | 数据（从知识库取来） |
-| `server/config/campaign.json` | 活动配置（运营方案） |
-| `web/pages/campaign.js` | 双十一活动页 |
-| `web/pages/admin.js` | 运营后台 |
-| `web/motion/` | 品牌动效 |
-| `web/styles/` | 样式：`tokens.css` 品牌变量、`base.css` 全站组件，页面各自一个 css |
-| `tools/check-campaign.js` | 上线前体检的命令行（`npm run check-campaign`） |
-| `tests/` | 测试；`tests/enterprise/` 是公司下发的检查 |
-| `docs/aidlc/` | 各阶段的产出 |
+| `server/lib/pricing.js` | 定價引擎：實付價、劃線價、上線前檢查和計算購物車金額 |
+| `server/routes/` | API |
+| `server/data/` | 資料（取自知識庫） |
+| `server/config/campaign.json` | 活動設定（營運方案） |
+| `web/pages/campaign.js` | 雙 11 活動頁 |
+| `web/pages/admin.js` | 營運後台 |
+| `web/motion/` | 品牌動態效果 |
+| `web/styles/` | 樣式：`tokens.css` 放品牌變數，`base.css` 放全站元件，各頁面有個別的 CSS |
+| `tools/check-campaign.js` | 上線前檢查的命令列工具（`npm run check-campaign`） |
+| `tests/` | 測試。公司提供的檢查在 `tests/enterprise/`。 |
+| `docs/aidlc/` | 各階段的成果 |

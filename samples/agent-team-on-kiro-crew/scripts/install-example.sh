@@ -13,7 +13,7 @@ source "$ROOT/scripts/lib.sh"
 SRC="$ROOT/example"
 state() { "$PY" "$ROOT/scripts/state.py" "$@"; }   # what this script created: see scripts/state.py
 
-echo "1/2 Knowledge files and data -> $COMPANY_HOME"
+echo "1/2 知識檔案與資料 -> $COMPANY_HOME"
 [ -e "$COMPANY_HOME" ] || state add created company_home
 mkdir -p "$COMPANY_HOME/brand"
 rsync -a --delete --exclude .DS_Store "$SRC/knowledge/" "$COMPANY_HOME/knowledge/"
@@ -25,11 +25,11 @@ has() {  # <path> <list key> <field> <value>
   "$KC" GET "$1" | "$PY" -c "import json,sys; d=json.load(sys.stdin); items=d.get(sys.argv[1], d) if isinstance(d, dict) else d; sys.exit(0 if any(str(x.get(sys.argv[2]))==sys.argv[3] for x in items) else 1)" "$2" "$3" "$4"
 }
 
-echo "2/2 Knowledge source $KNOWLEDGE"
-if has /api/knowledge/sources sources name "$KNOWLEDGE"; then echo "   exists"; else
+echo "2/2 知識來源 $KNOWLEDGE"
+if has /api/knowledge/sources sources name "$KNOWLEDGE"; then echo "   已存在"; else
   sid="$("$KC" POST /api/knowledge/sources "$(body name="$KNOWLEDGE" source_type=local_folder uri="$COMPANY_HOME/knowledge")" \
          | "$PY" -c 'import json,sys; d=json.load(sys.stdin); print((d.get("source") or d).get("id"))')"
   "$KC" POST "/api/knowledge/sources/$sid/confirm" '{}' >/dev/null
   state add created knowledge
-  echo "   + added; Kiro Crew is indexing it (Knowledge -> Sources shows the progress)"
+  echo "   + 已新增。Kiro Crew 正在建立索引，可到 Knowledge -> Sources 查看進度"
 fi

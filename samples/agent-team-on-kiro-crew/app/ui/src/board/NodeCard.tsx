@@ -19,8 +19,8 @@ export function NodeCard({ run, lane, onOutputs }: { run: RunDetail; lane: Lane;
   const did = live
     ? lane.agent?.last_tool
       ? `正在：${lane.agent.last_tool}`
-      : '刚开工'
-    : lane.summary || (lane.status === 'waiting' ? (lane.awaiting_member ? '' : '还没轮到') : lane.status === 'skipped' ? '这次不参与' : '')
+      : '剛開始工作'
+    : lane.summary || (lane.status === 'waiting' ? (lane.awaiting_member ? '' : '還沒輪到') : lane.status === 'skipped' ? '這次不參與' : '')
   const missing = lane.status === 'waiting' ? lane.awaiting_member : null
   return (
     <div className="kt-ncard-body">
@@ -30,36 +30,36 @@ export function NodeCard({ run, lane, onOutputs }: { run: RunDetail; lane: Lane;
       </p>
       {lane.assignment && (
         <p className="kt-ncard-task">
-          <span className="kt-dim">任务</span> {lane.assignment}
+          <span className="kt-dim">任務</span> {lane.assignment}
         </p>
       )}
       {missing && (
         <p className="kt-ncard-back">
-          ⏸ 没开工：app 里还没有 agent {missing}。重跑 setup.sh 注册它（定义在 app/agents/{missing}.json），加上就自动开工。
+          ⏸ 沒開始工作：app 裡還沒有 agent {missing}。重跑 setup.sh 註冊它（定義在 app/agents/{missing}.json），加上就自動開始工作。
         </p>
       )}
-      {sentBack && <p className="kt-ncard-back">这一轮：{lane.doing}</p>}
+      {sentBack && <p className="kt-ncard-back">這一輪：{lane.doing}</p>}
       {did && <p className="kt-ncard-did">{did}</p>}
       <ul className="kt-ncard-facts">
-        {(lane.active_s > 0 || live) && <li>用时 {fmtClock(live && lane.agent ? lane.agent.elapsed_s : lane.active_s)}</li>}
+        {(lane.active_s > 0 || live) && <li>用時 {fmtClock(live && lane.agent ? lane.agent.elapsed_s : lane.active_s)}</li>}
         {lane.writable.length > 0 && files > 0 && (
           <li>
-            改了 {files} 个文件 <span className="kt-ok">+{lane.lines.added}</span> <span className="kt-bad">−{lane.lines.removed}</span> · {lane.commits.length} 次提交
+            改了 {files} 個檔案 <span className="kt-ok">+{lane.lines.added}</span> <span className="kt-bad">−{lane.lines.removed}</span> · {lane.commits.length} 次提交
           </li>
         )}
-        {lane.writable.length === 0 && lane.status !== 'waiting' && <li>只读：不改代码，只看实际改动</li>}
+        {lane.writable.length === 0 && lane.status !== 'waiting' && <li>只讀：不改程式碼，只看實際改動</li>}
         {mine.length > 0 && (
           <li>
-            负责的检查 {passed}/{mine.length} 通过
+            負責的檢查 {passed}/{mine.length} 通過
           </li>
         )}
-        {lookups > 0 && <li>查知识库、读数据 {lookups} 次</li>}
+        {lookups > 0 && <li>查知識庫、讀資料 {lookups} 次</li>}
         {lane.credits !== null && <li>{fmtCredits(lane.credits)} credits</li>}
       </ul>
       <div className="kt-ncard-actions">
         {onOutputs && lane.status !== 'waiting' && (
           <button type="button" className="kt-btn" onClick={() => onOutputs(lane.key)}>
-            看产出
+            看產出
           </button>
         )}
         {lane.session && <OpenSession slot={lane.session} title={lane.title} />}

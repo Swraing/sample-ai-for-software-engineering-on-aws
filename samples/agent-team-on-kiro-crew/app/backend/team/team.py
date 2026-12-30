@@ -801,7 +801,7 @@ class TeamRun:
         paths, sha = await gitwork.commit_leftovers(wt, role["writable"], key)
         if paths:
             lane.setdefault("seen_commits", []).append(sha)
-            self.emit("committed", f"app 替{self.title(key)}提交了 {len(paths)} 个文件", role=key)
+            self.emit("committed", f"app 替{self.title(key)}提交了 {len(paths)} 個檔案", role=key)
         _, committed = await asyncio.gather(self._stats(key), gitwork.committed_paths(wt, lane["fork"]))
         self._violations(key, committed)
         # what it changed outside its area and then put back (a stub to try its tests, a checkout that only touched line
@@ -817,7 +817,7 @@ class TeamRun:
         if att["kind"] != "work" and head == lane.get("merged_sha"):
             # Nothing new since its last merge: sending the same failures back again would only spend credits.
             lane.update(status="merged", done_at=self.d.now(), stuck=True)
-            self.emit("failed", f"{self.title(key)}第 {lane['attempt']} 轮没有改动：{att.get('summary') or '没说原因'}", role=key)
+            self.emit("failed", f"{self.title(key)}第 {lane['attempt']} 轮沒有變更：{att.get('summary') or '未說明原因'}", role=key)
             self.s["needs_test"] = True  # same head, so no new test run: only who to send the failures to is looked at again
             return
         own = self.team.get("ownership")
@@ -839,7 +839,7 @@ class TeamRun:
             if key in self.test_writers and att["kind"] == "fix":
                 for k in self.impl:  # the tests changed: an implementer that gave up on the old ones may be sent back
                     self.lane(k)["stuck"] = False
-            self.emit("merged", f"{self.title(key)}的分支合入运行分支", role=key, frm=key, to="run")
+            self.emit("merged", f"{self.title(key)}的分支合併至執行分支", role=key, frm=key, to="run")
             if own and own.get("from") == key:
                 await self._resolve_ownership()  # before any role it dispatches is looked at in this same tick
             if role.get("deploy") and self.d.deploy is not None:
@@ -857,11 +857,11 @@ class TeamRun:
                     self._discussed(key, att, changed=True)
                 else:
                     lane["gate"] = "pending"
-                    self.emit("gate", f"等人批准：{role.get('gate_label') or self.title(key)}", role=key, frm=key, to="person")
+                    self.emit("gate", f"等待人工核准：{role.get('gate_label') or self.title(key)}", role=key, frm=key, to="person")
             if key in self.impl or key in self.test_writers or any(self.lane(k)["status"] == "merged" for k in self.impl):
                 s["needs_test"] = True
             return
-        self.emit("conflict", f"{self.title(key)}合入冲突：{res['note']}", role=key, frm=key, to="run",
+        self.emit("conflict", f"{self.title(key)}合併衝突：{res['note']}", role=key, frm=key, to="run",
                   data={"paths": [p for p in str(res.get("note") or "").replace("、", ",").split(",") if p.strip()][:12]})
         if lane["attempt"] >= self.max_attempts(key):
             self._fail_lane(key, f"合入冲突，修改的轮数用完了：{res['note']}")
@@ -878,7 +878,7 @@ class TeamRun:
             try:
                 wall = await self.d.run_tests(run_wt, self._tested_team())
             except checks.TestsUnavailable as exc:  # without tests nothing can be checked: stop spending credits
-                await self.stop(status="failed", text=f"运行失败：app 跑不了测试：{exc}")
+                await self.stop(status="failed", text=f"執行失敗：應用程式無法執行測試：{exc}")
                 return
             finally:
                 await gitwork.reset_clean(run_wt)  # what the tests left behind must not get in a merge's way
@@ -887,11 +887,11 @@ class TeamRun:
             t["history"] = (t.get("history", []) + [{"at": wall["at"], "passed": wall["passed"], "failed": wall["failed"]}])[-60:]
             note = ""
             if t["total"] and not t["failed"]:
-                note = "：全绿"
+                note = "：全部通過"
             elif t["total"] and not t["passed"] and not any(self.lane(k)["status"] == "merged" for k in self.impl):
-                note = "：实现还没写，全红"
+                note = "：尚未實作，全部未通過"
             # every case's status rides along: a replay of the run turns the test wall cell by cell
-            self.emit("tests", f"测试 {t['passed']}/{t['total']}{note}", data={"passed": t["passed"], "total": t["total"],
+            self.emit("tests", f"測試 {t['passed']}/{t['total']}{note}", data={"passed": t["passed"], "total": t["total"],
                       "cases": [[c["id"], c["status"]] for c in t["cases"]][:400]})
         s["needs_test"] = False
         # A test of one role often needs another's work: nobody is sent back until every implementing role is in.
@@ -920,16 +920,16 @@ class TeamRun:
         if res.get("ok"):
             lane["deployed"] = {"url": res["url"], "at": self.d.now()}
             note = f"；{res['note']}" if res.get("note") else ""
-            text = f"部署到本机：{res['url']}（编排器按{self.title(key)}写的配置起的服务，健康检查通过{note}）"
+            text = f"部署到本機：{res['url']}（協調程式依{self.title(key)}寫的設定啟動服務，健康檢查通過{note}）"
             self.emit("deployed", text, role=key, data={"url": res["url"]})
             return
         why = str(res.get("error") or "没起来")[:300]
         if lane["attempt"] < self.max_attempts(key):
-            self.emit("bounce", f"部署没成功，打回{self.title(key)}：{why}", role=key, frm="run", to=key)
+            self.emit("bounce", f"部署失敗，退回{self.title(key)}：{why}", role=key, frm="run", to=key)
             await self._start(key, "fix", self.d.manager(), failing=[{"name": "部署后的健康检查", "file": "deploy/local.json",
                                                                        "message": why, "ac": None}])
         else:
-            self._fail_lane(key, f"部署没成功：{why}")
+            self._fail_lane(key, f"部署失敗：{why}")
 
     def _gave_up(self, key: str) -> bool:
         """The implementing role will not fix more: its last round changed nothing, or it has no rounds left."""
@@ -964,7 +964,7 @@ class TeamRun:
         self._violations(key, committed)
         lane.update(status="done", done_at=self.d.now())
         summary = att.get("summary") or ""
-        self.emit("review", f"审查：{summary or '没有给结论'}", role=key)
+        self.emit("review", f"審查：{summary or '未提供結論'}", role=key)
         if summary.startswith("要改"):
             rounds = int(s.get("review_rounds") or 0)
             limit = int(self.team.get("defaults", {}).get("max_review_rounds", 0) or 0)
@@ -974,26 +974,26 @@ class TeamRun:
                 # its rounds are used up (or it names nobody): the person at its gate decides, the run does not end here
                 lane.update(gate="pending", overrule=True, passed=False)
                 label = self.roles[key].get("gate_label") or self.title(key)
-                s["verdict"] = f"审查打回 {rounds} 轮后仍要改" if rounds else "审查要改"
+                s["verdict"] = f"审查打回 {rounds} 輪後仍需修改" if rounds else "审查要改"
                 self.emit("gate", f"等人决定{label}：{s['verdict']}，人可以再退回一轮，或写明理由推翻审查放行", role=key,
                           frm=key, to="person")
                 return
-            self._end("failed", f"运行结束：评审打回 {rounds} 轮后仍要改，交给人决定" if rounds else "运行结束：评审要改")
+            self._end("failed", f"執行結束：審查退回 {rounds} 輪後仍需修改，待人工決定" if rounds else "執行結束：審查要求修改")
         else:
             lane["passed"] = True
             if self.roles[key].get("gate") == "human" and lane.get("gate") != "approved":
                 lane["gate"] = "pending"  # a person signs this review off before anything after it starts
                 label = self.roles[key].get("gate_label") or self.title(key)
-                self.emit("gate", f"等人批准：{label}", role=key, frm=key, to="person")
+                self.emit("gate", f"等待人工核准：{label}", role=key, frm=key, to="person")
             first = re.split(r"[。；;\n]", summary, maxsplit=1)[0].strip() if summary else ""
-            s["verdict"] = f"审查说{first[:30]}" if first else "审查没有给结论"
+            s["verdict"] = f"審查判定{first[:30]}" if first else "审查没有给结论"
             if lane.get("gate") == "pending" or any(self.lane(k)["status"] not in ("merged", "done", "skipped") for k in self._after(key)):
                 return  # a person's gate, or a deployment after the review: _settle ends the run once they are done
             red = int(s["tests"].get("failed") or 0)
             if red:  # done, but not green: said as it is, the person decides
-                self._end("done", f"运行结束：审查说{summary[:20] or '没有结论'}，但测试还有 {red} 项没过，交给人决定")
+                self._end("done", f"執行結束：審查判定{summary[:20] or '没有结论'}，但仍有 {red} 項測試未通過，待人工決定")
             else:
-                self._end("done", "运行完成：审查说可以交付" if summary.startswith("可以交付") else "运行完成")
+                self._end("done", "執行完成：審查判定可以交付" if summary.startswith("可以交付") else "執行完成")
 
     async def _resolve_ownership(self) -> None:
         """Once the role that writes the ownership file is merged: every role whose directories come from it gets
@@ -1016,7 +1016,7 @@ class TeamRun:
                 self.roles[k]["writable"] = assigned[k] = globs
             else:
                 self.lane(k).update(status="skipped", done_at=now)
-                self.emit("skipped", f"{self.title(k)}：这个项目用不到，跳过", role=k)
+                self.emit("skipped", f"{self.title(k)}：此專案不需要，已略過", role=k)
         areas = {str(a): r for a, r in (data.get("test_areas") or {}).items() if r in assigned}
         if areas:
             self.team["test_owners"] = [{"glob": f"tests/**/*-{a}-*", "role": r} for a, r in areas.items()]
@@ -1065,7 +1065,7 @@ class TeamRun:
                     lane["passed"] = True
                     last = lane["attempts"][-1] if lane["attempts"] else {}
                     self.s["overruled"] = {"role": key, "note": note, "review": str(last.get("summary") or "")}
-                    self.s["verdict"] = "人推翻了审查结论放行"
+                    self.s["verdict"] = "人工推翻審查結論並放行"
                     self.emit("approved", f"人推翻审查结论，批准了{label}：{note}", role=key, frm="person", to=key)
                 else:
                     self.emit("approved", f"人批准了{label}" + (f"：{note}" if note else ""), role=key, frm="person", to=key)
@@ -1153,7 +1153,7 @@ class TeamRun:
             self.emit("plan", f"{self.title(key)}没有提出交付标签（{rel}），按团队配置：{delivery_mod.label(self.delivery())}", role=key)
             return
         self.s["delivery_proposed"] = delivery_mod.clean(data, self._delivery_defaults())
-        self.emit("plan", f"{self.title(key)}提议交付标签：{delivery_mod.label(self.s['delivery_proposed'])}", role=key,
+        self.emit("plan", f"{self.title(key)}提議交付標籤：{delivery_mod.label(self.s['delivery_proposed'])}", role=key,
                   data={"delivery": self.s["delivery_proposed"]})
 
     def _read_questions(self, key: str, rel: str) -> None:
@@ -1182,7 +1182,7 @@ class TeamRun:
                 break
         self.s.setdefault("questions", {})[key] = out
         if out:
-            self.emit("plan", f"{self.title(key)}列出 {len(out)} 件要人决定的事", role=key, data={"questions": len(out)})
+            self.emit("plan", f"{self.title(key)}列出 {len(out)} 件待人工決定的事項", role=key, data={"questions": len(out)})
 
     def _answers_for(self, key: str, answers: Any) -> list[dict[str, Any]]:
         """The person's choices for the questions *key* put to them; one left out (or not one of its options) takes the
@@ -1221,7 +1221,7 @@ class TeamRun:
         lane["gate"] = "pending"
         self.emit("talk", f"{self.title(key)}" + (f"没有回答：{failed}" if failed else f"回答：{att.get('summary') or text[:80]}"),
                   role=key, frm=key, to="person")
-        self.emit("gate", f"等人批准：{label}（讨论之后）", role=key, frm=key, to="person")
+        self.emit("gate", f"等待人工核准：{label}（討論後）", role=key, frm=key, to="person")
 
     async def _record_decisions(self) -> None:
         """What people said and decided at the gates so far, as a document in the run branch: the roles after them read
@@ -1347,15 +1347,15 @@ class TeamRun:
         team delivered, so a run that failed, was stopped, or has a deployment that never went out has nothing to sign."""
         s = self.s
         if not self.ended:
-            return "运行结束以后才能签字"
+            return "執行結束後才能簽核"
         if s["status"] == "failed":
-            return "运行失败了，没有交付，不能签字放行（可以重试失败的角色）"
+            return "執行失敗，未交付，無法簽核放行（可重試失敗的角色）"
         if s["status"] == "stopped":
-            return "运行停下了，没有交付，不能签字放行"
+            return "執行已停止，未交付，無法簽核放行"
         deployers = [k for k in self.order if self.roles[k].get("deploy") and self.lane(k)["status"] != "skipped"]
         if deployers and not any(self.lane(k).get("deployed") for k in deployers):
             red = int(s["tests"].get("failed") or 0)
-            return "没有部署，不能签字放行" + (f"（测试还有 {red} 项没过）" if red else "")
+            return "尚未部署，無法簽核放行" + (f"（仍有 {red} 項測試未通過）" if red else "")
         return ""
 
     def _planner(self) -> str:
@@ -1384,7 +1384,7 @@ class TeamRun:
         self.lane(key)["status"] = "waiting"
         mgr = self.d.manager()
         for t in targets:
-            self.emit("bounce", f"评审要改，打回{self.title(t)}（第 {rnd} 轮评审）", role=t, frm=key, to=t,
+            self.emit("bounce", f"審查要求修改，退回{self.title(t)}（第 {rnd} 輪審查）", role=t, frm=key, to=t,
                       data={"review_round": rnd})
             await self._start(t, "review", mgr, review=review)
         return targets
@@ -1438,19 +1438,19 @@ class TeamRun:
         if not busy and not gating and not any(self.lane(k)["status"] == "waiting" and self._ready(k) for k in self.order):
             failed = [self.title(k) for k in self.order if self.lane(k)["status"] == "failed"]
             if failed:
-                self._end("failed", f"运行失败：{'、'.join(failed)}没做完，后面的角色没法开工")
+                self._end("failed", f"執行失敗：{'、'.join(failed)}未完成，後續角色無法開始")
                 return
             if all(lane["status"] in ("merged", "done", "skipped") for lane in lanes):
                 dk = next((k for k in self.order if self.lane(k).get("deployed")), None)
                 url = self.lane(dk)["deployed"]["url"] if dk else None
-                parts = [p for p in (self.s.get("verdict"), f"已部署到本机 {url}" if url else None) if p]
-                self._end("done", "运行完成" + (f"：{'，'.join(parts)}" if parts else ""))
+                parts = [p for p in (self.s.get("verdict"), f"已部署到本機 {url}" if url else None) if p]
+                self._end("done", "執行完成" + (f"：{'，'.join(parts)}" if parts else ""))
                 return
             held = [k for k in self.order if self.lane(k)["status"] == "waiting" and self.roles[k].get("deploy")]
             red = int(self.s["tests"].get("failed") or 0)
             if held and red:
-                self._end("done", f"运行结束：{self.s.get('verdict') or '评审没有结论'}，但测试还有 {red} 项没过，"
-                                  f"没有部署，交给人决定")
+                self._end("done", f"執行結束：{self.s.get('verdict') or '審查未有結論'}，但仍有 {red} 項測試未通過，"
+                                  f"尚未部署，待人工決定")
                 return
         if gating and not busy:
             self.s["status"] = "gating"
@@ -1477,7 +1477,7 @@ class TeamRun:
         text = f"{self.title(key)}第 {lane['attempt']} 轮没修成：{why}" if keep_merged else f"{self.title(key)}失败：{why}"
         self.emit("failed", text, role=key)
 
-    async def stop(self, *, status: str = "stopped", text: str = "运行已停止") -> bool:
+    async def stop(self, *, status: str = "stopped", text: str = "執行已停止") -> bool:
         """Cancel every live agent of the run; it ends as *status*."""
         if self.ended:
             return False

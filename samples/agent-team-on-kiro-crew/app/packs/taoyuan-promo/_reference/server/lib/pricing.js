@@ -53,8 +53,8 @@ export function check(config, data) {
     return Math.round((gain / sales) * 1000) / 10
   }
   const blockers = [
-    ...items.filter((i) => !i.marginOk).map((i) => `${i.name} 最低到手价 ¥${i.lowest} 低于毛利底线 ¥${Math.round(i.floor)}（MGN-2）`),
-    ...(amount > LIMIT ? [`价保退差 ¥${amount.toLocaleString('zh-CN')} 超过 ¥300,000，要 CFO 审批（PP-2）`] : []),
+    ...items.filter((i) => !i.marginOk).map((i) => `${i.name} 最低實付價 ¥${i.lowest} 低於毛利底線 ¥${Math.round(i.floor)}（MGN-2）`),
+    ...(amount > LIMIT ? [`價格保護退差額 ¥${amount.toLocaleString('zh-CN')} 超過 ¥300,000，須經 CFO 核准（PP-2）`] : []),
   ]
   return {
     campaign: { name: config.name, start: config.start, end: config.end },

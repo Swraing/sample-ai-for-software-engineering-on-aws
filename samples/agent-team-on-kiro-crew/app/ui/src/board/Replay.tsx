@@ -78,7 +78,7 @@ export function useReplay(api: AppApi, run: RunDetail | null, onDiff: (d: BoardD
         prev.current = null
         setSt({ ...OFF, id, events, t: sp.start, speed: pickSpeed(sp.end - sp.start), playing: true })
       })
-      .catch((e) => setSt({ ...OFF, error: `回放没打开：${errorText(e)}` }))
+      .catch((e) => setSt({ ...OFF, error: `重播沒開啟：${errorText(e)}` }))
   }, [api, run])
   const exit = useCallback(() => {
     prev.current = null
@@ -130,21 +130,21 @@ export function useReplay(api: AppApi, run: RunDetail | null, onDiff: (d: BoardD
 
 /** The replay's controls, under the top bar: what is playing, how far, how fast. */
 export function ReplayBar({ rp, projection }: { rp: ReplayHandle; projection: boolean }) {
-  if (rp.loading) return <div className="kt-replay" role="status">正在读这次运行的记录…</div>
+  if (rp.loading) return <div className="kt-replay" role="status">正在讀這次執行的記錄…</div>
   if (rp.error) return <div className="kt-banner is-error" role="alert">{rp.error}</div>
   if (!rp.run || !rp.span) return null
   const { start, end } = rp.span
   const ended = rp.t >= end
   return (
-    <div className="kt-replay" role="group" aria-label="回放">
-      <span className="kt-pill tone-info">回放</span>
-      <button type="button" className="kt-btn kt-btn-icon" onClick={rp.toggle} aria-label={rp.playing ? '暂停' : ended ? '从头再放' : '播放'} title={rp.playing ? '暂停' : ended ? '从头再放' : '播放'}>
+    <div className="kt-replay" role="group" aria-label="重播">
+      <span className="kt-pill tone-info">重播</span>
+      <button type="button" className="kt-btn kt-btn-icon" onClick={rp.toggle} aria-label={rp.playing ? '暫停' : ended ? '從頭再放' : '播放'} title={rp.playing ? '暫停' : ended ? '從頭再放' : '播放'}>
         {rp.playing ? '⏸' : ended ? '↺' : '▶'}
       </button>
       <input
         type="range"
         className="kt-replay-scrub"
-        aria-label="回放进度"
+        aria-label="重播進度"
         min={start}
         max={end}
         step={1}
@@ -163,9 +163,9 @@ export function ReplayBar({ rp, projection }: { rp: ReplayHandle; projection: bo
           ))}
         </span>
       )}
-      <span className="kt-dim kt-replay-note">{ended ? '放完了：下面是这次运行最后的样子' : '按这次运行的记录重放，不调用 agent'}</span>
+      <span className="kt-dim kt-replay-note">{ended ? '放完了：下面是這次執行最後的樣子' : '按這次執行的記錄重播，不呼叫 agent'}</span>
       <button type="button" className="kt-btn" onClick={rp.exit}>
-        退出回放
+        退出重播
       </button>
     </div>
   )

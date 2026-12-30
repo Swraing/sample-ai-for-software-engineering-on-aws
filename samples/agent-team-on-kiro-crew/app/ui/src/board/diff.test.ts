@@ -87,7 +87,7 @@ describe('diffRuns', () => {
     d = diffRuns(run(green), run(done), { at: done.at })
     expect(d.flashes.map((f) => f.target)).toEqual(run(done).roles.map((l) => l.key))
     expect(d.flashes.every((f) => f.tone === 'ok')).toBe(true)
-    expect(d.announce).toBe('运行已完成')
+    expect(d.announce).toBe('執行已完成')
   })
 
   it('flips a test case whose status changed (red → green), and only that one', () => {
@@ -95,7 +95,7 @@ describe('diffRuns', () => {
     const next = setCase(runningBoard(), 'api-signup.test.js#AC-6', 'pass')
     const d = diffRuns(run(prev), run(next), { at: next.at })
     expect(d.flips).toEqual([{ id: 'api-signup.test.js#AC-6', from: 'fail', to: 'pass' }])
-    expect(d.announce).toContain('测试 6/12 → 7/12')
+    expect(d.announce).toContain('測試 6/12 → 7/12')
   })
 
   it('reports lane status changes and new merges', () => {

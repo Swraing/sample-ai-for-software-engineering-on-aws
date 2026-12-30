@@ -32,17 +32,17 @@ export function Conveyor({ run, fresh, focus, onRole }: ConveyorProps) {
     setOlder(el.scrollLeft > 4)
   }, [run.merges.length, pending.length])
   return (
-    <section className="kt-card kt-conveyor" data-testid="kt-conveyor" aria-label="合并传送带">
+    <section className="kt-card kt-conveyor" data-testid="kt-conveyor" aria-label="合併傳送帶">
       <header className="kt-card-head">
-        <h2>合并传送带</h2>
+        <h2>合併傳送帶</h2>
         <span className="kt-dim">
-          {run.merges.filter((m) => m.status === 'merged').length} 次合入{conflicts ? ` · ` : ''}
-          {conflicts ? <span className="tone-bad">{conflicts} 次冲突</span> : null}
+          {run.merges.filter((m) => m.status === 'merged').length} 次合併{conflicts ? ` · ` : ''}
+          {conflicts ? <span className="tone-bad">{conflicts} 次衝突</span> : null}
         </span>
       </header>
       <ol className={`kt-belt${older ? ' has-older' : ''}`} ref={belt} onScroll={(e) => setOlder(e.currentTarget.scrollLeft > 4)}>
-        <li className="kt-belt-end is-base" title="每个角色都从这个提交开分支">
-          基线 <code>{run.base}</code>
+        <li className="kt-belt-end is-base" title="每個角色都從這個提交開分支">
+          基線 <code>{run.base}</code>
         </li>
         {run.merges.map((m) => {
           const lane = byKey.get(m.role)
@@ -53,11 +53,11 @@ export function Conveyor({ run, fresh, focus, onRole }: ConveyorProps) {
                 {lane && <RoleIcon role={lane.icon || lane.key} size={14} />} {lane?.title ?? m.role}
               </button>
               <span className="kt-belt-meta">
-                <code>{m.sha}</code> · {m.files} 文件 · {fmtAgo(now - m.at)}
+                <code>{m.sha}</code> · {m.files} 檔案 · {fmtAgo(now - m.at)}
               </span>
               {m.status === 'conflict' && (
                 <span className="kt-belt-note">
-                  ⚡ 冲突：<code>{m.note ?? '没有给出路径'}</code>
+                  ⚡ 衝突：<code>{m.note ?? '沒有給出路徑'}</code>
                 </span>
               )}
             </li>
@@ -68,10 +68,10 @@ export function Conveyor({ run, fresh, focus, onRole }: ConveyorProps) {
             <button type="button" className="kt-belt-role" onClick={() => onRole(l.key)}>
               <RoleIcon role={l.icon || l.key} size={14} /> {l.title}
             </button>
-            <span className="kt-belt-meta">完成 · 待合并</span>
+            <span className="kt-belt-meta">完成 · 待合併</span>
           </li>
         ))}
-        <li className="kt-belt-end is-head" title="运行分支：各角色的分支依次合进来，app 在这里跑测试">
+        <li className="kt-belt-end is-head" title="執行分支：各角色的分支依次併入來，app 在這裡執行測試">
           <code>{run.branch}</code>
         </li>
       </ol>

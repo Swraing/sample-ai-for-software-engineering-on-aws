@@ -41,14 +41,14 @@ export function createApp({ data = loadData() } = {}) {
     } catch (err) {
       if (err instanceof HttpError) return sendJson(res, err.status, { error: { code: err.code, message: err.message } })
       console.error(err)
-      return sendJson(res, 500, { error: { code: 'internal', message: '服务器出错了，请稍后再试' } })
+      return sendJson(res, 500, { error: { code: 'internal', message: '伺服器發生錯誤，請稍後再試' } })
     }
   })
 }
 
 async function api(req, res, url, data, state) {
   const hit = matchRoute(routes, req.method, url.pathname)
-  if (!hit) throw new HttpError(404, 'not_found', '没有这个接口')
+  if (!hit) throw new HttpError(404, 'not_found', '找不到這個 API')
   let body
   const ctx = {
     req,
@@ -70,21 +70,21 @@ async function api(req, res, url, data, state) {
 }
 
 async function staticFile(req, res, url) {
-  if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'method_not_allowed', '不支持这个方法')
+  if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'method_not_allowed', '不支援這個方法')
   let rel
   try {
     rel = decodeURIComponent(url.pathname)
   } catch {
-    throw new HttpError(404, 'not_found', '页面不存在')
+    throw new HttpError(404, 'not_found', '找不到頁面')
   }
   if (rel === '/' || rel === '') rel = '/index.html'
   const file = normalize(WEB + rel)
-  if (!file.startsWith(WEB) || file.includes(`${sep}..${sep}`)) throw new HttpError(404, 'not_found', '页面不存在')
+  if (!file.startsWith(WEB) || file.includes(`${sep}..${sep}`)) throw new HttpError(404, 'not_found', '找不到頁面')
   let data
   try {
     data = await readFile(file)
   } catch {
-    throw new HttpError(404, 'not_found', '页面不存在')
+    throw new HttpError(404, 'not_found', '找不到頁面')
   }
   res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' })
   res.end(req.method === 'HEAD' ? undefined : data)

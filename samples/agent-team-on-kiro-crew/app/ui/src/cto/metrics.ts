@@ -4,19 +4,22 @@
  */
 import type { CtoData, CtoItem, CtoMeta, Kind, Size } from './types'
 
-export const KIND: Record<Kind, string> = { app: '新应用', feat: '新功能', fix: '修复' }
+export const KIND: Record<Kind, string> = { app: '新應用程式', feat: '新功能', fix: '修正' }
 export const KINDS: Kind[] = ['app', 'feat', 'fix']
+export const COL_LABEL: Record<string, string> = { 需求池: '需求池', 构思: '構思', 启动: '啟動', 构建: '建置', 运维: '維運', 已交付: '已交付' }
+export const GATE_LABEL: Record<string, string> = { 范围关卡: '範圍關卡', 需求关卡: '需求關卡', 方案关卡: '方案關卡', 上线关卡: '上線關卡', 安全关卡: '安全關卡', 签字放行: '簽核放行' }
+
 export const SIZE: Record<Size, string> = { S: '小', M: '中', L: '大' }
 export const KIND_VAR: Record<Kind, string> = { app: 'var(--s1)', feat: 'var(--s2)', fix: 'var(--s3)' }
 
-export const fmt = (n: number) => Math.round(n).toLocaleString('zh-CN')
+export const fmt = (n: number) => Math.round(n).toLocaleString('zh-TW')
 /** An amount in yuan: ¥20.6 万 · ¥8,000 · '' (none). */
-export const money = (n: number | null | undefined) => (n == null ? '' : n >= 1e4 ? `¥${(n / 1e4).toFixed(1)} 万` : `¥${fmt(n)}`)
-export const wan = (n: number) => (n >= 1e8 ? `${(n / 1e8).toFixed(2)} 亿` : `${fmt(n / 1e4)} 万`)
+export const money = (n: number | null | undefined) => (n == null ? '' : n >= 1e4 ? `¥${(n / 1e4).toFixed(1)} 萬` : `¥${fmt(n)}`)
+export const wan = (n: number) => (n >= 1e8 ? `${(n / 1e8).toFixed(2)} 億` : `${fmt(n / 1e4)} 萬`)
 export const day1 = (d: number) => (d >= 10 ? Math.round(d) : Math.round(d * 10) / 10)
 export const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0)
 export const md = (iso: string) => iso.slice(5)
-export const waited = (h: number) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} 分钟` : `${h.toFixed(1)} 小时`)
+export const waited = (h: number) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} 分鐘` : `${h.toFixed(1)} 小時`)
 
 /** A calendar day *n* days before *iso* (local, no time zone drift). */
 export function daysBefore(iso: string, n: number): string {
@@ -105,7 +108,7 @@ export function weekly(items: CtoItem[], meta: CtoMeta, line: number): Week[] {
 }
 
 /** The ledger: the 12 weeks with AI-DLC, measured runs first (the newest a person signed, then the others), then by day. */
-/** 交付清单: 近 12 周 (a week picked on 每周上线: that week, before AI-DLC too), by line, type, size, 实测; 实测 first. */
+/** 交付清单: 近 12 週 (a week picked on 每週上线: that week, before AI-DLC too), by line, type, size, 实测; 实测 first. */
 export function ledger(items: CtoItem[], line: number, kind: Kind | 'all', realOnly: boolean, fresh: ReadonlySet<string>, extra: { size?: Size | null; week?: string | null; defects?: boolean } = {}): CtoItem[] {
   const wk = extra.week
   const end = wk ? daysBefore(wk, -7) : ''
@@ -121,10 +124,10 @@ export function ledger(items: CtoItem[], line: number, kind: Kind | 'all', realO
 /** 交付清单 as CSV for Excel: UTF-8 with a BOM, CRLF lines, quoted where needed. */
 export function ledgerCsv(rows: CtoItem[], meta: CtoMeta, base: Record<Size, number>): string {
   const q = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v))
-  const head = ['交付', '业务线', '类型', '规模', 'Issue', '提出方', 'Issue 创建日', '上线日', '周期（天）', '以前同规模平均周期（天）', '签字', 'PR', '上线后缺陷', '修复的 Issue', '来源', '运行编号']
+  const head = ['交付', '業務部門', '類型', '規模', 'Issue', '提出方', 'Issue 建立日', '上線日', '週期（天）', '以前同規模平均週期（天）', '簽核', 'PR', '上線後缺陷', '修正的 Issue', '來源', '執行編號']
   const lines = rows.map((i) =>
     [i.t, meta.lines[i.line], KIND[i.kind], SIZE[i.size], i.issue ?? '', i.reporter ?? '', i.created ?? '', i.ship, (i.mins != null ? i.mins / 1440 : i.cyc).toFixed(2), base[i.size].toFixed(1), i.signer,
-      i.pr ? `#${i.pr}` : '', (i.defects ?? []).join(' '), i.origin ?? '', i.real ? '实测' : '模拟', i.real ?? '']
+      i.pr ? `#${i.pr}` : '', (i.defects ?? []).join(' '), i.origin ?? '', i.real ? '實測' : '模擬', i.real ?? '']
       .map(q)
       .join(','),
   )

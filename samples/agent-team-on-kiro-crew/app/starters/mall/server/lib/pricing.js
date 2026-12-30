@@ -3,20 +3,20 @@
 
 // MGN-1 到手价
 export function finalPrice(price, pct) {
-  throw new Error('价格引擎还没实现：finalPrice')
+  throw new Error('價格引擎尚未實作：finalPrice')
 }
 
 // PRC-1 划线价
 export function linePrice(sku, data, config) {
-  throw new Error('价格引擎还没实现：linePrice')
+  throw new Error('價格引擎尚未實作：linePrice')
 }
 
 // PRC-5 上线前体检
 export function check(config, data) {
-  throw new Error('价格引擎还没实现：check')
+  throw new Error('價格引擎尚未實作：check')
 }
 
 // 购物车算价（满减）
 export function quote(items, config, data) {
-  throw new Error('价格引擎还没实现：quote')
+  throw new Error('價格引擎尚未實作：quote')
 }

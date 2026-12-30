@@ -72,12 +72,12 @@ function cto(): CtoData {
 
 setApiRoutes({
   'GET /api/apps/aidlc-team/cto': () => cto(),
-  'GET /api/apps/aidlc-team/cto/offline': () => ({ name: 'CTO视图-离线版-预览.html', html: '<p>预览：离线版由后端生成</p>' }),
+  'GET /api/apps/aidlc-team/cto/offline': () => ({ name: 'CTO视图-离线版-预览.html', html: '<p>預覽：離線版由後端生成</p>' }),
   'GET /api/apps/aidlc-team/cto/flow*': (_body, path) => ({ ...ctoFlow(), run: new URL(path, location.origin).searchParams.get('run') ?? 'r1013f04d' }),
   'GET /api/apps/aidlc-team/board*': (_body, path) => snapshot(new URL(path, location.origin).searchParams.get('run')),
   'POST /api/apps/aidlc-team/runs': (body) => {
     const requirement = (body as { requirement?: string } | null)?.requirement?.trim()
-    const title = requirement ? requirement.split('\n')[0].slice(0, 24) : '活动报名小站'
+    const title = requirement ? requirement.split('\n')[0].slice(0, 24) : '活動報名小站'
     override = shiftTimes(asRun(startedBoard(), 'r1007b', title, 0), Date.now() / 1000 - startedBoard().at)
     return { id: 'r1007b' }
   },
@@ -91,7 +91,7 @@ setApiRoutes({
         for (const l of r.roles) {
           if (['running', 'fixing', 'stalled', 'awaiting_approval', 'queued'].includes(l.status)) {
             l.status = 'failed'
-            if (l.agent) l.agent.error = '运行被停止'
+            if (l.agent) l.agent.error = '執行被停止'
           }
         }
         b.runs = b.runs.map((c) => (c.id === r.id ? { ...c, status: 'stopped', ended_at: b.at } : c))
@@ -102,7 +102,7 @@ setApiRoutes({
   },
   'GET /api/apps/aidlc-team/probe': () => ({
     kirocrew_version: 'preview',
-    subagent_manager: 'SubagentManager（预览：假数据）',
+    subagent_manager: 'SubagentManager（預覽：假資料）',
     manager_methods: ['all_agents', 'spawn'],
     agents: [],
     elapsed_ms: 0.4,
@@ -127,7 +127,7 @@ function Bar() {
   }, [])
   return (
     <div className="pv-bar">
-      <b>看板预览</b>
+      <b>看板預覽</b>
       {(Object.keys(FIXTURES) as FixtureName[]).map((f) => (
         <a key={f} href={href({ fixture: f, simulate: null, step: null })} aria-current={!simulate && f === fixture}>
           {f}
@@ -142,8 +142,8 @@ function Bar() {
         </span>
       )}
       {simulate && <a href={href({ simulate: '1', step: null })}>重新播放</a>}
-      <a href={href({ mode: mode === 'dark' ? 'light' : 'dark' })}>{mode === 'dark' ? '换亮色' : '换暗色'}</a>
-      <span>数据是 fixture，接口是 src/test/stubs 里的假实现</span>
+      <a href={href({ mode: mode === 'dark' ? 'light' : 'dark' })}>{mode === 'dark' ? '切換淺色模式' : '切換深色模式'}</a>
+      <span>資料是 fixture，介面是 src/test/stubs 裡的假實現</span>
     </div>
   )
 }
