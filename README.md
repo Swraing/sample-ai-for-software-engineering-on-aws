@@ -1,5 +1,7 @@
 # AI for Software Engineering on AWS
 
+> 此分支為[上游專案](https://github.com/aws-samples/sample-ai-for-software-engineering-on-aws)的部分台灣繁體中文譯本，涵蓋 AI-DLC 代理人團隊範例及本頁相關說明。
+
 For CTOs, heads of engineering and architects who want AI coding to turn into faster, reliable delivery for the
 whole engineering organization. The samples here run on [Kiro](https://kiro.dev) and
 [Kiro Crew](https://kiro.dev/docs/crew/) with the AI-Driven Development Life Cycle
@@ -27,13 +29,13 @@ Two terms used throughout:
 | Level | So what for your business | How it works | Start with |
 | --- | --- | --- | --- |
 | **1. Individual productivity**: one engineer works with an agent | Each engineer ships trusted code faster, and AI output follows your team's standards from the start. | Skills, MCP tools and steering; Kiro specs; AI-DLC 1.0 | [AI-DLC Quick Start](https://github.com/awslabs/aidlc-workflows#quick-start), Kiro [specs](https://kiro.dev/docs/specs/), [steering](https://kiro.dev/docs/steering/), [skills](https://kiro.dev/docs/skills/) and [MCP](https://kiro.dev/docs/mcp/) |
-| **2. Software engineering productivity**: one person runs a team of agents | A feature goes from requirement to a tested, reviewed release while people decide only where it matters. Delivery speeds up and the quality bar stays where you set it: no change reaches a person until it passes your checks. | People define up front and judge at the end; Kiro enterprise management; AI-DLC 2.0 | [Trusted agent team on Kiro Crew](samples/trusted-agent-team-on-kiro-crew/) (coming soon) and [AI-DLC agent team on Kiro Crew](samples/agent-team-on-kiro-crew/) |
+| **2. 提升軟體工程生產力**：一人帶領一支代理人團隊 | 人員只在需要時作決定。功能從需求推進到通過測試與審查並上線。每項變更都先通過你設定的檢查，交付加快也能維持品質。 | 人員先定義工作，最後判斷成果；Kiro 企業管理；AI-DLC 2.0 | [Trusted agent team on Kiro Crew](samples/trusted-agent-team-on-kiro-crew/) (coming soon) 和 [Kiro Crew 上的 AI-DLC 代理人團隊](samples/agent-team-on-kiro-crew/) |
 | **3. Engineering organization productivity**: several people who each run an agent team work in one Software Factory | Delivery capacity grows faster than headcount. What one team learns is written back and every team builds on it, so the gains compound and experience stays when people move. Leaders see autonomy, cost and quality for each line of work and decide where to invest. | A Software Factory on AI-DLC 2.0: many lines of work, shared knowledge, organization metrics; roles move toward Frontier Engineering | [Software Factory on Kiro Crew](samples/software-factory-on-kiro-crew/) and [its method](samples/software-factory-on-kiro-crew/docs/) |
 
 ## Start here
 
-1. **Try Level 2 today.** Install the [AI-DLC agent team on Kiro Crew](samples/agent-team-on-kiro-crew/) app on a
-   Mac with three commands (`git clone`, `cd`, `bash setup.sh`) and run a delivery in 15 to 20 minutes.
+1. **試用第 2 級。** 在 Mac 上以三道命令（`git clone`、`cd`、`bash setup.sh`）安裝
+   [Kiro Crew 上的 AI-DLC 代理人團隊](samples/agent-team-on-kiro-crew/)應用程式，可在 15 至 20 分鐘內完成一次交付。
 2. **Read Level 3.** The [Software Factory method](samples/software-factory-on-kiro-crew/docs/) sets out the lines,
    review points, knowledge and measures; its Kiro Crew app is in development.
 3. **Watch the samples marked Coming soon.** Each one will be a Kiro Crew app or a set of parts you install from its
@@ -51,7 +53,7 @@ and 3.
 | [Embedded development: a Frontier Engineering blueprint](samples/embedded-development/) | A blueprint for manufacturing, automotive, consumer electronics and Physical AI teams that closes the gap between the method and a real line: agents on a build server next to the bench take C and C++ changes to a validated build, and every bench action waits for a person. Instances: [in-vehicle software](samples/embedded-development/in-vehicle-dev-server/) and [robot firmware with a digital twin and a flash gate](samples/embedded-development/robot-twin-and-flash-gate/) | 2 | Kiro, Kiro Crew; AWS Systems Manager (optional) | In-vehicle scenario usable; robot scenario in development |
 | [Mobile app development: a Frontier Engineering blueprint for app stores](samples/mobile-app-development/) | For teams whose release is done only when the store accepts it: a retail app feature goes from a Kiro spec to the Google Play internal testing track through gates built from the store's publishing requirements, and a person approves the release; a rule pack covers other stores | 2 | AWS Amplify, Kiro; AWS Device Farm and Amazon EC2 Mac (optional) | Coming soon |
 | [Continuous modernization with AWS Transform and Kiro Crew: a Frontier Engineering blueprint for modernization](samples/continuous-modernization/) | Modernize once during migration, then keep it modern: tech debt is fixed every week in small, reviewed pull requests, so it never builds up into the next rewrite | 2 | AWS Transform, AWS IAM, Amazon EKS; Amazon EventBridge Scheduler with Amazon EC2 or AWS Batch, AWS Security Agent, AWS Health (optional) | Coming soon |
-| [AI-DLC agent team on Kiro Crew](samples/agent-team-on-kiro-crew/) | One person directs a team of AI-DLC expert agents on a Mac; the team takes a one-sentence requirement through human gates and company checks to a local deployment and a sign-off. Measured on single deliveries (October 2026, from the app's run records): 13 and 20 minutes from requirement to deployment, 40 of 40 checks passed, 34 to 51 credits | 2 | Kiro Crew; Kiro enterprise management (optional) | Available |
+| [Kiro Crew 上的 AI-DLC 代理人團隊](samples/agent-team-on-kiro-crew/) | 一人在 Mac 上帶領 AI-DLC 專家代理人團隊。團隊從一句需求出發，通過人員審核和公司檢查後在本機部署，最後由人員簽核。依應用程式的 2026 年 10 月紀錄，兩次交付從需求到部署各花 13 和 20 分鐘，40 項檢查全數通過，花費 34 至 51 點。 | 2 | Kiro Crew；Kiro 企業管理（選用） | 可使用 |
 
 Coming soon: a hands-on lab on AWS Workshop Studio in which you build a multi-agent Software Factory with Kiro
 Crew.

@@ -1,52 +1,45 @@
-# AI-DLC agent team on Kiro Crew
+# Kiro Crew 上的 AI-DLC 代理人團隊
 
-## Scenario
+> 這是[上游專案](https://github.com/aws-samples/sample-ai-for-software-engineering-on-aws)中 AI-DLC 代理人團隊範例的台灣繁體中文版。
 
-A developer has a requirement and wants it back tested, reviewed and deployed, without writing every step. The
-developer hands one sentence to a team of AI-DLC expert agents on their own Mac; the team takes it through the
-[AI-DLC](https://github.com/awslabs/aidlc-workflows) phases, and the developer decides at the gates and signs off
-the release.
+<a id="scenario"></a>
+## 使用情境
 
-What you see: a live board where each agent is a box, the roles working in parallel on their own branches, the
-company's checks on a test wall turning from failing to passing, two gates where the person approves, and the
-site the team built at the end.
+開發人員提出一項需求，希望交付成果能通過測試、審查並完成部署。他們只要在自己的 Mac 上交給 AI-DLC 專家代理人團隊一句話，團隊就會依照 [AI-DLC](https://github.com/awslabs/aidlc-workflows) 的各階段執行。開發人員在審核關卡作決定，最後簽核上線。
 
-This is Level 2 of the [three levels](../../README.md#three-levels): one person directs one agent team. To run such
-a team on machines in your own AWS account under an administrator's control, see
-[Trusted agent team on Kiro Crew](../trusted-agent-team-on-kiro-crew/). How an organization runs many teams as
-production lines is Level 3, the [Software Factory on Kiro Crew](../software-factory-on-kiro-crew/) sample.
+即時看板上，每張卡片代表一個代理人。各角色在自己的分支上平行工作。測試牆會顯示公司檢查如何從失敗轉為通過。人員在兩道關卡核准，最後可以開啟團隊完成的網站。
 
-## Why it helps
+這是[三個層級](../../README.md#three-levels)中的第 2 級：一人帶領一支代理人團隊。若要在自有 AWS 帳戶內，由管理員管控的機器上執行同類團隊，請參考 [Kiro Crew 上的可信任代理人團隊](../trusted-agent-team-on-kiro-crew/)。第 3 級介紹組織如何將多支團隊當成生產線運作，請參考 [Kiro Crew 上的軟體工廠](../software-factory-on-kiro-crew/)。
 
-Measured on single deliveries (October 2026, from the run records the app keeps, `run.json` and `events.jsonl`;
-[details](#so-what-one-person-one-team-one-delivery)):
+<a id="why-it-helps"></a>
+## 為什麼有幫助
 
-- **Faster delivery: 13 and 20 minutes from requirement to deployment** for a promotion feature with 8 agents, of
-  which 6 and 11 minutes were the person deciding at 2 gates.
-- **The quality bar holds: 40 of 40 checks passed** before the person approved the release, 28 of them issued by
-  the company and unchangeable by the agents; failures went back to their owners on their own.
-- **Visible cost: 34 to 51 credits per delivery**, per agent. A new internal web page with 13 agents took 67
-  minutes and passed 26 of 26 checks.
+以下為 2026 年 10 月的個別交付實測，取自應用程式保留的執行紀錄 `run.json` 和 `events.jsonl`（[詳細資料](#so-what-one-person-one-team-one-delivery)）：
 
-**How:** a Kiro Crew app runs the AI-DLC phases with a person deciding at the gates. Each role is one of the 14 AI-DLC
-expert agents, shipped with the app, and the roles work in parallel; the company's standards sit in a knowledge base
-and in checks the agents cannot change. [More](#how-ai-dlc-a-knowledge-base-and-a-team-of-agents)
+- **交付加快。** 8 個代理人開發促銷功能，兩次分別花 13 和 20 分鐘從需求走到部署。其中分別有 6 和 11 分鐘花在兩道人員審核關卡。
+- **守住品質。** 人員核准上線前，40 項檢查全數通過。其中 28 項由公司提供，代理人無權修改。失敗的檢查會自動退回負責人。
+- **成本可追蹤。** 每次交付花費 34 至 51 點，可按代理人查看。13 個代理人製作一個新的內部網頁，共花 67 分鐘，26 項檢查全數通過。
 
-## AWS services
+Kiro Crew 應用程式依 AI-DLC 各階段推進，由人員在關卡作決定。每個角色由隨應用程式提供的 14 個 AI-DLC 專家代理人之一擔任，各角色平行作業。公司標準保存在知識庫和代理人無法修改的檢查中。[運作方式](#how-ai-dlc-a-knowledge-base-and-a-team-of-agents)
 
-| Service | What it is used for | Required or optional |
+<a id="aws-services"></a>
+## AWS 服務
+
+| 服務 | 用途 | 必要性 |
 | --- | --- | --- |
-| [Kiro Crew](https://kiro.dev/docs/crew/) | Runs the app, the agent team's sessions and the knowledge base the agents look up | Required |
-| [Kiro enterprise management](https://kiro.dev/blog/enterprise-management/) | Sets the models, MCP servers, tools and spend allowed for the team | Optional |
+| [Kiro Crew](https://kiro.dev/docs/crew/) | 執行應用程式、代理人團隊的工作階段，以及供代理人查詢的知識庫 | 必要 |
+| [Kiro 企業管理](https://kiro.dev/blog/enterprise-management/) | 設定團隊可用的模型、MCP 伺服器、工具與支出額度 | 選用 |
 
-The sample creates no AWS resources: the team deploys what it builds on your Mac. Agent sessions use Kiro credits.
+團隊將成果部署在你的 Mac 上，因此範例不會建立 AWS 資源。代理人的工作階段會花費 Kiro 點數。
 
-## Quick start
+<a id="quick-start"></a>
+## 快速開始
 
-**You need** a Mac, [Kiro Crew](https://kiro.dev/docs/crew/) 0.16 or newer (open, signed in, with credits) and
-Node.js 22 or newer.
+你需要一台 Mac、已開啟並登入且有點數的 [Kiro Crew](https://kiro.dev/docs/crew/) 0.16 或更新版本，以及 Node.js 22 或更新版本。
 
-**1. Install** (about 10 minutes):
+**1. 安裝**（約 10 分鐘）
+
+下列指令使用上游版本。若你已下載此繁體中文分支，請進入該分支的範例資料夾，再執行第三行。
 
 ```bash
 git clone https://github.com/aws-samples/sample-ai-for-software-engineering-on-aws.git
@@ -54,235 +47,177 @@ cd sample-ai-for-software-engineering-on-aws/samples/agent-team-on-kiro-crew
 bash setup.sh
 ```
 
-Setup asks once whether the app may auto-approve the agent sessions it opens. Answer `y` so that the team can work
-on its own, and use a machine without production credentials ([why](#guardrails)).
+安裝會詢問一次，是否允許應用程式自動核准它開啟的工作階段。輸入 `y`，團隊就能自行作業。請選用未存放正式環境憑證的機器（[原因](#guardrails)）。
 
-**2. Run a delivery** (15 to 20 minutes):
+**2. 執行一次交付**（15 至 20 分鐘）
 
-1. In Kiro Crew, open **Apps → AI-DLC 多 Agent 团队**, then the **团队看板** (team board) tab.
-2. Click **新需求** (new requirement). The box already holds a ready-made promotion requirement; click **交给团队**
-   (hand to the team).
-3. When a gate opens, click **✓ 批准** (approve). The team stops at two gates: requirements and release.
-4. When the run is done, open the site the team built (**看产出 → 打开网站**) and click **签字放行** (sign off).
+1. 在 Kiro Crew 開啟 **Apps → AI-DLC 多 Agent 團隊**，切到**團隊看板**。
+2. 按一下**新需求**。輸入框已有一份促銷需求，按**交給團隊**即可開始。
+3. 到審核關卡時，按 **✓ 核准**。團隊停在需求和上線兩道關卡。
+4. 交付完成後，從**查看成果 → 開啟網站**查看團隊做的網站，再按**簽核放行**。
 
-**3. Remove it:** `bash cleanup.sh` removes only what setup created.
+**3. 移除。** `bash cleanup.sh` 只會移除安裝時建立的項目。
 
-A run costs Kiro Crew credits (34 to 51 per delivery in our runs) and creates no AWS resources. The sample is in
-early development, and its board is in Simplified Chinese.
+每次執行會花費 Kiro Crew 點數。實測每次交付為 34 至 51 點。範例尚在開發初期，不會建立 AWS 資源。
 
-![The team board during a run: roles in AI-DLC phases on the left, a role's card with its task, result, checks and credits, and the test wall on the right with the company's checks still failing](docs/images/team-board.jpg)
+![交付中的團隊看板：左側依 AI-DLC 階段排列角色，卡片顯示任務、結果、檢查和點數，右側測試牆顯示尚未通過的公司檢查](docs/images/team-board.jpg)
 
-*The team board during a run: each box is an agent, and the test wall on the right shows the company's checks.*
+*團隊看板上的每張卡片代表一個代理人，右側測試牆顯示公司的檢查。截圖使用上游介面。*
 
-Read on:
+延伸閱讀：
 
-- [So what: one person, one team, one delivery](#so-what-one-person-one-team-one-delivery)
-- [How: AI-DLC, a knowledge base and a team of agents](#how-ai-dlc-a-knowledge-base-and-a-team-of-agents)
-- [Why Kiro Crew](#why-kiro-crew)
-- [A Crew Bot for one person's team](#a-crew-bot-for-one-persons-team)
-- Reference: [Install and run in detail](#install-and-run-in-detail) · [Guardrails](#guardrails) · [Use it with your own team](#use-it-with-your-own-team) · [The example](#the-example) · [Layout](#layout) · [Develop and test](#develop-and-test) · [Known limitations](#known-limitations)
+- [一個人、一支團隊、一次交付](#so-what-one-person-one-team-one-delivery)
+- [運作方式：AI-DLC、知識庫和代理人團隊](#how-ai-dlc-a-knowledge-base-and-a-team-of-agents)
+- [為什麼用 Kiro Crew](#why-kiro-crew)
+- [用 Crew Bot 帶領一支團隊](#a-crew-bot-for-one-persons-team)
+- [安裝與執行詳解](#install-and-run-in-detail) · [安全措施](#guardrails) · [套用到自己的團隊](#use-it-with-your-own-team) · [範例內容](#the-example) · [目錄結構](#layout) · [開發與測試](#develop-and-test) · [已知限制](#known-limitations)
 
-## So what: one person, one team, one delivery
+<a id="so-what-one-person-one-team-one-delivery"></a>
+## 一個人、一支團隊、一次交付
 
-Most of the time a requirement takes to reach users passes between the coding: how long the requirement waits to be
-clarified, how many decisions wait for someone, how much work comes back from
-testing, review and release approval, and how much of the company's own rules has to be checked by hand. This sample
-hands the work between those points to a team of agents and keeps the person on the decisions.
+一項需求從提出到交付給使用者，多數時間花在寫程式以外的事：釐清需求、等人作決定、處理測試或審查退回的工作、等上線核准，以及手動檢查公司的規範。這個範例把這些環節之間的工作交給代理人團隊，由人員負責作決定。
 
-### What one delivery takes (measured)
+<a id="what-one-delivery-takes-measured"></a>
+### 單次交付實測
 
-Measured in October 2026, from the run records the app keeps for each run (`run.json` and `events.jsonl`):
+以下是 2026 年 10 月實測，取自應用程式每次執行保留的 `run.json` 與 `events.jsonl`。
 
-| Run | Team | Requirement to deployed | Of which waiting for a person | Credits | Checks passed at release | Sent back before release |
+| 次數 | 團隊 | 需求到部署 | 等人決定 | 點數 | 上線前通過檢查 | 上線前退回 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Promotion feature, 8 agents | 13 min | 6 min at 2 gates | 34 | 40/40 (28 issued by the company) | 1, by the person at the release gate: the reviewer passed the code but reported that the promotion plan failed the pre-launch check (price-protection refunds above the approval limit) |
-| 2 | Promotion feature, 8 agents | 20 min | 11 min at 2 gates | 36 | 40/40 (28 issued by the company) | 3, by the checks: two failing acceptance tests went to their developers, and a wrong test went back to the tester |
-| 3 | New internal web page, 13 agents | 67 min | 27 min at 2 gates | 48 | 26/26 (8 issued by the company) | 1, by the checks |
-| 4 | New internal web page, 13 agents | — (a gate waited overnight) | — | 51 | 26/26 (8 issued by the company) | 3, by the checks; 2 rounds of discussion at the gates |
+| 1 | 促銷功能，8 個代理人 | 13 分鐘 | 兩道關卡共 6 分鐘 | 34 | 40/40（公司提供 28 項） | 1 次。審查人員通過程式碼，但發現促銷計畫未通過上線前檢查（價保退款超過核准上限），人員在上線關卡退回。 |
+| 2 | 促銷功能，8 個代理人 | 20 分鐘 | 兩道關卡共 11 分鐘 | 36 | 40/40（公司提供 28 項） | 3 次。檢查將兩項失敗的驗收測試退回給各自的開發人員，另一項寫錯的測試退回給測試人員。 |
+| 3 | 新內部網頁，13 個代理人 | 67 分鐘 | 兩道關卡共 27 分鐘 | 48 | 26/26（公司提供 8 項） | 檢查退回 1 次。 |
+| 4 | 新內部網頁，13 個代理人 | —（一個關卡等了一晚） | — | 51 | 26/26（公司提供 8 項） | 檢查退回 3 次，關卡討論 2 輪。 |
 
-Re-run on Kiro Crew 0.16.1 in December 2026, with a script approving each gate within about a minute of it opening:
-the promotion feature, 8 agents, took 7 min 32 s from requirement to deployment, used 19.5 credits and passed 42 of
-42 checks.
+2026 年 12 月用 Kiro Crew 0.16.1 重測，由指令碼在每道關卡開啟後約一分鐘內核准。8 個代理人從需求到部署促銷功能共花 7 分 32 秒，花費 19.5 點，42 項檢查全數通過。
 
-- **Speed.** For the promotion feature, the eight agents needed about 7 to 10 minutes of the elapsed time; the
-  rest was a person deciding at a gate. The time a delivery takes becomes mostly the time people need to decide.
-- **Quality.** No change reaches a person's release gate before it passes the company's checks. The first merged
-  work in run 2 passed 5 of the 28 company checks; the failures went back to their owners automatically until all
-  40 checks passed. A read-only reviewer then read the whole diff. In run 1 the reviewer passed the code and
-  reported that the promotion plan itself failed the pre-launch check; the person sent it back at the release gate,
-  and the plan was changed before it went live.
-- **Cost.** 34 to 51 credits per delivery, visible per agent.
+- **速度。** 促銷功能的 8 個代理人共花約 7 至 10 分鐘，其餘在等人員於關卡作決定。交付時間主要取決於人員作決定的速度。
+- **品質。** 變更通過公司的檢查後，才會進入人員審核的上線關卡。第 2 次執行時，第一版合併的工作通過 28 項公司檢查中的 5 項；失敗的檢查自動退回給負責人，直到 40 項檢查全數通過。接著由唯讀的審查者讀完全部差異。第 1 次的審查者通過程式碼，但指出促銷計畫未通過上線前檢查。人員在上線關卡退回，團隊修正計畫後才上線。
+- **成本。** 每次交付花費 34 至 51 點，可按代理人查看。
 
-![Delivery detail of a measured run: 17 minutes from issue to sign-off, 8 minutes of agent work, 9 minutes waiting at 3 gates, 34.2 credits, 37 of 37 checks, and a value stream showing each phase, gate and send-back](docs/images/delivery-detail.jpg)
+![一次交付的細節：需求到簽核共 17 分鐘，代理人作業 8 分鐘，等候 3 道關卡共 9 分鐘，花費 34.2 點，37 項檢查全數通過。價值流程圖顯示各階段、關卡和退回紀錄](docs/images/delivery-detail.jpg)
 
-*Delivery detail of one measured run: 17 minutes from issue to sign-off, of which 8 minutes agent work and 9
-minutes waiting for a person at 3 gates; 34.2 credits across 8 agents; 37 of 37 checks, 28 of them issued by the
-company; sent back once by the person. The value stream shows where the time went; every segment opens the team
-board at that moment.*
+*這次交付從需求到簽核共 17 分鐘。代理人工作 8 分鐘，等人員通過 3 道關卡共 9 分鐘。8 個代理人共花 34.2 點。37 項檢查全數通過，其中 28 項由公司提供。人員退回一次。點選價值流程圖上的任何一段，就能開啟當時的團隊看板。*
 
-## How: AI-DLC, a knowledge base and a team of agents
+<a id="how-ai-dlc-a-knowledge-base-and-a-team-of-agents"></a>
+## 運作方式：AI-DLC、知識庫和代理人團隊
 
-A one-sentence requirement goes in. An orchestrator forms a team of
-[AI-DLC](https://github.com/awslabs/aidlc-workflows) expert agents for it, each role a real
-[Kiro Crew](https://kiro.dev/docs/crew/) session. The roles work in parallel on their own git branches and look up
-the company's standards in a Kiro Crew knowledge base. Company-issued checks decide what passes, and every failure
-goes back to the role that owns it. An independent reviewer reads the diff, and a person decides at the gates. The
-result is deployed on your machine, and the person who owns the delivery signs it off. A live board shows all of it
-as it happens.
+輸入一句需求後，協調器組成一支 [AI-DLC](https://github.com/awslabs/aidlc-workflows) 專家代理人團隊。每個角色各用一個 [Kiro Crew](https://kiro.dev/docs/crew/) 工作階段，各自在 Git 分支上平行作業，並查閱 Kiro Crew 知識庫裡的公司標準。公司的檢查決定成果能否通過，失敗就退回給負責角色。獨立的審查者讀過差異，由人員在關卡作決定。成果部署到你的機器，由交付負責人簽核。全程都可在看板上即時查看。
 
-### AI-DLC: phases and human gates
+<a id="ai-dlc-phases-and-human-gates"></a>
+### AI-DLC 階段和人員審核關卡
 
-[AI-DLC](https://github.com/awslabs/aidlc-workflows) (AI-Driven Development Life Cycle) is AWS's open method for
-building software with AI doing the work and people approving at defined points. AI-DLC 2.0 organizes delivery into
-5 phases and 33 stages, from initialization through ideation, inception and construction to operation, with human
-approval gates between them, and defines 14 agents (11 domain experts, 2 reviewers and an adaptive composer) that
-lead or support those stages.
+[AI-DLC](https://github.com/awslabs/aidlc-workflows)（AI 驅動開發生命週期）是 AWS 公開的軟體開發方法。AI 執行工作，人員在指定關卡核准。AI-DLC 2.0 將交付分成 5 個階段、33 個步驟，從初始化，經過構思、啟動和建置，到營運為止。各階段之間有人員審核關卡。它定義了 14 個代理人（11 位領域專家、2 位審查者和 1 位可依情況調整流程的組合者），負責帶領或協助各個步驟。
 
-The orchestrator in this sample follows those phases and uses the experts' definitions verbatim as the agents'
-prompts. A run of the AI-DLC expert team goes like this:
+此範例的協調器遵循這些階段，並使用專家定義作為代理人提示詞。AI-DLC 專家團隊的執行方式如下：
 
-1. **Form the team.** The words in the requirement choose a team file, the way AI-DLC's composer chooses a scope.
-   The preview shows which roles join, which company standards apply and whether the knowledge base is ready.
-2. **Ideation (stages 1.1 to 1.4).** Intent, constraints against the company's rules, and a scope with the
-   questions that need a person's decision. **Gate 范围 (scope):** the person answers each question (the role's
-   recommendation is the default), discusses with the role, approves or sends it back.
-3. **Inception (stages 2.3 to 2.8).** Architecture and interface contracts with the work split, page design,
-   acceptance criteria. **Gate 启动 (build start):** nothing is built before the person approves.
-4. **Construction (stages 3.2 to 3.6).** Security and compliance rules become checks; tests are written from the
-   acceptance criteria; the back-end and web roles (and a mobile role when the approved work split includes one)
-   build in parallel, each on its own branch. The orchestrator merges, runs every check, and sends each failure to
-   its owner.
-5. **Review and operation (stages 4.1 and 4.3).** A read-only reviewer reads the whole diff. **Gate 上线
-   (release):** the person approves, the deploy role deploys on `127.0.0.1`, and the person signs off.
+1. **組成團隊。** 依需求裡的字詞選擇團隊檔，做法就像 AI-DLC 的組合者決定範圍。預覽會顯示參與角色、適用的公司標準，以及知識庫是否就緒。
+2. **構思（步驟 1.1 至 1.4）。** 整理目的和公司規則帶來的限制，並在範圍中列出需要人員決定的問題。**範圍關卡**會讓人員逐題作答（預設選項是角色提出的建議）、與角色討論、核准或退回。
+3. **啟動（步驟 2.3 至 2.8）。** 規劃架構、介面契約、分工、頁面設計和驗收條件。人員通過**啟動關卡**後才能開始建置。
+4. **建置（步驟 3.2 至 3.6）。** 將安全與合規規則做成檢查，從驗收條件撰寫測試。後端和網頁角色各在自己的分支上平行建置。核准的分工若包含行動端角色，該角色也會參與。協調器負責合併、執行每項檢查，再把失敗的檢查退回負責人。
+5. **審查與營運（步驟 4.1 和 4.3）。** 唯讀的審查者會讀過全部差異。人員通過**上線關卡**後，部署角色將成果部署到 `127.0.0.1`，再由人員簽核。
 
-The person's decisions go into every later role's task and into `docs/aidlc/decisions.md` on the run branch, so
-the architect builds on what was decided, not on what the scope role guessed.
+人員的決定會加入後續每個角色的任務，並寫入這次執行分支的 `docs/aidlc/decisions.md`。架構師會根據這些已確認的決定設計。
 
-![The 启动 gate: three decisions the roles raised, each with options, the recommended answer marked, and the reason](docs/images/gate-decisions.jpg)
+![啟動關卡列出角色提出的三道問題，每題標示可選答案、建議答案及理由](docs/images/gate-decisions.jpg)
 
-*The 启动 (build start) gate. The roles raised three questions; each has options, a recommended answer and the
-reason. The person picks an answer per question, can choose 其他 (other) and write their own, or open a discussion
-with the role before deciding.*
+*角色在啟動關卡提出三道問題，每題都附選項、建議答案及理由。人員可以逐題選答、選擇「其他」填寫自己的答案，或在決定前先與角色討論。*
 
-### The knowledge base: the company's standards, looked up and enforced
+<a id="the-knowledge-base-the-companys-standards-looked-up-and-enforced"></a>
+### 透過知識庫查詢並執行公司標準
 
-- **Written once, as documents.** The company's standards (such as brand, front-end engineering, personal information,
-  account security, pricing and promotion compliance, margins, price protection) and the descriptions of its data
-  are a Kiro Crew knowledge source.
-- **Matched to the requirement.** For each run the orchestrator picks the standards that apply, by the words in the
-  requirement plus those that always apply (`app/packs/taoyuan/standards.json`), and names them in each role's task
-  together with the knowledge source.
-- **Looked up and cited.** The agents search the knowledge base before they write, read the data files it points
-  to, and cite the rule they followed (for example PRC-1 or MGN-2) in their output. The board counts each agent's
-  lookups.
-- **Enforced as checks.** The same rules exist as checks the company issues (`app/packs/<pack>/tests/enterprise/`),
-  copied into every run and run by the orchestrator. The agents cannot change them.
+- **撰寫一次。** 公司標準包括品牌、前端工程、個人資料、帳號安全、定價與促銷合規、毛利及價保。這些標準與資料說明是 Kiro Crew 的知識來源。
+- **依需求配對。** 每次執行時，協調器依需求字詞選出適用的標準，同時加入固定適用的標準（`app/packs/taoyuan/standards.json`），並在每個角色的任務中附上標準名稱和知識來源。
+- **先查再引用。** 代理人在撰寫前查詢知識庫，閱讀指定資料檔，再在成果裡引用自己遵守的規則，例如 PRC-1 或 MGN-2。看板記錄每個代理人的查詢次數。
+- **以檢查執行。** 相同規則也由公司提供檢查（`app/packs/<pack>/tests/enterprise/`）。每次執行都會複製一份，由協調器執行。代理人無法修改。
 
-### A team of agents: the 14 AI-DLC experts, working in parallel
+<a id="a-team-of-agents-the-14-ai-dlc-experts-working-in-parallel"></a>
+### 14 個 AI-DLC 專家平行工作
 
-Each role runs as one AI-DLC expert in its own Kiro Crew session, on its own git worktree and branch, and may write
-only its own paths. The orchestrator dispatches roles as soon as what they depend on is settled, so independent
-roles work at the same time; it merges each branch into the run branch, runs the checks after every merge, and sends
-each failure to the role that owns the failing test. A read-only reviewer reads the result before the release gate.
+每個角色由一個 AI-DLC 專家擔任，擁有自己的 Kiro Crew 工作階段、Git 工作樹和分支，只能寫入分配給自己的路徑。協調器會在前置工作就緒後立即派工，因此獨立的角色能同時作業。協調器將個別分支合併到本次執行的分支，每次合併後執行檢查，再把失敗的檢查退回給測試的負責角色。成果進入上線關卡前，會由唯讀的審查者查看。
 
-All 14 AI-DLC experts are installed as Kiro Crew members. The two example teams use nine of them; the other five are ready for
-teams you write.
+14 個 AI-DLC 專家都會安裝為 Kiro Crew 成員。兩支範例團隊共使用其中 9 個，其餘 5 個可用於你自訂的團隊。
 
-| Expert | Responsibility in AI-DLC | In the example teams |
+| 專家 | AI-DLC 職責 | 範例團隊中的角色 |
 | --- | --- | --- |
-| `aidlc-product-agent` | Product manager: intent, scope, requirements, user stories | Intent, scope and requirements roles |
-| `aidlc-product-lead-agent` | Reviews requirements and UX for completeness and testability; the customer's voice at the quality gate | Not used |
-| `aidlc-architect-agent` | Domain and contract design, non-functional patterns, component decomposition | Architect: interfaces and work split |
-| `aidlc-architecture-reviewer-agent` | Reviews designs for soundness, hidden dependencies and unachievable targets | Read-only reviewer before release |
-| `aidlc-design-agent` | Wireframes, interaction design, accessibility, design-system compliance | Page design |
-| `aidlc-developer-agent` | Code generation, reverse engineering, data modelling | Back-end, web, mobile and promotion developers |
-| `aidlc-quality-agent` | Test strategy, test cases, quality gates | Tester |
-| `aidlc-devsecops-agent` | Threat modelling, security requirements, secure design review | Security and compliance rules as checks |
-| `aidlc-compliance-agent` | Compliance mapping, data classification, risk assessment | Constraints in ideation; compliance review in the promotion team |
-| `aidlc-pipeline-deploy-agent` | CI/CD, deployment strategy, release execution | Deploy role |
-| `aidlc-aws-platform-agent` | Infrastructure design and environment provisioning on AWS | Not used (the sample deploys locally) |
-| `aidlc-operations-agent` | Observability, incident response, operational optimization | Not used |
-| `aidlc-delivery-agent` | Team formation, sequencing, phase handoffs | Not used (the orchestrator forms the team) |
-| `aidlc-composer-agent` | Composes the minimum workflow from the intent's uncertainty and risk | Not used (team files are chosen by keywords) |
+| `aidlc-product-agent` | 產品經理：目的、範圍、需求和使用者故事 | 目的、範圍和需求 |
+| `aidlc-product-lead-agent` | 審查需求和使用者體驗是否完整、可測試；在品質關卡代表客戶 | 未使用 |
+| `aidlc-architect-agent` | 領域和契約設計、非功能性設計模式、元件拆分 | 架構師：介面和分工 |
+| `aidlc-architecture-reviewer-agent` | 審查設計是否合理、有無隱藏的相依性或無法達成的目標 | 上線前的唯讀審查者 |
+| `aidlc-design-agent` | 線框圖、互動設計、無障礙、設計系統合規 | 頁面設計 |
+| `aidlc-developer-agent` | 產生程式碼、逆向工程、資料建模 | 後端、網頁、行動端及促銷開發人員 |
+| `aidlc-quality-agent` | 測試策略、測試案例、品質關卡 | 測試人員 |
+| `aidlc-devsecops-agent` | 威脅建模、安全需求、安全設計審查 | 將安全與合規規則做成檢查 |
+| `aidlc-compliance-agent` | 合規要求對照、資料分類、風險評估 | 構思階段的限制與促銷團隊的合規審查 |
+| `aidlc-pipeline-deploy-agent` | CI/CD、部署策略、執行發行 | 部署 |
+| `aidlc-aws-platform-agent` | AWS 基礎架構設計與環境配置 | 未使用（範例部署於本機） |
+| `aidlc-operations-agent` | 可觀測性、事件應變、營運最佳化 | 未使用 |
+| `aidlc-delivery-agent` | 組成團隊、安排順序、階段交接 | 未使用（由協調器組成團隊） |
+| `aidlc-composer-agent` | 依目的的不確定性與風險，組合必要的工作流程 | 未使用（依關鍵字選擇團隊檔） |
 
-A company can add its own experts next to the official ones. The example adds one, a brand-motion designer, as an
-optional role: when its member exists in Kiro Crew it joins the promotion team; when it does not, the team builds
-without it and its checks do not run.
+公司可以在官方專家之外新增自己的專家。範例中的品牌動態設計師是選用角色。若 Kiro Crew 已註冊這個成員，該成員就會加入促銷團隊。否則團隊會繼續建置，並略過此角色的檢查。
 
-### A general framework
+<a id="a-general-framework"></a>
+### 可通用的架構
 
-Nothing in the orchestrator is specific to the example. A team is a JSON file: its roles and which expert each runs
-as, who depends on whom, what each role may write, which checks run and who owns which failing test, where the gates
-are, and what a run starts from. The sample ships three teams, and a run picks one by the words in the requirement
-(a fourth, `team.json`, is a minimal built-in team that the tests use):
+協調器可用於其他團隊。每支團隊以 JSON 檔描述：角色及其專家代理人、相依性、可寫入的路徑、要執行的檢查、失敗測試的負責人、審核關卡和交付的起點。範例提供三支團隊，依需求中的字詞選用。另有最小的內建團隊 `team.json` 供測試使用。
 
-| Team file | Roles | Human gates | Starts from | Checks | Deploys to |
+| 團隊檔 | 角色 | 人員審核關卡 | 起點 | 檢查 | 部署位置 |
 | --- | --- | --- | --- | --- | --- |
-| `team-aidlc.json`, AI-DLC expert team (any new requirement) | 13 | 范围 scope, 启动 build start, 上线 release | `starters/web` | 8 company checks (`packs/taoyuan-web`) | `127.0.0.1:8085` |
-| `team-taoyuan-promo.json`, shopping-festival promotion | 8 | 需求 requirements, 上线 release | `starters/mall` | 28 company checks (`packs/taoyuan-promo`) | `127.0.0.1:8090` |
-| `team-bugfix.json`, two-person bug fix | 2 | none | a project folder you name | none | none |
+| `team-aidlc.json`，AI-DLC 專家團隊（各類新需求） | 13 | 範圍、啟動、上線 | `starters/web` | 8 項公司檢查（`packs/taoyuan-web`） | `127.0.0.1:8085` |
+| `team-taoyuan-promo.json`，購物節促銷 | 8 | 需求、上線 | `starters/mall` | 28 項公司檢查（`packs/taoyuan-promo`） | `127.0.0.1:8090` |
+| `team-bugfix.json`，兩人修正錯誤 | 2 | 無 | 你指定的專案資料夾 | 無 | 無 |
 
-The test wall shows the company checks together with the tests the team writes itself, so a run usually counts
-more checks than the table. The ports are defaults: the deploy role writes the port it wants, and when that port is
-taken the site goes on a free one.
+測試牆同時列出公司檢查和團隊自己撰寫的測試，因此實際的檢查數量通常比表中多。表內列的是預設連接埠。部署角色會指定連接埠，若已有人使用，網站會改用空閒的連接埠。
 
-## Why Kiro Crew
+<a id="why-kiro-crew"></a>
+## 為什麼用 Kiro Crew
 
-[Kiro Crew](https://kiro.dev/docs/crew/) is an open-source AI agent that runs locally or on your own hardware, and
-an app platform. The sample is a Kiro Crew app, and leans on what Kiro Crew already provides instead of building it:
+[Kiro Crew](https://kiro.dev/docs/crew/) 是開放原始碼的 AI 代理人與應用程式平台，可在本機或你自己的硬體上運作。範例是 Kiro Crew 應用程式，直接使用平台提供的功能。
 
-| What the team needs | What Kiro Crew provides |
+| 團隊需要的功能 | Kiro Crew 提供的功能 |
 | --- | --- |
-| A place for the orchestrator and the board to run | The [App Kit](https://kiro.dev/docs/crew/apps/): an app can contribute agents, skills, MCP servers, scheduled jobs, dashboard pages and backend processes. This app is a Python backend that Kiro Crew loads and a React page in the Kiro Crew window, installed from a folder |
-| One working agent per role | Chat sessions with the model, tools and MCP servers of a [custom agent](https://kiro.dev/docs/crew/capabilities/). The app opens them through Kiro Crew's local API; you can open any role's session, read it and step in |
-| A team that is defined, not coded | Agents an app ships (`agents` in `app.json`). Each AI-DLC expert is an agent built from its official definition; Kiro Crew registers the agents while the app is enabled and removes them with it, and a run takes the ones that are there |
-| Company standards the agents cite | [Knowledge](https://kiro.dev/docs/crew/features/): a local folder becomes an indexed source, and the agents search it and cite the rule they followed |
-| Getting better over time | [Memory](https://kiro.dev/docs/crew/features/) that builds from conversations (preferences, history, lessons and semantic facts) and stays visible and editable |
-| Control over what the app may do | Third-party apps are off until trusted; an app acts on sessions only after you grant it; the app asks only for the API routes it uses (`app.json`), with a token Kiro Crew hands it, never its secret |
-| An open app ecosystem | Apps work side by side: Agent Worlds, another Kiro Crew app, shows this app's agents at their desks with no integration code |
+| 執行協調器和看板 | 應用程式可透過 [App Kit](https://kiro.dev/docs/crew/apps/) 提供代理人、技能、MCP 伺服器、排程工作、儀表板頁面和後端程序。此應用程式從資料夾安裝，由 Kiro Crew 載入 Python 後端，並在視窗內顯示 React 頁面。 |
+| 每個角色各有一個代理人 | 每個聊天工作階段都有[自訂代理人](https://kiro.dev/docs/crew/capabilities/)的模型、工具與 MCP 伺服器。應用程式透過 Kiro Crew 的本機 API 開啟工作階段。你可以打開任一角色的對話、閱讀或介入。 |
+| 用設定定義團隊 | 應用程式隨附代理人（`app.json` 的 `agents`）。每個 AI-DLC 專家代理人都來自官方定義。啟用應用程式時，Kiro Crew 註冊代理人，移除應用程式時也會一併移除。每次執行會使用已註冊的代理人。 |
+| 供代理人引用的公司標準 | [知識庫](https://kiro.dev/docs/crew/features/)可索引本機資料夾。代理人會搜尋並引用遵守的規則。 |
+| 從過往經驗學習 | [記憶](https://kiro.dev/docs/crew/features/)從對話建立，包含偏好、歷史、經驗和事實。內容可查看和編輯。 |
+| 管控應用程式可做的事 | 第三方應用程式須先信任才會啟用。授權後，應用程式才能操作工作階段。它只要求使用的 API 路由（`app.json`），使用 Kiro Crew 給它的權杖，無需取得 Kiro Crew 的密鑰。 |
+| 開放的應用程式生態系 | 多個應用程式可同時運作。另一款 Kiro Crew 應用程式 Agent Worlds 可把此範例的代理人顯示在各自的座位上，無需撰寫整合程式碼。 |
 
-Because the app talks to Kiro Crew only through its local API, it needs no change to Kiro Crew, and the same app
-works wherever Kiro Crew runs.
+應用程式透過 Kiro Crew 的本機 API 溝通，因此無需修改 Kiro Crew，也能在任何支援 Kiro Crew 的地方執行。
 
-![Agent Worlds during a run: each agent of the team at a desk, active or idle, with the task board on the wall](docs/images/agent-worlds.jpg)
+![執行期間的 Agent Worlds：團隊中每個代理人都在一個座位上，處於工作或閒置狀態，牆上有任務看板](docs/images/agent-worlds.jpg)
 
-*Agent Worlds, another Kiro Crew app, during the same run: it picks up this app's agents by itself, one desk per
-agent.*
+*同一次執行在 Agent Worlds 中的畫面：它會自動找出此應用程式的代理人，並為每個代理人安排一個座位。*
 
-## A Crew Bot for one person's team
+<a id="a-crew-bot-for-one-persons-team"></a>
+## 用 Crew Bot 帶領一支團隊
 
-The app is one way to run a team: the team file fixes the roles, the gates and the checks. The other way needs no
-app. A [Kiro Crew Bot](https://kiro.dev/docs/crew/) is an assistant you keep, with its own memory; given a ticket, it
-splits the work across worker sessions that run at the same time, checks what they bring back, asks you before
-anything irreversible, and keeps what you correct as a lesson for the next ticket.
-[examples/anycompany-checkout/](examples/anycompany-checkout/) shows this in four messages on a small checkout
-service: two workers in parallel, one approval before `main`, one correction saved, and the next ticket following it
-unasked.
+這個應用程式以團隊檔定義角色、審核關卡和檢查。你也可以直接使用 [Kiro Crew Bot](https://kiro.dev/docs/crew/)。這個助理有自己的記憶。收到工作單後，它會將工作交給可同時運作的多個工作階段、檢查交回的成果、在無法復原的操作前徵詢你，並記下你更正的地方，供下一張工作單參考。[examples/anycompany-checkout/](examples/anycompany-checkout/) 以小型結帳服務示範四則訊息如何完成分工：兩個工作階段平行工作、寫入 `main` 前先核准、記下一項更正，下張工作單即可自動遵循。
 
-| | The app (this sample) | A Crew Bot ([the example](examples/anycompany-checkout/)) |
+| 項目 | 應用程式（此範例） | Crew Bot（[範例](examples/anycompany-checkout/)） |
 | --- | --- | --- |
-| How the team is set | A team file: roles, dependencies, write scopes, gates, checks | The Bot plans from the ticket; you say how to split it |
-| Where the person decides | At the gates the team file names, and at sign-off | Where the Bot asks, and anywhere you step into a worker's session |
-| What carries over to the next run | The company's standards in the knowledge base and its checks | The Bot's lessons and memory |
-| Suits | A delivery flow a company repeats and wants checked the same way each time | A team habit one person is still shaping |
+| 如何定義團隊 | 團隊檔定義角色、相依性、可寫入的路徑、審核關卡與檢查 | Bot 依工作單規劃，你可決定怎麼分工 |
+| 人員在哪裡作決定 | 團隊檔指定的關卡和最後簽核 | Bot 詢問時，或你介入任一工作階段時 |
+| 下次執行可接續的內容 | 知識庫裡的公司標準和公司提供的檢查 | Bot 的經驗和記憶 |
+| 適用情境 | 公司反覆執行並需要統一檢查的交付流程 | 一個人還在調整的團隊工作方式 |
 
-The person is still the only control inside the team. How a company runs such teams on its own machines and sets
-their limits with one [Kiro enterprise management](https://kiro.dev/blog/enterprise-management/) policy is the
-[Trusted agent team on Kiro Crew](../trusted-agent-team-on-kiro-crew/) sample; a policy narrows what an agent may do
-and does not replace the human gates or the company checks above.
+人員掌握團隊內的決定權。公司若要在自己的機器上運作這些團隊，並用一份 [Kiro 企業管理](https://kiro.dev/blog/enterprise-management/)政策來限制權限，請參考 [Kiro Crew 上的可信任代理人團隊](../trusted-agent-team-on-kiro-crew/)。政策限制代理人可做的事，人員審核和公司檢查仍需執行。
 
-## Install and run in detail
+<a id="install-and-run-in-detail"></a>
+## 安裝與執行詳解
 
-### Prerequisites
+<a id="prerequisites"></a>
+### 事前準備
 
-- A Mac with macOS. The scripts and the app have been tested on macOS on Apple silicon only.
-- [Kiro Crew](https://kiro.dev/docs/crew/) 0.16 or newer, running and signed in, with credits on the account. This
-  version of the sample has been run end to end on Kiro Crew 0.16.1; earlier versions ran on 0.8.0.9, 0.9.0.4 and
-  0.11.2.
-- Node.js 22 or newer, git and python3 (`xcode-select --install` provides git and python3).
-- Network access to registry.npmjs.org for the board's build dependencies (about 100 MB).
+- 一台執行 macOS 的 Mac。指令碼和應用程式只在 Apple 晶片的 macOS 上測試過。
+- [Kiro Crew](https://kiro.dev/docs/crew/) 0.16 或更新版本。請開啟應用程式、完成登入並確認帳戶有點數。此版本的範例已在 Kiro Crew 0.16.1 完整執行；舊版曾在 0.8.0.9、0.9.0.4 和 0.11.2 執行。
+- Node.js 22 或更新版本、git 和 python3（`xcode-select --install` 會安裝 git 和 python3）。
+- 能連到 registry.npmjs.org，下載看板的建置相依套件（約 100 MB）。
 
-### Install
+<a id="install"></a>
+### 安裝
 
 ```bash
 git clone https://github.com/aws-samples/sample-ai-for-software-engineering-on-aws.git
@@ -290,139 +225,94 @@ cd sample-ai-for-software-engineering-on-aws/samples/agent-team-on-kiro-crew
 bash setup.sh
 ```
 
-`setup.sh` takes about 10 minutes and is safe to re-run. It:
+`setup.sh` 約需 10 分鐘，可安全重跑。它會依序執行：
 
-1. checks the prerequisites and that Kiro Crew is running;
-2. builds the board and the team's 15 agents (from `vendor/aidlc-workflows/agents/`), installs the app into Kiro Crew
-   and adds it to Kiro Crew's trusted apps (this one app only). Kiro Crew registers the agents while the app is
-   enabled.
-   It asks once whether the app may auto-approve the sessions it opens (see [Guardrails](#guardrails)). If Kiro Crew
-   keeps its trusted apps in a local configuration file that the API cannot change, setup says so: add `aidlc-team`
-   to the trusted apps in Kiro Crew's settings and run `setup.sh` again;
-3. installs the example: files under `~/workplace/taoyuan/` and a Kiro Crew knowledge source. What exists already is
-   kept. Setup stops if `~/.kiro/agents/` holds an agent file named like one of the team's agents (an install of this
-   sample on Kiro Crew 0.8 or 0.9 wrote them): two agents of one name would make Kiro Crew run neither;
-4. waits until Kiro Crew has indexed the knowledge source.
+1. 檢查事前準備是否完成，以及 Kiro Crew 是否在執行。
+2. 建置看板和團隊的 15 個代理人（來自 `vendor/aidlc-workflows/agents/`），將這一個應用程式安裝到 Kiro Crew，並加入信任清單。應用程式啟用期間，Kiro Crew 會註冊代理人。安裝會詢問一次，是否允許應用程式自動核准它開啟的工作階段（見[安全措施](#guardrails)）。若信任清單保存在 API 無法修改的本機設定檔中，安裝程式會提示你在 Kiro Crew 設定中將 `aidlc-team` 加入信任清單，再執行一次 `setup.sh`。
+3. 安裝範例，將檔案放入 `~/workplace/taoyuan/`，並建立 Kiro Crew 的知識來源。原有檔案會保留。若 `~/.kiro/agents/` 裡已有同名代理人檔案，安裝就會停止。在 Kiro Crew 0.8 或 0.9 安裝此範例時可能留下這類檔案。兩個代理人同名時，Kiro Crew 兩個都無法執行。
+4. 等待 Kiro Crew 完成知識來源的索引。
 
-Keep the folder where it is after setup: Kiro Crew installs the app from it.
+安裝後請勿移動資料夾，Kiro Crew 會從此處載入應用程式。
 
-### Run your first delivery
+<a id="run-your-first-delivery"></a>
+### 第一次交付
 
-1. In Kiro Crew, open **Apps → AI-DLC 多 Agent 团队**. The app opens on the CTO view (CTO 视图). Switch to
-   **团队看板** (team board) in the app bar.
-2. Click **新需求** (new requirement). Pick the ready-made promotion scenario to fill in the box, or write your own
-   requirement in one sentence. Leave the team on automatic: the preview shows which team the words select, which
-   members it uses and which standards apply. Leave **模型** (model) on **按团队设置** (the team's setting), or pick
-   one of the models Kiro Crew offers for every role of this run; the list shows each model's credit rate and Kiro's
-   description of it, including whether it is a Kiro Excluded Model. Click **交给团队** (hand to the team).
-3. Watch the team graph. Hover over a role to see its task, what it did and the credits it used, and to open its
-   Kiro Crew session. The test wall turns green as checks pass; failures go back to their owners.
-4. At each gate, click **✓ 批准** (approve), **讨论** (discuss) or **退回** (send back). The dialog shows the role's
-   documents, the questions it wants you to decide, and the discussion so far.
-5. When the run has been delivered, the site is deployed: open it from the deploy role's outputs (**看产出 →
-   打开网站**, view outputs → open site), or at the port the board shows. Then fill in **签字人** (who signs) and click
-   **签字放行** (sign off). The delivery joins the CTO view marked 实测 (measured), with its own delivery detail:
-   cycle time, agent time versus waiting, credits, checks and send-backs.
+1. 在 Kiro Crew 開啟 **Apps → AI-DLC 多 Agent 團隊**。應用程式會開啟 **CTO 檢視**。在應用程式上方切到**團隊看板**。
+2. 按**新需求**。可以選預設的促銷案例填入輸入框，或用一句話寫下自己的需求。團隊保留自動選擇，預覽就會顯示這些字詞選到的團隊、成員和適用的標準。**模型**可保留**按團隊設定**，也可從 Kiro Crew 提供的模型中選一個，供本次所有角色使用。清單會顯示模型的計費費率和 Kiro 的說明，包括是否屬於 Kiro Excluded Model。按**交給團隊**。
+3. 查看團隊圖。將滑鼠移到角色上，即可查看任務、成果和花費的點數，也可以開啟它的 Kiro Crew 工作階段。檢查通過時測試牆會轉為綠色，失敗則退回負責人。
+4. 到關卡時，按 **✓ 核准**、**討論**或**退回**。對話框會顯示角色的文件、待決定的問題和已有的討論。
+5. 交付完成後，網站就會部署。從部署角色的成果（**查看成果 → 開啟網站**）或看板顯示的連接埠開啟。填入**簽核人**，再按**簽核放行**。交付就會加入 CTO 檢視，標為**實測**，可查閱週期時間、代理人工作與等待時間、點數、檢查和退回紀錄。
 
-The sample creates no AWS resources. A run costs Kiro Crew credits for the agents' sessions (see
-[Kiro pricing](https://kiro.dev/pricing/)); the measured runs above used 34 to 51 credits each.
+範例不會建立 AWS 資源。每次執行只會為代理人的工作階段花費 Kiro Crew 點數（參考 [Kiro 定價](https://kiro.dev/pricing/)）。上列實測每次花費 34 至 51 點。
 
-### See every delivery
+<a id="see-every-delivery"></a>
+### 查看每次交付
 
-The app's CTO view (CTO 视图) lists every signed-off delivery with its delivery detail. It opens on a synthetic
-history (`app/cto/history.json`, made by `app/scripts/cto_history.py`), so that the view is not empty on a new
-installation; the deliveries you sign off join it marked 实测 (measured). Measuring an organization that runs many
-teams is the subject of the [Software Factory on Kiro Crew](../software-factory-on-kiro-crew/) sample.
+**CTO 檢視**會列出所有已簽核的交付及其細節。新安裝時會顯示模擬歷史（`app/cto/history.json`，由 `app/scripts/cto_history.py` 產生）。你簽核的交付會加入並標為**實測**。關於如何衡量多支團隊的交付，請參考 [Kiro Crew 上的軟體工廠](../software-factory-on-kiro-crew/)範例。
 
-### Remove it
+<a id="remove-it"></a>
+### 移除
 
 ```bash
 bash cleanup.sh --dry-run   # list what will be removed
 bash cleanup.sh             # remove it: type "remove" to confirm
 ```
 
-It removes only what `setup.sh` recorded as created in `.install-state.json`: the app with its agents (stopping any
-site it deployed), the sessions of finished runs, the app's data and the run repositories in
-`~/workplace/aidlc-team/`; the knowledge source; and `~/workplace/taoyuan/`. What an install of an earlier version
-recorded (members, a workspace, agent templates) goes too, and agent templates it replaced are put back. Whatever existed before setup is left alone, and so is Kiro Crew itself.
+只會移除 `setup.sh` 在 `.install-state.json` 記錄由它建立的項目：應用程式及其代理人（也會停止它部署的網站）、已完成的工作階段、`~/workplace/aidlc-team/` 內的應用程式資料和執行版本庫、知識來源，以及 `~/workplace/taoyuan/`。若舊版安裝曾記錄建立成員、工作區或代理人範本，也會一併移除，並還原被覆蓋的代理人範本。安裝前就存在的項目以及 Kiro Crew 本身都會保留。
 
-## Guardrails
+<a id="guardrails"></a>
+## 安全措施
 
-What the sample enforces:
+範例內建以下措施：
 
-- **Human gates.** A run stops at each gate until a person decides: answer each question, discuss with the role,
-  approve, or send it back with a note. On the AI-DLC expert team nothing is built before the 启动 gate. A person
-  who sends work back can note the risk it keeps from going live (what, and how much); the 签字单 (sign-off sheet),
-  the delivery detail and the CTO view's 更稳 card show it.
-- **Company checks.** The checks under `packs/<pack>/tests/enterprise/` are copied into every run repository and run
-  by the orchestrator, not by the agents. A failure goes back to the role that owns the file, up to a fixed number of
-  fix rounds.
-- **Write scopes.** Each role has the paths it may write. Changes outside them are recorded as violations when the
-  orchestrator merges the role's branch.
-- **Independent review.** A read-only reviewer reads the whole diff and can send work back.
-- **Local deployment only.** The app starts each site with `HOST=127.0.0.1`, and after it answers, asks `lsof` what
-  it listens on: a site that listens on all interfaces or on a network address is stopped, with the reason on the
-  board. Nothing is deployed to any cloud account.
-- **Sign-off.** Only a delivered run can be signed. Signing merges the run branch into `main` of the run's own
-  repository and records who signed and every human decision.
+- **人員審核關卡。** 每到一道關卡，執行會暫停，等人員逐題作答、與角色討論、核准，或留言退回。AI-DLC 專家團隊須通過啟動關卡才會開始建置。人員退回時，可記下避免上線的風險和影響程度。簽核單、交付細節和 CTO 檢視的穩定度卡片都會顯示這些資料。
+- **公司檢查。** `packs/<pack>/tests/enterprise/` 裡的檢查會複製到每次執行的版本庫，由協調器執行。檢查失敗會退回給檔案的負責角色，並設有固定的修正次數上限。
+- **限制可寫入路徑。** 每個角色都有指定的可寫入路徑。協調器合併角色的分支時，會記錄超出範圍的變更。
+- **獨立審查。** 唯讀的審查者會查看全部差異，並可退回工作。
+- **只部署到本機。** 應用程式以 `HOST=127.0.0.1` 啟動網站。網站回應後，用 `lsof` 確認它監聽的位址。若網站監聽所有介面或網路位址，就會被停止，原因會顯示在看板。應用程式不會部署到雲端帳戶。
+- **簽核。** 交付完成後才能簽核。簽核會將執行分支合併到該次執行版本庫的 `main`，並記錄簽核人和所有由人員作出的決定。
 
-What it does not enforce, and how to run it safely:
+請依照以下方式安全使用：
 
-- If you agree during setup, the app sets **the sessions it opens** to auto-approve their tool calls, and the
-  members' templates allow file reads and writes and shell commands. The agents can then run shell commands on your
-  Mac without asking. Write scopes are checked at merge time, not prevented while an agent works. Run the sample on a
-  machine and user account **without production credentials or customer data**. If you do not agree, every tool
-  call waits for your approval in Kiro Crew.
-- The agents' sessions send their prompts, the code they read and the knowledge they look up to the model service
-  that Kiro Crew uses. Use only data you are allowed to send there; the example data is synthetic.
-- Generated code is not reviewed for production use. Read what the team built before you use any of it.
-  Generative AI can make mistakes; see the [AWS Responsible AI Policy](https://aws.amazon.com/ai/responsible-ai/policy/).
+- 安裝時若同意自動核准，應用程式會為**它開啟的工作階段**自動核准工具呼叫。代理人成員範本允許讀寫檔案、執行 Shell 命令，因此代理人可以在 Mac 上直接執行 Shell 命令。可寫入路徑是在合併時檢查。請在**沒有正式環境憑證或客戶資料**的機器和使用者帳戶中執行範例。若不同意自動核准，每次呼叫工具都需在 Kiro Crew 核准。
+- 工作階段會將代理人的提示詞、讀到的程式碼和查到的知識傳送給 Kiro Crew 使用的模型服務。請只使用可傳往該服務的資料。範例資料是合成資料。
+- 產生的程式碼未經正式環境審查。使用前請先閱讀團隊建置的成果。生成式 AI 可能出錯，請參閱 [AWS 負責任 AI 政策](https://aws.amazon.com/ai/responsible-ai/policy/)。
 
-## Use it with your own team
+<a id="use-it-with-your-own-team"></a>
+## 套用到自己的團隊
 
-- **A team file** in `app/team/` defines the roles (`key`, `member`, `depends_on`, `writable`, `outputs`, `brief`,
-  `gate`, `questions`, `deploy`), what a run starts from (`starter` or `source`), the checks (`spec_pack`,
-  `test_command`, `test_owners`), the knowledge source, the Kiro Crew workspace and the words that select it
-  (`scope`, `keywords`, `priority`, `fallback`). [app/README.md](app/README.md) lists every key and the code that
-  reads it.
-- **A starter** in `app/starters/` is the project a run begins from. **A pack** in `app/packs/` holds the checks your
-  company issues (`tests/enterprise/`), which the agents cannot change.
-- **Agents**: each role runs as one of the agents the app ships, named by the role's `member`.
-  `example/agents/make_templates.py` builds them (an agent's prompt, tools and description) and `app.json` lists them
-  under `agents`; add yours there. A role marked `"optional": true` whose agent is not registered sits the run out,
-  and its checks do not run.
-- **Knowledge**: add a local folder as a Kiro Crew knowledge source and name it in the team file.
+- **團隊檔**放在 `app/team/`，定義角色（`key`、`member`、`depends_on`、`writable`、`outputs`、`brief`、`gate`、`questions`、`deploy`）、執行起點（`starter` 或 `source`）、檢查（`spec_pack`、`test_command`、`test_owners`）、知識來源、Kiro Crew 工作區，以及用來選擇團隊的資料（`scope`、`keywords`、`priority`、`fallback`）。[app/README.md](app/README.md) 列出每個鍵和讀取它的程式。
+- **起始範本**放在 `app/starters/`，是執行的起始專案。**檢查套件**放在 `app/packs/`，含有公司提供的檢查（`tests/enterprise/`），代理人無法更改。
+- **代理人**。每個角色都由應用程式隨附的代理人執行，由該角色的 `member` 指定。`example/agents/make_templates.py` 會建置代理人的提示詞、工具和說明。`app.json` 在 `agents` 下列出代理人，你可在該處加入自己的代理人。若標成 `"optional": true` 的角色沒有註冊代理人，這次執行將略過此角色及其檢查。
+- **知識庫**。將本機資料夾新增為 Kiro Crew 知識來源，並在團隊檔填上名稱。
 
-After a change to the app, run `bash setup.sh` again (or `app/scripts/dev-install.sh`) to update it in Kiro Crew.
+修改應用程式後，再執行一次 `bash setup.sh`（或 `app/scripts/dev-install.sh`）就能在 Kiro Crew 更新。
 
-## The example
+<a id="the-example"></a>
+## 範例內容
 
-The sample ships example information that simulates the business rules, data and delivery flow of a
-consumer-electronics retailer, so that the team has realistic standards to follow and data to work with. All
-names, numbers and records in it are invented. `example/` holds:
+範例模擬一家消費性電子產品零售商的營運規則、資料和交付流程，讓團隊可以依照接近真實情境的規範和資料工作。所有姓名、數字和紀錄都是虛構的。`example/` 包含：
 
-- `knowledge/`: the standards (brand, front-end engineering, personal-information display, account security,
-  annual-party lottery rules, price and promotion compliance, margin and pricing, price protection) and
-  descriptions of the data;
-- `data/`: products, 60 days of orders, a promotion plan, an employee list, prizes and a list of weak passwords;
-- `agents/make_templates.py`: builds the 15 agents the app ships, the 14 AI-DLC experts and the brand-motion expert
-  the example adds.
+- `knowledge/`：規範與資料說明。規範涵蓋品牌、前端工程、個人資料顯示、帳號安全、尾牙抽獎、定價與促銷合規、毛利與定價，以及價保。
+- `data/`：商品、60 天的訂單、促銷計畫、員工名冊、獎品和弱密碼清單。
+- `agents/make_templates.py`：建置應用程式隨附的 15 個代理人，包括 14 個 AI-DLC 專家，以及範例加入的品牌動態設計專家。
 
-The app's `starters/` (project templates), `packs/` (the checks the company issues) and `team/roster-taoyuan.json`
-(the development team the board shows) belong to the same example.
+應用程式的 `starters/`（起始專案範本）、`packs/`（公司檢查）和 `team/roster-taoyuan.json`（看板顯示的開發團隊）都屬於同一個範例。
 
-## Layout
+<a id="layout"></a>
+## 目錄結構
 
-| Path | Contents |
+| 路徑 | 內容 |
 | --- | --- |
-| `app/` | The Kiro Crew app `aidlc-team`: orchestrator (`backend/`), board and CTO view (`ui/`), teams (`team/`), starter projects (`starters/`), company checks (`packs/`), tests; `agents/` is built by setup. See [app/README.md](app/README.md) |
-| `example/` | The example information: knowledge base, data, the script that builds the team's agents |
-| `examples/anycompany-checkout/` | A Crew Bot directing a small team on its own, with no app |
-| `vendor/aidlc-workflows/` | The 14 AI-DLC expert definitions, copied unmodified from awslabs/aidlc-workflows (MIT-0) |
-| `docs/images/` | The screenshots on this page |
-| `setup.sh`, `cleanup.sh`, `scripts/` | Install into Kiro Crew; remove what setup created (recorded in `.install-state.json`) |
+| `app/` | Kiro Crew 應用程式 `aidlc-team`，包含協調器（`backend/`）、看板及 CTO 檢視（`ui/`）、團隊（`team/`）、起始專案（`starters/`）、公司檢查（`packs/`）和測試。安裝時會建置 `agents/`。參閱 [app/README.md](app/README.md)。 |
+| `example/` | 範例資料，包含知識庫、資料和建置團隊代理人的指令碼 |
+| `examples/anycompany-checkout/` | Crew Bot 直接帶領小團隊的範例 |
+| `vendor/aidlc-workflows/` | 取自 awslabs/aidlc-workflows 的 14 個 AI-DLC 專家定義（MIT-0） |
+| `docs/images/` | 本頁使用的截圖 |
+| `setup.sh`、`cleanup.sh`、`scripts/` | 安裝到 Kiro Crew；移除安裝時建立並記錄在 `.install-state.json` 的項目 |
 
-## Develop and test
+<a id="develop-and-test"></a>
+## 開發與測試
 
 ```bash
 cd app
@@ -430,22 +320,19 @@ python3 -m pytest -q               # backend: Python 3.10+ and pytest; fake Kiro
 cd ui && npm ci && npm run check   # board: type check, component tests, build
 ```
 
-`npm run preview:build` builds `ui/preview-dist/index.html`, the board and CTO view on test data without Kiro Crew.
+`npm run preview:build` 會建置 `ui/preview-dist/index.html`，用測試資料預覽看板和 CTO 檢視，無需啟動 Kiro Crew。
 
-## Known limitations
+<a id="known-limitations"></a>
+## 已知限制
 
-- The board, the team definitions, the agents' briefs and the example data (including the READMEs of the starters
-  and packs) are in Simplified Chinese.
-- macOS only; one run at a time.
-- The team's roles run as agents the app ships, not as Kiro Crew Bots: Kiro Crew 0.16 does not let an app's session
-  run as a Bot. They have no memory of their own between runs; what carries over is the knowledge base and the checks.
-- This version has been run end to end on Kiro Crew 0.16.1 on Linux, with the steps of `setup.sh` run one by one; on
-  a Mac it has not been re-run since Kiro Crew 0.11.2.
-- The sample has not been run under a Kiro enterprise management policy.
-- The orchestrator follows the AI-DLC phases and uses the official expert definitions; it does not run the AI-DLC
-  workflow engine or its plugins.
+- 上游範例的看板、團隊定義、代理人任務說明和範例資料（包括起始專案和檢查套件的 README）原為簡體中文；此分支提供繁體中文譯文。
+- 以 macOS 為支援平台。每次只能執行一項交付。
+- 團隊角色由應用程式隨附的代理人擔任。Kiro Crew 0.16 的應用程式工作階段不支援以 Bot 執行。代理人的記憶不會帶到下一次執行，知識庫和檢查則可沿用。
+- 上游曾在 Linux 上逐一執行 `setup.sh` 的步驟，以 Kiro Crew 0.16.1 完整跑過此版本。Mac 上一次完整執行使用的是 Kiro Crew 0.11.2。
+- 此範例尚未在 Kiro 企業管理政策下執行。
+- 協調器遵循 AI-DLC 階段，使用官方專家定義。AI-DLC 的工作流程引擎和外掛不在範例的執行範圍內。
 
-## Acknowledgements
+<a id="acknowledgements"></a>
+## 致謝
 
-The app started as a fork of the `kirocrew-team` Kiro Crew app by ychchen. The expert definitions come from
-[AI-DLC Workflows](https://github.com/awslabs/aidlc-workflows).
+應用程式源自 ychchen 的 Kiro Crew 應用程式 `kirocrew-team` 的分支。專家定義來自 [AI-DLC Workflows](https://github.com/awslabs/aidlc-workflows)。
