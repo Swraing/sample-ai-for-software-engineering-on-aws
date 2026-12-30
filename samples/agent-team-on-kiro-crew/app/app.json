@@ -1,8 +1,8 @@
 {
   "name": "aidlc-team",
   "version": "0.10.0",
-  "displayName": "AI-DLC 多 Agent 团队",
-  "description": "A team of AI-DLC expert agents on Kiro Crew: from a one-sentence requirement through human gates, company checks and an independent review to a local deployment, with a live team board and a CTO view.",
+  "displayName": "AI-DLC 多 Agent 團隊",
+  "description": "在 Kiro Crew 上運作的 AI-DLC 專家代理團隊。從一句話需求出發，經過人工決策、公司規範檢查與獨立審查，部署至本機。提供即時團隊看板與 CTO 檢視。",
   "author": "aws-samples",
   "minKiroCrewVersion": "0.16.0",
   "backend": {
@@ -34,7 +34,7 @@
     "pages": [
       {
         "route": "/apps/aidlc-team",
-        "label": "AI-DLC 多 Agent 团队",
+        "label": "AI-DLC 多 Agent 團隊",
         "icon": "Users"
       }
     ],

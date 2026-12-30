@@ -15,9 +15,9 @@ class LineItem:
 
     def __post_init__(self) -> None:
         if self.unit_price_cents < 0:
-            raise ValueError("unit_price_cents must be >= 0")
+            raise ValueError("unit_price_cents 必須大於或等於 0")
         if self.quantity <= 0:
-            raise ValueError("quantity must be > 0")
+            raise ValueError("quantity 必須大於 0")
 
     @property
     def total_cents(self) -> int:

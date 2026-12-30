@@ -31,7 +31,7 @@ if [ -z "${NODE_BIN:-}" ]; then
     node_ok "$d" && { NODE_BIN="$d"; break; }
   done
 fi
-[ -n "${NODE_BIN:-}" ] && node_ok "$NODE_BIN" || { echo "!! need node 22 or newer: install it, or pass NODE_BIN=<folder of node>" >&2; exit 1; }
+[ -n "${NODE_BIN:-}" ] && node_ok "$NODE_BIN" || { echo "!! 需要 Node 22 以上。請先安裝，或傳入 NODE_BIN=<folder of node>" >&2; exit 1; }
 export PATH="$NODE_BIN:$PATH"
 PY3=/usr/bin/python3
 BUILD=1; TEST=1; DEV=0; CONSENT=0
@@ -41,7 +41,7 @@ for a in "$@"; do
     --no-test) TEST=0 ;;
     --dev) DEV=1 ;;
     --consent-session-approval) CONSENT=1 ;;
-    *) echo "unknown flag: $a" >&2; exit 2 ;;
+    *) echo "未知選項： $a" >&2; exit 2 ;;
   esac
 done
 
@@ -49,10 +49,10 @@ done
 # use a ui/dist that is already built.
 if [ "$BUILD" = 1 ] && [ ! -d "$ROOT/ui/node_modules/vite" ]; then
   if [ -L "$ROOT/ui/node_modules" ] && [ ! -e "$ROOT/ui/node_modules" ]; then rm "$ROOT/ui/node_modules"; fi
-  echo "== installing UI dependencies (npm ci)"
+  echo "== 安裝 UI 依賴套件（npm ci）"
   if ! (cd "$ROOT/ui" && "$NODE_BIN/npm" ci --no-audit --no-fund --silent); then
-    [ -f "$ROOT/ui/dist/index.mjs" ] || { echo "!! npm ci failed and there is no ui/dist to fall back on" >&2; exit 1; }
-    echo "   npm ci failed: installing the ui/dist that is already built"
+    [ -f "$ROOT/ui/dist/index.mjs" ] || { echo "!! npm ci 失敗，且沒有可用的 ui/dist" >&2; exit 1; }
+    echo "   npm ci 失敗，改安裝已建置的 ui/dist"
     BUILD=0
   fi
 fi
@@ -60,23 +60,23 @@ fi
 if [ "$BUILD" = 1 ] && [ -f "$ROOT/ui/package.json" ]; then
   if [ "$TEST" = 1 ]; then
     # A page that fails its own checks is not installed.
-    echo "== checking UI (tsc + vitest; --no-test skips)"
+    echo "== 檢查 UI（tsc + vitest，可用 --no-test 跳過）"
     (cd "$ROOT/ui" && "$NODE_BIN/npm" run typecheck --silent && "$NODE_BIN/npm" run test --silent)
   fi
-  echo "== building UI"
+  echo "== 建置 UI"
   (cd "$ROOT/ui" && "$NODE_BIN/npm" run build --silent)
   "$NODE_BIN/node" --check "$ROOT/ui/dist/index.mjs"
   # React comes from the host's import map: a second copy in the bundle breaks every hook.
   if grep -q -e '__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED' -e 'react-dom.production' "$ROOT/ui/dist/index.mjs"; then
-    echo "!! ui/dist/index.mjs contains React's own code: keep react / react-dom external in vite.config.ts" >&2
+    echo "!! ui/dist/index.mjs 包含 React 本身的程式碼。請在 vite.config.ts 中維持 react / react-dom 為外部套件" >&2
     exit 1
   fi
 fi
 
-echo "== team agents -> agents/ (from the AI-DLC expert definitions)"
+echo "== 依 AI-DLC 專家定義產生團隊代理 -> agents/"
 $PY3 "$ROOT/../example/agents/make_templates.py" "$ROOT/../vendor/aidlc-workflows/agents" "$ROOT/agents"
 
-echo "== install or update"
+echo "== 安裝或更新"
 installed=$("$KCAPI" GET "/api/apps/${APP}" | $PY3 -c 'import json,sys
 try:
     d = json.load(sys.stdin)
@@ -90,12 +90,12 @@ else
   "$KCAPI" POST "/api/apps/install" "{\"source\":\"${ROOT}\"}"
 fi
 
-echo "== trust (narrow, per-app)"
+echo "== 信任（限此應用程式）"
 "$KCAPI" POST "/api/security/trusted-apps/${APP}" '{}' || true
 
-echo "== enable"
+echo "== 啟用"
 if [ "$CONSENT" = 1 ]; then
-  echo "   (sending sessionApprovalConsent as the dashboard owner)"
+  echo "   (以儀表板擁有者的身分送出 sessionApprovalConsent)"
   out=$("$KCAPI" POST "/api/apps/${APP}/enable" '{"sessionApprovalConsent": true}')
 else
   out=$("$KCAPI" POST "/api/apps/${APP}/enable" '{}')
@@ -114,16 +114,16 @@ if hooks:
         keep["hooks"]["routes"] = len(hooks["hooks_routes"])
 print(json.dumps(keep, ensure_ascii=False))
 if "session_approval_consent_required" in raw:
-    print("!! first enable needs owner consent for permissions.sessionApproval:"
-          " click Enable on the app in the dashboard, or re-run with --consent-session-approval")
+    print("!! 首次啟用需要擁有者同意 permissions.sessionApproval。"
+          " 請在儀表板上點選應用程式的 Enable，或加上 --consent-session-approval 重新執行")
 '
 
 if [ "$DEV" = 1 ]; then
-  echo "== dev mode"
+  echo "== 開發模式"
   "$KCAPI" POST "/api/apps/${APP}/dev" '{"enabled":true}'
 fi
 
-echo "== hook health"
+echo "== Hook 健康狀態"
 "$KCAPI" GET "/api/apps" | APP="$APP" $PY3 -c '
 import json, os, sys
 apps = json.load(sys.stdin)
@@ -133,6 +133,6 @@ for a in apps:
     if a.get("name") == want:
         print(json.dumps({k: a.get(k) for k in ("name", "version", "enabled", "hooks", "backend_status")}, indent=1, ensure_ascii=False))
 '
-echo "== app health"
+echo "== 應用程式健康狀態"
 sleep 2
 "$KCAPI" GET "/api/apps/${APP}/health"

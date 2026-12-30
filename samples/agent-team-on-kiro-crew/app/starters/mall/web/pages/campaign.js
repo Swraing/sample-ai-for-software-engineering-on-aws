@@ -4,8 +4,8 @@ import { html } from '../lib/format.js'
 export function render(state) {
   return html`<section class="hero glass">
     <p class="eyebrow">桃源科技官方商城</p>
-    <h1 class="display">双十一</h1>
-    <p class="muted">${state.status === 'error' ? state.error : '页面还没开发'}</p>
+    <h1 class="display">雙十一</h1>
+    <p class="muted">${state.status === 'error' ? state.error : '頁面尚未開發'}</p>
   </section>`.toString()
 }
 

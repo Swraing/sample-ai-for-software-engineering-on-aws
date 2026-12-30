@@ -30,7 +30,7 @@ export function readJson(req, limit = BODY_LIMIT) {
     req.on('data', (chunk) => {
       size += chunk.length
       if (size > limit) {
-        reject(new HttpError(413, 'body_too_large', '请求内容太大'))
+        reject(new HttpError(413, 'body_too_large', '請求內容太大'))
         req.destroy()
         return
       }
@@ -42,7 +42,7 @@ export function readJson(req, limit = BODY_LIMIT) {
       try {
         resolve(JSON.parse(text))
       } catch {
-        reject(new HttpError(400, 'invalid_json', '请求内容不是合法的 JSON'))
+        reject(new HttpError(400, 'invalid_json', '請求內容不是有效的 JSON'))
       }
     })
     req.on('error', reject)
