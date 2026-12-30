@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="dark" data-snapshot="">
+<html lang="zh-TW" data-mode="dark" data-snapshot="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CTO 视图 · 离线版</title>
+<title>CTO 檢視 · 離線版</title>
 <link rel="icon" href="data:,">
 <style>
 /* 离线版不连 Kiro Crew：主题变量按宿主 kiro-dark / kiro-light 的默认值写死（取自 ui/preview/index.html） */
@@ -243,34 +243,34 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
 <body class="viz-root">
 <div class="wrap">
   <header class="appbar">
-    <span class="brand">AI-DLC 多 Agent 团队</span>
-    <div class="tabs" role="tablist" aria-label="视图">
-      <button role="tab" aria-selected="true" title="交付结果与需求流动">CTO 视图</button>
-      <button role="tab" aria-selected="false" id="toBoard" title="多 agent 团队怎么交付：角色、关卡、检查、签字">团队看板</button>
+    <span class="brand">AI-DLC 多 Agent 團隊</span>
+    <div class="tabs" role="tablist" aria-label="檢視">
+      <button role="tab" aria-selected="true" title="交付結果與需求進度">CTO 檢視</button>
+      <button role="tab" aria-selected="false" id="toBoard" title="多 agent 團隊怎麼交付：角色、關卡、檢查、簽核">團隊看板</button>
     </div>
     <span class="grow"></span>
     <button class="btn" id="project">投影</button>
   </header>
   <header class="top">
-    <span class="tag" title="桃源科技是参照真实零售企业构建的模拟公司；标「实测」的是真实运行并签字的交付（含从其他电脑导入的运行）">模拟企业 · 含实测</span>
+    <span class="tag" title="桃源科技是參照真實零售企業建置的模擬公司；標「實測」的是真實執行並簽核的交付（含從其他電腦匯入的執行）">模擬企業 · 含實測</span>
     <span class="org" id="org"></span>
     <span class="grow"></span>
     <span class="tag" id="snapTag" hidden></span>
-    <details class="dl" id="dl"><summary class="btn">下载 ▾</summary>
+    <details class="dl" id="dl"><summary class="btn">下載 ▾</summary>
       <div class="menu">
-        <button id="dlPdf">PDF（打印版，A4 横向）</button>
-        <button id="dlCsv">交付清单（CSV，按当前筛选）</button>
+        <button id="dlPdf">PDF（列印版，A4 橫向）</button>
+        <button id="dlCsv">交付清單（CSV，按目前篩選）</button>
       </div>
     </details>
   </header>
 
   <section class="hero">
-    <h1>同样的研发团队，交付更多、上线更快、成本更低、质量更稳。</h1>
+    <h1>同樣的研發團隊，交付更多、上線更快、成本更低、品質更穩。</h1>
     <p id="heroSub"></p>
     <div class="print-only" id="printMeta"></div>
   </section>
 
-  <nav class="lines" id="lines" aria-label="业务线"></nav>
+  <nav class="lines" id="lines" aria-label="業務部門"></nav>
 
   <section class="cards" id="cards">
     <article class="card" id="cMore">
@@ -283,11 +283,11 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
     <article class="card" id="cFast">
       <div class="eyebrow">更快</div>
       <div class="value" id="vFast"></div>
-      <div class="desc">大型需求的交付周期</div>
+      <div class="desc">大型需求的交付週期</div>
       <div class="mini" id="mFast"></div>
-      <div class="mini-legend"><span><i class="dotk" style="background:var(--deemph)"></i>以前</span><span><i class="dotk" style="background:var(--s4)"></i>现在</span></div>
-      <div class="mini-foot"><span id="xAdv"></span><button class="link" id="calcToggle">估算价值 ▸</button></div>
-      <label class="calc" id="calcRow" hidden>每项每天带来毛利 ¥<input id="perDay" type="number" min="0" step="100" placeholder="填入金额">，约多带来 <b id="vValue">—</b></label>
+      <div class="mini-legend"><span><i class="dotk" style="background:var(--deemph)"></i>以前</span><span><i class="dotk" style="background:var(--s4)"></i>現在</span></div>
+      <div class="mini-foot"><span id="xAdv"></span><button class="link" id="calcToggle">估算價值 ▸</button></div>
+      <label class="calc" id="calcRow" hidden>每項每天帶來毛利 ¥<input id="perDay" type="number" min="0" step="100" placeholder="填入金額">，約多帶來 <b id="vValue">—</b></label>
     </article>
     <article class="card" id="cCheap">
       <div class="eyebrow">更省</div>
@@ -297,9 +297,9 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
       <div class="mini-foot" id="xSave"></div>
     </article>
     <article class="card" id="cSteady">
-      <div class="eyebrow">更稳</div>
+      <div class="eyebrow">更穩</div>
       <div class="value" id="vSteady"></div>
-      <div class="desc">每 100 项新应用和新功能的上线后缺陷</div>
+      <div class="desc">每 100 項新應用程式和新功能的上線後缺陷</div>
       <div class="mini" id="mSteady"></div>
       <div class="mini-foot" id="xCaught"></div>
     </article>
@@ -307,9 +307,9 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
 
   <section class="card chart-card">
     <div class="chart-head">
-      <h2>每周上线</h2><span class="sub" id="chartSub"></span>
+      <h2>每週上線</h2><span class="sub" id="chartSub"></span>
       <span class="grow" style="flex:1"></span>
-      <div class="seg" role="group" aria-label="图表或表格"><button id="asChart" aria-pressed="true">图</button><button id="asTable" aria-pressed="false">表格</button></div>
+      <div class="seg" role="group" aria-label="圖表或表格"><button id="asChart" aria-pressed="true">圖</button><button id="asTable" aria-pressed="false">表格</button></div>
     </div>
     <div class="legend" id="legend"></div>
     <div class="plot" id="plot"><div class="tip" id="tip"></div></div>
@@ -318,33 +318,33 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
 
   <section class="card flow">
     <div class="now-head">
-      <span class="dot is-live"></span><h2>需求流动</h2><span class="sub">快照时的状态</span>
+      <span class="dot is-live"></span><h2>需求進度</h2><span class="sub">快照時的狀態</span>
       <span class="grow"></span>
     </div>
     <div class="now-stats" id="nowStats"></div>
     <div class="now-note" id="nowNote"></div>
-    <div class="kanban" id="kanban" role="table" aria-label="需求流动看板"></div>
-    <div class="pop" id="pop" hidden role="dialog" aria-label="这次交付中负责人的决定"></div>
+    <div class="kanban" id="kanban" role="table" aria-label="需求進度看板"></div>
+    <div class="pop" id="pop" hidden role="dialog" aria-label="這次交付中負責人的決定"></div>
   </section>
 
   <section class="card ledger">
     <div class="ledger-head">
-      <h2>交付清单</h2>
-      <div class="seg" role="group" aria-label="类型" id="kindSeg"></div>
-      <button class="btn small" id="realOnly" aria-pressed="false">只看实测</button>
+      <h2>交付清單</h2>
+      <div class="seg" role="group" aria-label="類型" id="kindSeg"></div>
+      <button class="btn small" id="realOnly" aria-pressed="false">只看實測</button>
       <span class="org" id="ledgerCount"></span>
     </div>
     <table>
-      <thead><tr><th>交付</th><th>业务线</th><th>类型</th><th>规模</th><th>上线</th><th>周期</th><th>签字</th><th>Issue · PR</th><th>来源</th></tr></thead>
+      <thead><tr><th>交付</th><th>業務部門</th><th>類型</th><th>規模</th><th>上線</th><th>週期</th><th>簽核</th><th>Issue · PR</th><th>來源</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <button class="btn small more" id="more">显示更多</button>
+    <button class="btn small more" id="more">顯示更多</button>
   </section>
 
-  <p class="sample-note">离线版：数据为生成时的快照，跳转需在 Kiro Crew 中打开 CTO 视图。<button class="btn small" id="theme">切换明暗</button></p>
+  <p class="sample-note">離線版：資料為生成時的快照，跳轉需在 Kiro Crew 中開啟 CTO 檢視。<button class="btn small" id="theme">切換明暗</button></p>
 
   <details class="notes">
-    <summary>口径</summary>
+    <summary>統計說明</summary>
     <ul id="notes"></ul>
   </details>
 </div>
@@ -356,20 +356,20 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
 (() => {
   const D = JSON.parse(document.getElementById('data').textContent);
   const M = D.meta;
-  const KIND = { app: '新应用', feat: '新功能', fix: '修复' };
+  const KIND = { app: '新應用程式', feat: '新功能', fix: '修正' };
   const KIND_VAR = { app: '--s1', feat: '--s2', fix: '--s3' };
   const SIZE = { S: '小', M: '中', L: '大' };
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const fmt = (n) => Math.round(n).toLocaleString('zh-CN');
-  const wan = (n) => (n >= 1e8 ? (n / 1e8).toFixed(2) + ' 亿' : fmt(n / 1e4) + ' 万');
+  const fmt = (n) => Math.round(n).toLocaleString('zh-TW');
+  const wan = (n) => (n >= 1e8 ? (n / 1e8).toFixed(2) + ' 億' : fmt(n / 1e4) + ' 萬');
   const day1 = (d) => (d >= 10 ? Math.round(d) : Math.round(d * 10) / 10);
-  const money = (n) => (n == null ? '' : n >= 1e4 ? `¥${(n / 1e4).toFixed(1)} 万` : `¥${fmt(n)}`);
+  const money = (n) => (n == null ? '' : n >= 1e4 ? `¥${(n / 1e4).toFixed(1)} 萬` : `¥${fmt(n)}`);
   const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
   const md = (iso) => iso.slice(5).replace('-', '-');
 
   const state = { line: -1, kind: 'all', realOnly: false, limit: 12, extra: [], sim: 0, live: null };
-  // 「以前」：引入前 12 周同规模交付的平均周期（全组织，不随筛选变化）
+  // 「以前」：引入前 12 週同规模交付的平均周期（全组织，不随筛选变化）
   const BASE_CYC = {};
   for (const s of ['S', 'M', 'L']) BASE_CYC[s] = mean(D.items.filter((i) => i.period === 'base' && i.size === s).map((i) => i.cyc));
 
@@ -405,10 +405,10 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
   }
 
   function renderHeader(m) {
-    const scope = state.line < 0 ? `研发中心 ${m.seats} 人 · ${M.lines.length} 条业务线` : `${M.lines[state.line]} · ${m.seats} 人`;
-    $('org').textContent = `桃源科技 · ${scope} · 引入 AI-DLC 第 12 周`;
+    const scope = state.line < 0 ? `研發中心 ${m.seats} 人 · ${M.lines.length} 條業務部門` : `${M.lines[state.line]} · ${m.seats} 人`;
+    $('org').textContent = `桃源科技 · ${scope} · 引入 AI-DLC 第 12 週`;
     const real = m.agent.filter((i) => i.real).length;
-    $('heroSub').textContent = `近 12 周对比引入 AI-DLC 之前的 12 周 · 只计签字放行的交付` + (real ? ` · 其中 ${real} 项为真实运行（实测）` : '');
+    $('heroSub').textContent = `近 12 週對比引入 AI-DLC 之前的 12 週 · 只計簽核放行的交付` + (real ? ` · 其中 ${real} 項為真實執行（實測）` : '');
   }
 
   // 卡片小图表共用：提示框挂在卡片上（值在前、名称在后）
@@ -437,9 +437,9 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
   function drawMore(m) {
     const card = $('cMore'), box = $('mMore'); box.replaceChildren();
     const W = box.clientWidth, L = 64, R = 70, bh = 22, gap = 14, H = 2 * bh + gap + 4;
-    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `交付量：前 12 周 ${m.base.length} 项，近 12 周 ${m.agent.length} 项` });
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `交付量：前 12 週 ${m.base.length} 項，近 12 週 ${m.agent.length} 項` });
     const maxT = Math.max(m.base.length, m.agent.length, 1), pw = W - L - R;
-    [['前 12 周', m.base], ['近 12 周', m.agent]].forEach(([lab, arr], r) => {
+    [['前 12 週', m.base], ['近 12 週', m.agent]].forEach(([lab, arr], r) => {
       const y0 = 2 + r * (bh + gap), now = r === 1;
       svText(svg, 0, y0 + bh / 2 + 4, lab, now ? { class: 'strong' } : {});
       let cum = 0; const segs = ['app', 'feat', 'fix'].map((k) => [k, m.cnt(arr, k)]).filter(([, n]) => n > 0);
@@ -449,14 +449,14 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
         if (j === segs.length - 1) barEnd(svg, x0, y0, x1 - x0, bh, `var(${KIND_VAR[k]})`);
         else svg.append(sv('rect', { x: x0, y: y0, width: x1 - x0, height: bh, fill: `var(${KIND_VAR[k]})` }));
       });
-      svText(svg, L + (cum / maxT) * pw + 8, y0 + bh / 2 + 4, `${fmt(arr.length)} 项`, now ? { class: 'strong' } : {});
+      svText(svg, L + (cum / maxT) * pw + 8, y0 + bh / 2 + 4, `${fmt(arr.length)} 項`, now ? { class: 'strong' } : {});
       hitRow(svg, card, box, L - 4, y0 - 3, (cum / maxT) * pw + 8, bh + 6,
-        [[fmt(arr.length), `${lab} 合计`], ...['app', 'feat', 'fix'].map((k) => [fmt(m.cnt(arr, k)), KIND[k], `var(${KIND_VAR[k]})`])]);
+        [[fmt(arr.length), `${lab} 合計`], ...['app', 'feat', 'fix'].map((k) => [fmt(m.cnt(arr, k)), KIND[k], `var(${KIND_VAR[k]})`])]);
     });
     box.append(svg);
     const lg = $('lMore'); lg.replaceChildren();
     for (const k of ['app', 'feat', 'fix']) {
-      const b = el('button'); b.setAttribute('aria-pressed', String(state.kind === k)); b.title = `前 12 周 ${m.cnt(m.base, k)} 项；点击筛选下方交付清单`;
+      const b = el('button'); b.setAttribute('aria-pressed', String(state.kind === k)); b.title = `前 12 週 ${m.cnt(m.base, k)} 項；點選篩選下方交付清單`;
       const sw = el('i', 'sw'); sw.style.background = `var(${KIND_VAR[k]})`;
       b.append(sw, document.createTextNode(KIND[k]), el('b', null, fmt(m.cnt(m.agent, k))));
       b.onclick = () => { setKind(state.kind === k ? 'all' : k); document.querySelector('.ledger').scrollIntoView({ behavior: 'smooth' }); };
@@ -468,7 +468,7 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
     const card = $('cFast'), box = $('mFast'); box.replaceChildren();
     const rows = [['大型', 'L'], ['中型', 'M'], ['小型', 'S']].map(([lab, s]) => [lab, BASE_CYC[s], m.cyc(m.agent, s)]);
     const W = box.clientWidth, L = 40, R = 104, rh = 26, H = rows.length * rh;
-    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': '交付周期，以前与现在：' + rows.map(([l, b, a]) => `${l} ${day1(b)} 天 → ${day1(a)} 天`).join('，') });
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': '交付週期，以前與現在：' + rows.map(([l, b, a]) => `${l} ${day1(b)} 天 → ${day1(a)} 天`).join('，') });
     const max = Math.max(...rows.map(([, b, a]) => Math.max(b, a)), 1), pw = W - L - R, x = (v) => L + (v / max) * pw;
     svg.append(sv('line', { x1: L, x2: L, y1: 2, y2: H - 2, stroke: 'var(--axis)', 'stroke-width': 1 }));
     rows.forEach(([lab, b, a], r) => {
@@ -481,7 +481,7 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
       const t1 = sv('tspan', {}); t1.textContent = `${day1(b)} → `;
       const t2 = sv('tspan', { class: 'strong', style: 'fill:var(--text-strong);font-weight:600' }); t2.textContent = `${day1(a)} 天`;
       t.append(t1, t2); svg.append(t);
-      hitRow(svg, card, box, 0, cy - rh / 2 + 1, W, rh - 2, [[`${day1(b)} 天`, '以前', 'var(--deemph)'], [`${day1(a)} 天`, '现在', 'var(--s4)'], [`${Math.round((1 - a / b) * 100)}%`, '缩短']]);
+      hitRow(svg, card, box, 0, cy - rh / 2 + 1, W, rh - 2, [[`${day1(b)} 天`, '以前', 'var(--deemph)'], [`${day1(a)} 天`, '現在', 'var(--s4)'], [`${Math.round((1 - a / b) * 100)}%`, '縮短']]);
     });
     box.append(svg);
   }
@@ -489,15 +489,15 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
   function drawCheap(m) {
     const card = $('cCheap'), box = $('mCheap'); box.replaceChildren();
     const W = box.clientWidth, L = 40, R = 70, bh = 22, gap = 14, H = 2 * bh + gap + 4;
-    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `每人日工作量的成本：以前 ¥${fmt(M.dayRate)}，现在 ¥${fmt(m.unit)}` });
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `每人日工作量的成本：以前 ¥${fmt(M.dayRate)}，現在 ¥${fmt(m.unit)}` });
     const pw = W - L - R, human = m.eq ? (m.human * M.dayRate) / m.eq : 0, agentPart = m.eq ? m.sub / m.eq : 0;
-    [['以前', M.dayRate, 'var(--deemph)'], ['现在', m.unit, 'var(--s4)']].forEach(([lab, v, fill], r) => {
+    [['以前', M.dayRate, 'var(--deemph)'], ['現在', m.unit, 'var(--s4)']].forEach(([lab, v, fill], r) => {
       const y0 = 2 + r * (bh + gap), w = (v / M.dayRate) * pw;
       svText(svg, 0, y0 + bh / 2 + 4, lab, r === 1 ? { class: 'strong' } : {});
       barEnd(svg, L, y0, w, bh, fill);
       svText(svg, L + w + 8, y0 + bh / 2 + 4, `¥${fmt(v)}`, r === 1 ? { class: 'strong' } : {});
       hitRow(svg, card, box, L - 4, y0 - 3, w + 8, bh + 6, r === 0 ? [[`¥${fmt(v)}`, '人工完成，每人日']] :
-        [[`¥${fmt(v)}`, 'agent 协作，每人日'], [`¥${fmt(human)}`, '其中人的时间'], [`¥${fmt(agentPart)}`, '其中 agent 订阅']]);
+        [[`¥${fmt(v)}`, 'agent 協作，每人日'], [`¥${fmt(human)}`, '其中人的時間'], [`¥${fmt(agentPart)}`, '其中 agent 訂閱']]);
     });
     box.append(svg);
   }
@@ -505,14 +505,14 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
   function drawSteady(m) {
     const card = $('cSteady'), box = $('mSteady'); box.replaceChildren();
     const st = m.steady, W = box.clientWidth, L = 40, R = 70, bh = 22, gap = 14, H = 2 * bh + gap + 4, max = Math.max(st.before, st.now, 0.1);
-    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `每 100 项新应用和新功能的上线后缺陷：以前 ${st.before.toFixed(1)}，现在 ${st.now.toFixed(1)}` });
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `每 100 項新應用程式和新功能的上線後缺陷：以前 ${st.before.toFixed(1)}，現在 ${st.now.toFixed(1)}` });
     const pw = W - L - R;
-    [['以前', st.before, 'var(--deemph)', st.dBefore, st.nBefore], ['现在', st.now, 'var(--s4)', st.dNow, st.nNow]].forEach(([lab, v, fill, d, n], r) => {
+    [['以前', st.before, 'var(--deemph)', st.dBefore, st.nBefore], ['現在', st.now, 'var(--s4)', st.dNow, st.nNow]].forEach(([lab, v, fill, d, n], r) => {
       const y0 = 2 + r * (bh + gap), w = (v / max) * pw;
       svText(svg, 0, y0 + bh / 2 + 4, lab, r === 1 ? { class: 'strong' } : {});
       barEnd(svg, L, y0, Math.max(w, 1), bh, fill);
       svText(svg, L + w + 8, y0 + bh / 2 + 4, v.toFixed(1), r === 1 ? { class: 'strong' } : {});
-      hitRow(svg, card, box, L - 4, y0 - 3, w + 8, bh + 6, [[v.toFixed(1), '每 100 项的上线后缺陷'], [fmt(d), '上线后缺陷'], [fmt(n), '新应用和新功能']]);
+      hitRow(svg, card, box, L - 4, y0 - 3, w + 8, bh + 6, [[v.toFixed(1), '每 100 項的上線後缺陷'], [fmt(d), '上線後缺陷'], [fmt(n), '新應用程式和新功能']]);
     });
     box.append(svg);
   }
@@ -520,18 +520,18 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
   function renderCards(m) {
     const ratio = m.base.length ? m.agent.length / m.base.length : 0;
     $('vMore').textContent = ratio.toFixed(1) + ' 倍';
-    $('dMore').textContent = `交付量 · 同样 ${m.seats} 人`;
+    $('dMore').textContent = `交付量 · 同樣 ${m.seats} 人`;
     const bL = BASE_CYC.L, aL = m.cyc(m.agent, 'L');
     $('vFast').textContent = aL ? `${day1(bL)} 天 → ${day1(aL)} 天` : `${day1(bL)} 天 → —`;
-    $('xAdv').textContent = `新应用和新功能平均每项提前 ${day1(m.adv)} 天上线`;
+    $('xAdv').textContent = `新應用程式和新功能平均每項提前 ${day1(m.adv)} 天上線`;
     renderValue(m);
     $('vCheap').textContent = '−' + Math.round((1 - m.unit / M.dayRate) * 100) + '%';
-    $('xSave').textContent = `近 12 周相当于节省研发投入 ¥${wan(m.save)}`;
+    $('xSave').textContent = `近 12 週相當於節省研發投入 ¥${wan(m.save)}`;
     const st = m.steady;
     $('vSteady').textContent = `${st.before.toFixed(1)} → ${st.now.toFixed(1)}`;
     const top = st.risks[0];
-    $('xCaught').textContent = (st.reals ? `${st.reals} 项实测交付上线前拦下 ${fmt(st.caughtAll)} 个问题：检查 ${st.caught.checks} · 审查 ${st.caught.review} · 人 ${st.caught.person}` : '上线前拦下的问题：实测交付才有')
-      + (top ? `；拦下的风险：${top.what}${top.amount != null ? ' ' + money(top.amount) : ''}` : '');
+    $('xCaught').textContent = (st.reals ? `${st.reals} 項實測交付上線前攔下 ${fmt(st.caughtAll)} 個問題：檢查 ${st.caught.checks} · 審查 ${st.caught.review} · 人 ${st.caught.person}` : '上線前攔下的問題：實測交付才有')
+      + (top ? `；攔下的風險：${top.what}${top.amount != null ? ' ' + money(top.amount) : ''}` : '');
     drawMore(m); drawFast(m); drawCheap(m); drawSteady(m);
   }
 
@@ -564,7 +564,7 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
   function renderChart() {
     const W = weekly();
     const before = mean(W.slice(0, 12).map((w) => w.total)), after = mean(W.slice(12).map((w) => w.total));
-    $('chartSub').textContent = `前 12 周平均每周 ${fmt(before)} 项 → 近 12 周平均每周 ${fmt(after)} 项；最近一周 ${fmt(W[W.length - 1].total)} 项（截至 ${md(M.today)}）`;
+    $('chartSub').textContent = `前 12 週平均每週 ${fmt(before)} 項 → 近 12 週平均每週 ${fmt(after)} 項；最近一週 ${fmt(W[W.length - 1].total)} 項（截至 ${md(M.today)}）`;
     const legend = $('legend'); legend.replaceChildren();
     for (const k of ['app', 'feat', 'fix']) { const s = el('span'); const sw = el('i', 'sw'); sw.style.background = `var(${KIND_VAR[k]})`; s.append(sw, document.createTextNode(KIND[k])); legend.append(s); }
 
@@ -574,7 +574,7 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
     const pw = Wd - L - R, ph = H - T - B, slot = pw / W.length, bw = Math.min(24, slot * 0.56);
     const ymax = niceMax(Math.max(...W.map((w) => w.total)));
     const y = (v) => T + ph - (v / ymax) * ph;
-    const svg = sv('svg', { viewBox: `0 0 ${Wd} ${H}`, role: 'img', 'aria-label': '每周上线数量，按类型堆叠' });
+    const svg = sv('svg', { viewBox: `0 0 ${Wd} ${H}`, role: 'img', 'aria-label': '每週上線數量，按類型堆疊' });
     for (let t = 0; t <= 4; t++) {
       const v = (ymax / 4) * t, yy = Math.round(y(v)) + 0.5;
       svg.append(sv('line', { x1: L, x2: Wd - R, y1: yy, y2: yy, stroke: t === 0 ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1 }));
@@ -583,7 +583,7 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
     const xm = Math.round(L + 12 * slot) + 0.5;
     svg.append(sv('line', { x1: xm, x2: xm, y1: T - 8, y2: T + ph, stroke: 'var(--muted)', 'stroke-width': 1 }));
     const ml = sv('text', { x: xm + 6, y: T - 10, class: 'mark-label' }); ml.textContent = '引入 AI-DLC'; svg.append(ml);
-    const pl = sv('text', { x: L + 6 * slot, y: T - 10, class: 'mark-label', 'text-anchor': 'middle' }); pl.textContent = '引入前 12 周'; svg.append(pl);
+    const pl = sv('text', { x: L + 6 * slot, y: T - 10, class: 'mark-label', 'text-anchor': 'middle' }); pl.textContent = '引入前 12 週'; svg.append(pl);
     W.forEach((w, i) => {
       const cx = L + slot * i + slot / 2, x0 = cx - bw / 2;
       let cum = 0;
@@ -602,8 +602,8 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
       if (i % 2 === 0) { const tx = sv('text', { x: cx, y: T + ph + 18, 'text-anchor': 'middle' }); tx.textContent = md(w.start).replace(/^0/, '').replace('-0', '-').replace('-', '/'); svg.append(tx); }
       const hit = sv('rect', { x: L + slot * i, y: T, width: slot, height: ph, class: 'hit', tabindex: 0 });
       const show = () => {
-        tip.replaceChildren(el('div', 'when', `${md(w.start).replace('-', '/')} 起的一周 · ${i < 12 ? '引入前' : '引入后第 ' + (i - 11) + ' 周'}`));
-        const tot = el('div', 'row'); tot.append(el('b', null, fmt(w.total)), el('span', null, '合计')); tip.append(tot);
+        tip.replaceChildren(el('div', 'when', `${md(w.start).replace('-', '/')} 起的一週 · ${i < 12 ? '引入前' : '引入後第 ' + (i - 11) + ' 周'}`));
+        const tot = el('div', 'row'); tot.append(el('b', null, fmt(w.total)), el('span', null, '合計')); tip.append(tot);
         for (const k of ['app', 'feat', 'fix']) { const r = el('div', 'row'); const key = el('i', 'key'); key.style.background = `var(${KIND_VAR[k]})`; r.append(el('b', null, fmt(w[k])), key, el('span', null, KIND[k])); tip.append(r); }
         tip.style.display = 'block';
         const left = Math.min(Math.max(cx - tip.offsetWidth / 2, 0), Wd - tip.offsetWidth);
@@ -616,7 +616,7 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
     plot.prepend(svg);
 
     const tb = el('table'); const hr = el('tr');
-    for (const h of ['一周起始', '新应用', '新功能', '修复', '合计']) hr.append(el('th', h === '一周起始' ? null : 'num', h));
+    for (const h of ['一週起始', '新應用程式', '新功能', '修正', '合計']) hr.append(el('th', h === '一週起始' ? null : 'num', h));
     tb.append(el('thead')); tb.firstChild.append(hr); const body = el('tbody');
     W.forEach((w, i) => { const r = el('tr'); r.append(el('td', null, `${w.start}${i === 12 ? '（引入 AI-DLC）' : ''}`)); for (const k of ['app', 'feat', 'fix', 'total']) r.append(el('td', 'num', fmt(w[k]))); body.append(r); });
     tb.append(body); $('wkTable').replaceChildren(tb);
@@ -635,43 +635,43 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
     for (const k of ['all', 'app', 'feat', 'fix']) { const b = el('button', null, k === 'all' ? '全部' : KIND[k]); b.setAttribute('aria-pressed', String(state.kind === k)); b.onclick = () => setKind(k); seg.append(b); }
     $('realOnly').setAttribute('aria-pressed', String(state.realOnly));
     const xs = rowsFor(), body = $('rows'); body.replaceChildren();
-    $('ledgerCount').textContent = `共 ${fmt(xs.length)} 项${state.realOnly ? '' : '，实测置顶'}`;
+    $('ledgerCount').textContent = `共 ${fmt(xs.length)} 項${state.realOnly ? '' : '，實測置頂'}`;
     for (const i of xs.slice(0, state.limit)) {
       const tr = el('tr'); if (i.real) tr.className = 'is-real'; if (i.fresh) tr.className += ' is-new';
-      tr.style.cursor = 'pointer'; tr.title = '交付详情'; tr.onclick = () => crew(`交付详情 › ${i.t}`);
-      const t = el('td'); t.append(el('div', null, i.t)); if (i.tests) t.append(el('div', 'was', `检查 ${i.tests} 通过`));
-      if (i.defects && i.defects.length) t.append(el('div', 'defect', `上线后缺陷 ${i.defects.length} · 修复见 ${i.defects.join('、')}`));
-      if (i.origin) t.append(el('div', 'was', `修复 ${i.origin} 上线后的缺陷`));
+      tr.style.cursor = 'pointer'; tr.title = '交付詳情'; tr.onclick = () => crew(`交付詳情 › ${i.t}`);
+      const t = el('td'); t.append(el('div', null, i.t)); if (i.tests) t.append(el('div', 'was', `檢查 ${i.tests} 通過`));
+      if (i.defects && i.defects.length) t.append(el('div', 'defect', `上線後缺陷 ${i.defects.length} · 修正見 ${i.defects.join('、')}`));
+      if (i.origin) t.append(el('div', 'was', `修正 ${i.origin} 上線後的缺陷`));
       tr.append(t);
       tr.append(el('td', null, M.lines[i.line]));
       const kd = el('td'); const k = el('span', 'kind'); const sw = el('i', 'sw'); sw.style.background = `var(${KIND_VAR[i.kind]})`; k.append(sw, document.createTextNode(KIND[i.kind])); kd.append(k); tr.append(kd);
       tr.append(el('td', null, SIZE[i.size]));
-      tr.append(el('td', 'num', i.fresh ? '刚刚' : md(i.ship)));
-      const c = el('td'); c.append(el('div', null, i.mins != null ? `${i.mins} 分钟` : `${day1(i.cyc)} 天`), el('div', 'was', `以前约 ${day1(BASE_CYC[i.size])} 天`)); tr.append(c);
+      tr.append(el('td', 'num', i.fresh ? '剛剛' : md(i.ship)));
+      const c = el('td'); c.append(el('div', null, i.mins != null ? `${i.mins} 分鐘` : `${day1(i.cyc)} 天`), el('div', 'was', `以前約 ${day1(BASE_CYC[i.size])} 天`)); tr.append(c);
       tr.append(el('td', null, i.signer));
       const ids = el('td', 'ids');
-      if (i.issue) { const n = el('div', 'mono', i.issue); if (i.reporter) { n.append(el('span', 'was', ` ${i.reporter}`)); n.title = `${i.reporter}提出` + (i.created ? `，${md(i.created)} 创建` : ''); } ids.append(n); if (i.pr) ids.append(el('div', 'was mono', `PR #${i.pr}`)); } else ids.textContent = '—';
+      if (i.issue) { const n = el('div', 'mono', i.issue); if (i.reporter) { n.append(el('span', 'was', ` ${i.reporter}`)); n.title = `${i.reporter}提出` + (i.created ? `，${md(i.created)} 建立` : ''); } ids.append(n); if (i.pr) ids.append(el('div', 'was mono', `PR #${i.pr}`)); } else ids.textContent = '—';
       tr.append(ids);
       const s = el('td'); const box = el('div', 'src');
-      if (i.real) { box.append(el('span', 'tag real', '实测')); const b = el('button', 'btn small', '▶ 回放 ↗'); b.onclick = (e) => { e.stopPropagation(); crew(`运行 ${i.real === 'live' ? '（现场运行）' : i.real} › 回放`); }; box.append(b); }
-      else box.append(el('span', 'tag', '模拟'));
+      if (i.real) { box.append(el('span', 'tag real', '實測')); const b = el('button', 'btn small', '▶ 重播 ↗'); b.onclick = (e) => { e.stopPropagation(); crew(`執行 ${i.real === 'live' ? '（現場執行）' : i.real} › 重播`); }; box.append(b); }
+      else box.append(el('span', 'tag', '模擬'));
       s.append(box); tr.append(s); body.append(tr);
     }
     $('more').hidden = xs.length <= state.limit;
-    $('more').textContent = `显示更多（还有 ${fmt(xs.length - state.limit)} 项）`;
+    $('more').textContent = `顯示更多（還有 ${fmt(xs.length - state.limit)} 項）`;
   }
 
   function renderNotes() {
     const n = $('notes'); n.replaceChildren();
     for (const s of [
-      `数据：模拟的桃源科技研发中心（${M.lines.length} 条业务线，每条 ${M.peoplePerLine} 人）近 12 周与引入 AI-DLC 之前 12 周的交付记录` + (D.items.some((i) => i.real) ? `；另有 ${D.items.filter((i) => i.real).length} 项来自真实运行并签字的交付（含从其他电脑导入的运行），标为「实测」` : '') + '。只计签字放行的交付。',
-      '更多：近 12 周上线项数 ÷ 前 12 周上线项数，同一组织、人数不变。',
-      '更快：交付周期 = 上线日 − Issue 创建日；「以前」为引入前 12 周同规模交付的平均周期。模拟历史里的周期是示例值，不代表实测的效率提升。',
-      `更省：每人日工作量的成本 =（实际人工人日 × ¥${fmt(M.dayRate)} + agent 订阅）÷ 完成的等价工作量。等价工作量按规模：小 ${M.eq.S}、中 ${M.eq.M}、大 ${M.eq.L} 人日；agent 协作下的人工投入：小 ${M.human.S}、中 ${M.human.M}、大 ${M.human.L} 人日；订阅按每人 Kiro Pro+ 每月 ${M.seatUsdMonth} 美元、汇率 ${M.fx}（示例值，见 cto/history.json 的 meta）。`,
-      '价值：本页不推算收入。填入每项每天带来的毛利后，按「新应用和新功能的项数 × 平均提前天数 × 每天毛利」估算。',
-      '交付标签（类型、规模、业务线）由第一个关卡上的角色提议，负责人在关卡上确认。',
-      '更稳：每 100 项新应用和新功能在上线后报出的缺陷（上线后报出的缺陷记为修复类交付，并链接回原交付）；实测交付还没有上线后的观察期，不计入这个比例。上线前拦下的问题 = 实测交付中检查、独立审查和人在关卡上的退回次数；拦下的风险由负责人在关卡退回时填写内容和金额。',
-      'Issue 与 PR：每项交付对应一个 Issue（提出方、创建日）和一个合入 main 的 PR；实测运行的 PR 是它的运行分支，负责人签字放行时合入。上线后报出的缺陷记为修复类交付，与原交付互相链接。',
+      `資料：模擬的桃源科技研發中心（${M.lines.length} 條業務部門，每條 ${M.peoplePerLine} 人）近 12 週與引入 AI-DLC 之前 12 週的交付記錄` + (D.items.some((i) => i.real) ? `；另有 ${D.items.filter((i) => i.real).length} 項來自真實執行並簽核的交付（含從其他電腦匯入的執行），標為「實測」` : '') + '。只計簽核放行的交付。',
+      '更多：近 12 週上線項數 ÷ 前 12 週上線項數，同一組織、人數不變。',
+      '更快：交付週期 = 上線日 − Issue 建立日；「以前」為引入前 12 週同規模交付的平均週期。模擬歷史裡的週期是示例值，不代表實測的效率提升。',
+      `更省：每人日工作量的成本 =（實際人工人日 × ¥${fmt(M.dayRate)} + agent 訂閱）÷ 完成的等價工作量。等價工作量按規模：小 ${M.eq.S}、中 ${M.eq.M}、大 ${M.eq.L} 人日；agent 協作下的人工投入：小 ${M.human.S}、中 ${M.human.M}、大 ${M.human.L} 人日；訂閱按每人 Kiro Pro+ 每月 ${M.seatUsdMonth} 美元、匯率 ${M.fx}（示例值，見 cto/history.json 的 meta）。`,
+      '價值：本頁不推算收入。填入每項每天帶來的毛利後，按「新應用程式和新功能的項數 × 平均提前天數 × 每天毛利」估算。',
+      '交付標籤（類型、規模、業務部門）由第一個關卡上的角色提議，負責人在關卡上確認。',
+      '更穩：每 100 項新應用程式和新功能在上線後報出的缺陷（上線後報出的缺陷記為修正類交付，並連結回原交付）；實測交付還沒有上線後的觀察期，不計入這個比例。上線前攔下的問題 = 實測交付中檢查、獨立審查和人在關卡上的退回次數；攔下的風險由負責人在關卡退回時填寫內容和金額。',
+      'Issue 與 PR：每項交付對應一個 Issue（提出方、建立日）和一個合併 main 的 PR；實測執行的 PR 是它的執行分支，負責人簽核放行時合併。上線後報出的缺陷記為修正類交付，與原交付互相連結。',
     ]) n.append(el('li', null, s));
   }
 
@@ -689,61 +689,63 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
       nav.append(b);
     });
   }
-  const crew = (where) => toast(document.documentElement.dataset.snapshot ? `离线快照：请在 Kiro Crew 中打开 CTO 视图后再跳转（${where}）` : `请在 Kiro Crew 中打开：AI-DLC 多 Agent 团队 › ${where}`);
-  const waited = (h) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} 分钟` : `${h.toFixed(1)} 小时`);
-  const COLS = [['需求池', '已提交，待组队'], ['构思', '意图 · 约束 · 范围'], ['启动', '需求 · 设计 · 分工'], ['构建', '代码 · 测试 · 独立审查'], ['运维', '部署 · 上线 · 签字'], ['已交付', '近 7 天 · 实测可点开']];
+  const crew = (where) => toast(document.documentElement.dataset.snapshot ? `離線快照：請在 Kiro Crew 中開啟 CTO 檢視後再跳轉（${where}）` : `請在 Kiro Crew 中開啟：AI-DLC 多 Agent 團隊 › ${where}`);
+  const waited = (h) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} 分鐘` : `${h.toFixed(1)} 小時`);
+  const COLS = [['需求池', '已提交，待組隊'], ['构思', '意圖 · 約束 · 範圍'], ['启动', '需求 · 設計 · 分工'], ['构建', '程式碼 · 測試 · 獨立審查'], ['运维', '部署 · 上線 · 簽核'], ['已交付', '近 7 天 · 實測可點開']];
+  const COL_LABEL = { 需求池: '需求池', 构思: '構思', 启动: '啟動', 构建: '建置', 运维: '維運', 已交付: '已交付' };
+  const GATE_LABEL = { 范围关卡: '範圍關卡', 需求关卡: '需求關卡', 方案关卡: '方案關卡', 上线关卡: '上線關卡', 安全关卡: '安全關卡', 签字放行: '簽核放行' };
   const STAGES = ['构思', '启动', '构建', '运维'];
   function kcard(w) {
     const c = el('div', 'kcard' + (w.live ? ' is-live' : ''));
     const top = el('div', 'ktop');
-    if (w.state === 'wait') top.append(el('span', 'gate', w.gate), el('span', null, `已等 ${waited(w.hours)}`));
-    else if (w.state === 'agent') top.append(el('span', null, `${w.members} 位成员 · 已用 ${w.mins} 分钟`));
-    else top.append(el('span', null, '待组队'), el('span', null, `${w.mins} 分钟前提交`));
+    if (w.state === 'wait') top.append(el('span', 'gate', GATE_LABEL[w.gate] ?? w.gate), el('span', null, `已等 ${waited(w.hours)}`));
+    else if (w.state === 'agent') top.append(el('span', null, `${w.members} 位成員 · 已用 ${w.mins} 分鐘`));
+    else top.append(el('span', null, '待組隊'), el('span', null, `${w.mins} 分鐘前提交`));
     const tt = el('div', 'ktitle', w.t); tt.title = w.t; c.append(top, tt);
     if (w.state === 'wait') c.append(el('div', 'kfocus', w.focus));
-    const km = el('div', 'kmeta', M.lines[w.line] + (w.issue ? ` · ${w.issue}` : '') + (w.pr ? ` · PR #${w.pr} 待合并` : '') + (w.state === 'wait' ? ` · 等 ${w.who}` : ''));
+    const km = el('div', 'kmeta', M.lines[w.line] + (w.issue ? ` · ${w.issue}` : '') + (w.pr ? ` · PR #${w.pr} 待合併` : '') + (w.state === 'wait' ? ` · 等 ${w.who}` : ''));
     if (w.reporter) km.title = `${w.issue || ''} · ${w.reporter}提出`;
     c.append(km);
     if (w.live) {
-      const where = w.state === 'wait' ? '现场运行 › 上线关卡（打开审批弹窗）' : '现场运行 › 团队图';
-      const b = el('button', 'btn small primary', w.state === 'wait' ? '去审批 ↗' : '打开 ↗');
+      const where = w.state === 'wait' ? '現場執行 › 上線關卡（開啟審核彈窗）' : '現場執行 › 團隊圖';
+      const b = el('button', 'btn small primary', w.state === 'wait' ? '前往審核 ↗' : '開啟 ↗');
       b.onclick = (e) => { e.stopPropagation(); crew(where); }; c.onclick = () => crew(where); c.append(b);
-    } else { c.style.cursor = 'pointer'; c.title = '交付详情'; c.onclick = () => crew(`交付详情 › ${w.t}`); }
+    } else { c.style.cursor = 'pointer'; c.title = '交付詳情'; c.onclick = () => crew(`交付詳情 › ${w.t}`); }
     return c;
   }
   function fill(cell, list, order) {
     list.sort(order).slice(0, 2).forEach((w) => cell.append(kcard(w)));
-    if (list.length > 2) cell.append(el('div', 'kmore', `+${list.length - 2} 项`));
+    if (list.length > 2) cell.append(el('div', 'kmore', `+${list.length - 2} 項`));
   }
   function renderFlow() {
     const W = D.wip.concat(state.live ? [state.live] : []).filter(inLine);
     const waits = W.filter((w) => w.state === 'wait'), agents = W.filter((w) => w.state === 'agent'), pool = W.filter((w) => w.state === 'pool');
-    const st = $('nowStats'); st.replaceChildren(document.createTextNode(`进行中 ${waits.length + agents.length} 项`), el('span', null, '·'), document.createTextNode(`agent 在做 ${agents.length} 项`), el('span', null, '·'), document.createTextNode(`等人批准 ${waits.length} 项`), el('span', null, '·'), document.createTextNode(`需求池 ${pool.length} 项`));
-    $('nowNote').textContent = `等人批准的平均已等 ${waited(mean(waits.map((w) => w.hours)))}；agent 完成一次运行，实测平均 ${M.realAvgMins} 分钟。`;
+    const st = $('nowStats'); st.replaceChildren(document.createTextNode(`進行中 ${waits.length + agents.length} 項`), el('span', null, '·'), document.createTextNode(`agent 在做 ${agents.length} 項`), el('span', null, '·'), document.createTextNode(`等待人工核准 ${waits.length} 項`), el('span', null, '·'), document.createTextNode(`需求池 ${pool.length} 項`));
+    $('nowNote').textContent = `等待人工核准的平均已等 ${waited(mean(waits.map((w) => w.hours)))}；agent 完成一次執行，實測平均 ${M.realAvgMins} 分鐘。`;
     const d7 = (() => { const [y, m, d] = M.today.split('-').map(Number); const t = new Date(y, m - 1, d - 6); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; })(); // local days, as the app (metrics.daysBefore)
     const done = scoped().filter((i) => i.period === 'agent' && i.ship >= d7);
     const kb = $('kanban'); kb.replaceChildren(el('div'));
     for (const [name, sub] of COLS) {
       const n = name === '需求池' ? pool.length : name === '已交付' ? done.length : W.filter((w) => w.col === name && w.state !== 'pool').length;
-      const h = el('div', 'kb-h'); const t = el('div'); t.append(el('b', null, name), el('span', 'n', fmt(n))); h.append(t, el('div', 'st', sub)); kb.append(h);
+      const h = el('div', 'kb-h'); const t = el('div'); t.append(el('b', null, COL_LABEL[name]), el('span', 'n', fmt(n))); h.append(t, el('div', 'st', sub)); kb.append(h);
     }
     const byLive = (a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0);
-    kb.append(el('div', 'kb-lane is-wait', '等人批准'));
+    kb.append(el('div', 'kb-lane is-wait', '等待人工核准'));
     const pc = el('div', 'kb-cell span'); fill(pc, pool, (a, b) => a.mins - b.mins); kb.append(pc);
-    for (const col of STAGES) { const c = el('div', 'kb-cell is-wait'); const ws = waits.filter((w) => w.col === col); if (!ws.length) c.append(el('div', 'kb-empty', col === '构建' ? '这一阶段没有人的关卡：检查不过自动退回给 agent' : '此刻没有')); fill(c, ws, (a, b) => byLive(a, b) || b.hours - a.hours); kb.append(c); }
+    for (const col of STAGES) { const c = el('div', 'kb-cell is-wait'); const ws = waits.filter((w) => w.col === col); if (!ws.length) c.append(el('div', 'kb-empty', col === '构建' ? '這個階段沒有人工關卡：檢查不過自動退回給 agent' : '此刻沒有')); fill(c, ws, (a, b) => byLive(a, b) || b.hours - a.hours); kb.append(c); }
     const dc = el('div', 'kb-cell span');
     const pin = (i) => (i.fresh ? 0 : i.real ? 1 : 2);
     const shown = done.slice().sort((a, b) => pin(a) - pin(b) || (a.ship < b.ship ? 1 : -1)).slice(0, 4);
     for (const i of shown) {
       const c = el('div', 'kcard' + (i.real ? ' is-real' : '') + (i.fresh ? ' is-new' : ''));
-      const top = el('div', 'ktop'); top.append(el('span', null, i.fresh ? '刚刚' : md(i.ship)), i.real ? el('span', 'tag real', '实测') : el('span', null, '模拟'));
+      const top = el('div', 'ktop'); top.append(el('span', null, i.fresh ? '剛剛' : md(i.ship)), i.real ? el('span', 'tag real', '實測') : el('span', null, '模擬'));
       const tt = el('div', 'ktitle', i.t); tt.title = i.t;
-      c.append(top, tt, el('div', 'kmeta', `${M.lines[i.line]} · ${i.mins != null ? i.mins + ' 分钟' : day1(i.cyc) + ' 天'}`));
-      if (i.real) { c.title = '点开看负责人的决定'; c.onclick = (e) => { e.stopPropagation(); openPop(i, c); }; }
-      else { c.style.cursor = 'pointer'; c.title = '交付详情'; c.onclick = () => crew(`交付详情 › ${i.t}`); }
+      c.append(top, tt, el('div', 'kmeta', `${M.lines[i.line]} · ${i.mins != null ? i.mins + ' 分鐘' : day1(i.cyc) + ' 天'}`));
+      if (i.real) { c.title = '點開看負責人的決定'; c.onclick = (e) => { e.stopPropagation(); openPop(i, c); }; }
+      else { c.style.cursor = 'pointer'; c.title = '交付詳情'; c.onclick = () => crew(`交付詳情 › ${i.t}`); }
       dc.append(c);
     }
-    if (done.length > shown.length) dc.append(el('div', 'kmore', `+${fmt(done.length - shown.length)} 项（见下方交付清单）`));
+    if (done.length > shown.length) dc.append(el('div', 'kmore', `+${fmt(done.length - shown.length)} 項（見下方交付清單）`));
     kb.append(dc);
     kb.append(el('div', 'kb-lane', 'agent 在做'));
     for (const col of STAGES) { const c = el('div', 'kb-cell'); fill(c, agents.filter((w) => w.col === col), (a, b) => byLive(a, b) || b.mins - a.mins); kb.append(c); }
@@ -752,15 +754,15 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
 
   function openPop(i, anchor) {
     const pop = $('pop'), sec = document.querySelector('.flow');
-    const rid = i.real === 'live' ? '现场运行' : `运行 ${i.real}`;
-    const head = el('div', 'pop-head'); head.append(el('b', null, i.t), el('span', 'tag real', '实测'));
-    const x = el('button', 'x', '×'); x.setAttribute('aria-label', '关闭'); x.onclick = closePop; head.append(x);
+    const rid = i.real === 'live' ? '現場執行' : `執行 ${i.real}`;
+    const head = el('div', 'pop-head'); head.append(el('b', null, i.t), el('span', 'tag real', '實測'));
+    const x = el('button', 'x', '×'); x.setAttribute('aria-label', '關閉'); x.onclick = closePop; head.append(x);
     const ol = el('ol', 'decisions'); for (const [g, d] of i.decisions || []) { const li = el('li'); li.append(el('b', null, g), el('span', null, d)); ol.append(li); }
     const act = el('div', 'pop-act');
-    for (const [label, where, primary] of [['▶ 回放 ↗', `${rid} › 回放（30 倍速）`, true], ['签字单 ↗', `${rid} › 签字单`]]) { const b = el('button', 'btn small' + (primary ? ' primary' : ''), label); b.onclick = () => crew(where); act.append(b); }
-    pop.replaceChildren(head, el('div', 'pop-facts', `${M.lines[i.line]} · ${i.mins} 分钟 · ${i.members} 位 agent 成员 · 检查 ${i.tests} 通过 · 签字：${i.signer}`),
-      ...(i.issue ? [el('div', 'pop-facts', `Issue ${i.issue}` + (i.reporter ? `（${i.reporter}提出）` : '') + (i.pr ? ` → PR #${i.pr}，签字放行时合入 main` : ''))] : []),
-      el('div', 'pop-sub', `负责人在关卡上的 ${(i.decisions || []).length} 个决定`), ol, act);
+    for (const [label, where, primary] of [['▶ 重播 ↗', `${rid} › 重播（30 倍速）`, true], ['簽核單 ↗', `${rid} › 簽核單`]]) { const b = el('button', 'btn small' + (primary ? ' primary' : ''), label); b.onclick = () => crew(where); act.append(b); }
+    pop.replaceChildren(head, el('div', 'pop-facts', `${M.lines[i.line]} · ${i.mins} 分鐘 · ${i.members} 位 agent 成員 · 檢查 ${i.tests} 通過 · 簽核：${i.signer}`),
+      ...(i.issue ? [el('div', 'pop-facts', `Issue ${i.issue}` + (i.reporter ? `（${i.reporter}提出）` : '') + (i.pr ? ` → PR #${i.pr}，簽核放行時合併 main` : ''))] : []),
+      el('div', 'pop-sub', `負責人在關卡上的 ${(i.decisions || []).length} 個決定`), ol, act);
     pop.hidden = false;
     const s = sec.getBoundingClientRect(), a = anchor.getBoundingClientRect();
     pop.style.top = Math.max(8, a.top - s.top - 8) + 'px';
@@ -778,7 +780,7 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
   $('realOnly').onclick = () => { state.realOnly = !state.realOnly; state.limit = 12; renderLedger(); };
   $('more').onclick = () => { state.limit += 30; renderLedger(); };
   $('perDay').oninput = () => renderValue(metrics());
-  $('calcToggle').onclick = () => { const r = $('calcRow'); r.hidden = !r.hidden; $('calcToggle').textContent = r.hidden ? '估算价值 ▸' : '收起 ▾'; if (!r.hidden) $('perDay').focus(); };
+  $('calcToggle').onclick = () => { const r = $('calcRow'); r.hidden = !r.hidden; $('calcToggle').textContent = r.hidden ? '估算價值 ▸' : '收合 ▾'; if (!r.hidden) $('perDay').focus(); };
   const redraw = () => { renderChart(); renderCards(metrics()); };
   $('asChart').onclick = () => { $('plot').hidden = false; $('legend').hidden = false; $('wkTable').hidden = true; $('asChart').setAttribute('aria-pressed', 'true'); $('asTable').setAttribute('aria-pressed', 'false'); renderChart(); };
   $('asTable').onclick = () => { $('plot').hidden = true; $('legend').hidden = true; $('wkTable').hidden = false; $('asChart').setAttribute('aria-pressed', 'false'); $('asTable').setAttribute('aria-pressed', 'true'); };
@@ -786,26 +788,26 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
 
   // 下载：PDF（浏览器打印）、清单 CSV、离线版 HTML
   const SNAP = document.documentElement.dataset.snapshot;
-  if (SNAP) { $('snapTag').hidden = false; $('snapTag').textContent = `离线快照 · 生成于 ${SNAP}`; }
+  if (SNAP) { $('snapTag').hidden = false; $('snapTag').textContent = `離線快照 · 生成於 ${SNAP}`; }
   function download(text, name, type) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
   }
-  const scopeName = () => (state.line < 0 ? '全部业务线' : M.lines[state.line]);
+  const scopeName = () => (state.line < 0 ? '全部業務部門' : M.lines[state.line]);
   $('dlCsv').onclick = () => {
     $('dl').open = false;
     const q = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-    const head = ['交付', '业务线', '类型', '规模', 'Issue', '提出方', 'Issue 创建日', '上线日', '周期（天）', '以前同规模平均周期（天）', '签字', 'PR', '上线后缺陷', '修复的 Issue', '来源', '运行编号'];
+    const head = ['交付', '業務部門', '類型', '規模', 'Issue', '提出方', 'Issue 建立日', '上線日', '週期（天）', '以前同規模平均週期（天）', '簽核', 'PR', '上線後缺陷', '修正的 Issue', '來源', '執行編號'];
     const lines = rowsFor().map((i) => [i.t, M.lines[i.line], KIND[i.kind], SIZE[i.size], i.issue || '', i.reporter || '', i.created || '', i.fresh ? M.today : i.ship, (i.mins != null ? i.mins / 1440 : i.cyc).toFixed(2), BASE_CYC[i.size].toFixed(1), i.signer,
-      i.pr ? `#${i.pr}` : '', (i.defects || []).join(' '), i.origin || '', i.real ? '实测' : '模拟', i.real && i.real !== 'live' ? i.real : ''].map(q).join(','));
+      i.pr ? `#${i.pr}` : '', (i.defects || []).join(' '), i.origin || '', i.real ? '實測' : '模擬', i.real && i.real !== 'live' ? i.real : ''].map(q).join(','));
     download('\ufeff' + [head.join(',')].concat(lines).join('\r\n'), `CTO视图-交付清单-${scopeName()}-${M.today}.csv`, 'text/csv;charset=utf-8');
-    toast(`已导出 ${fmt(lines.length)} 行（${scopeName()}${state.kind === 'all' ? '' : ' · ' + KIND[state.kind]}${state.realOnly ? ' · 只看实测' : ''}）`);
+    toast(`已匯出 ${fmt(lines.length)} 行（${scopeName()}${state.kind === 'all' ? '' : ' · ' + KIND[state.kind]}${state.realOnly ? ' · 只看實測' : ''}）`);
   };
   let printMode = null;
   window.addEventListener('beforeprint', () => {
     printMode = document.documentElement.dataset.mode; document.documentElement.dataset.mode = 'light';
     document.querySelector('.notes').open = true;
-    $('printMeta').textContent = `桃源科技 · ${scopeName()} · 导出于 ${new Date().toLocaleString('zh-CN', { hour12: false })} · 口径见末尾`;
+    $('printMeta').textContent = `桃源科技 · ${scopeName()} · 匯出時間 ${new Date().toLocaleString('zh-TW', { hour12: false })} · 統計說明見末尾`;
     renderChart();
   });
   window.addEventListener('afterprint', () => { if (printMode) document.documentElement.dataset.mode = printMode; renderChart(); });
@@ -820,7 +822,7 @@ body.is-projecting #dl, body.is-projecting #theme, body.is-projecting .now-head 
     setTimeout(redraw, 200);
   };
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('is-projecting')) { document.body.classList.remove('is-projecting'); $('project').textContent = '投影'; setTimeout(redraw, 200); } });
-  $('toBoard').onclick = () => crew('团队看板');
+  $('toBoard').onclick = () => crew('團隊看板');
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(redraw, 120); });
   renderNotes(); render();
 })();
