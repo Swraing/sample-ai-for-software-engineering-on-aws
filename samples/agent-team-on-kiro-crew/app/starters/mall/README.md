@@ -23,7 +23,7 @@ npm run check-campaign    # 上線前檢查：依 server/config/campaign.json �
 |---|---|---|
 | `server/app.js`、`server/lib/http.js`、`data.js`、`clock.js` | 伺服器架構、HTTP 工具、讀取資料、伺服器時間 | 範本隨附，不修改 |
 | `server/data/` | 資料：`products.json`、`orders.json`，從知識庫原樣複製 | 產品經理 |
-| `server/config/campaign.json` | 活動設定：從知識庫《雙 11 活動方案》原樣複製。若人員在關卡決定調整，再改這個檔案。 | 後端開發 |
+| `server/config/campaign.json` | 活動設定：從知識庫《雙十一活動方案》原樣複製。若人員在關卡決定調整，再改這個檔案。 | 後端開發 |
 | `server/lib/pricing.js` | 定價引擎（見下文「定價引擎」） | 後端開發 |
 | `server/routes/` | API | 後端開發 |
 | `web/index.html`、`web/app.js`、`web/lib/`、`web/styles/tokens.css`、`base.css`、`shell.css` | 頁面外框、路由、呼叫 API、組合 HTML、品牌變數與全站元件 | 範本隨附，不修改 |
@@ -48,7 +48,7 @@ npm run check-campaign    # 上線前檢查：依 server/config/campaign.json �
 <a id="价格引擎serverlibpricingjs公司检查直接调用"></a>
 ### 定價引擎（公司檢查直接呼叫 `server/lib/pricing.js`）
 
-規則列在知識庫《價格與促銷合規規範》PRC、《毛利與定價規則》MGN、《價保規則》PP。請保留以下函式名稱、參數及回傳值的結構：
+規則列在知識庫《價格與促銷合規規範》PRC、《毛利與定價規則》MGN、《價格保護規則》PP。請保留以下函式名稱、參數及回傳值的結構：
 
 ```js
 finalPrice(price, pct)          // MGN-1 實付價：price × pct / 100，四捨五入到整數元
