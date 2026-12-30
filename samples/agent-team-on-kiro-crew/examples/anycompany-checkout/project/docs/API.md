@@ -1,26 +1,26 @@
-# Checkout API
+# 結帳 API
 
 ## `checkout(items) -> dict`
 
-Prices a cart. All amounts are integer cents.
+計算購物車金額。所有金額以整數分為單位。
 
-Request:
+請求欄位：
 
-| Field | Type | Notes |
+| 欄位 | 型別 | 說明 |
 |---|---|---|
-| `items[].sku` | str | product id |
-| `items[].unit_price_cents` | int | price of one unit |
-| `items[].quantity` | int | defaults to 1 |
+| `items[].sku` | str | 商品編號 |
+| `items[].unit_price_cents` | int | 單價 |
+| `items[].quantity` | int | 預設為 1 |
 
-Response:
+回應欄位：
 
-| Field | Type | Notes |
+| 欄位 | 型別 | 說明 |
 |---|---|---|
-| `subtotal_cents` | int | sum of line totals |
-| `tax_cents` | int | 8% of the subtotal, rounded half up |
+| `subtotal_cents` | int | 各品項金額加總 |
+| `tax_cents` | int | 小計的 8%，四捨五入至整數分 |
 | `total_cents` | int | `subtotal_cents + tax_cents` |
 
-Example:
+範例：
 
 ```python
 checkout([{"sku": "MUG-01", "unit_price_cents": 1250, "quantity": 2}])
