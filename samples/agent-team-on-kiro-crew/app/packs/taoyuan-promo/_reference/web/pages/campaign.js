@@ -4,7 +4,7 @@ import { html, parts, yuan, zhe } from '../lib/format.js'
 const pad = (n) => String(n).padStart(2, '0')
 
 export function render(state) {
-  if (state.status === 'loading') return String(html`<section class="state">加载中…</section>`)
+  if (state.status === 'loading') return String(html`<section class="state">載入中…</section>`)
   if (state.status === 'error') return String(html`<section class="state state--error">${state.error}</section>`)
   const c = state.campaign
   const live = c.status === 'live'
@@ -12,19 +12,19 @@ export function render(state) {
   const fr = c.fullReduction
   return String(html`<section class="hero glass">
     <p class="eyebrow">${c.name}</p>
-    <h1 class="display">双十一</h1>
-    <p class="muted">每满 ${fr.every} 减 ${fr.off}，${fr.withDiscount ? '可与折扣叠加' : '不与折扣叠加'}，${fr.withCoupon ? '可与优惠券叠加' : '不与优惠券叠加'}</p>
-    ${live ? html`<p data-countdown data-end="${c.end}">距结束 ${t.d} 天 ${pad(t.h)}:${pad(t.m)}:${pad(t.s)}</p>` : html`<p data-countdown data-end="${c.end}">活动还没上线，敬请期待</p>`}
+    <h1 class="display">雙十一</h1>
+    <p class="muted">每满 ${fr.every} 减 ${fr.off}，${fr.withDiscount ? '可與折扣併用' : '無法與折扣併用'}，${fr.withCoupon ? '可與优惠券併用' : '無法與优惠券併用'}</p>
+    ${live ? html`<p data-countdown data-end="${c.end}">距離結束還有 ${t.d} 天 ${pad(t.h)}:${pad(t.m)}:${pad(t.s)}</p>` : html`<p data-countdown data-end="${c.end}">活動尚未開放（未上线），敬請期待</p>`}
   </section>
   <section class="grid">
     ${state.items.map((i) => html`<article class="glass panel" data-sku="${i.sku}">
       <h3>${i.name}</h3>
-      <p>到手价 <b data-final>${yuan(i.final)}</b> <span class="chip">${zhe(i.pct)}</span></p>
+      <p>實付價 <b data-final>${yuan(i.final)}</b> <span class="chip">${zhe(i.pct)}</span></p>
       <p class="muted"><s data-line>${yuan(i.linePrice)}</s> <small data-line-note>活动前 7 日最低价</small></p>
-      ${live ? html`<button class="btn btn--primary" data-action="add" data-sku="${i.sku}">加入购物车</button>` : ''}
+      ${live ? html`<button class="btn btn--primary" data-action="add" data-sku="${i.sku}">加入購物車</button>` : ''}
     </article>`)}
   </section>
-  <aside class="glass panel" data-cart>${state.cart ? html`小计 ${yuan(state.cart.subtotal)}，满减 −${yuan(state.cart.off)}，合计 ${yuan(state.cart.total)}` : '购物车是空的'}</aside>`)
+  <aside class="glass panel" data-cart>${state.cart ? html`小計 ${yuan(state.cart.subtotal)}，滿額折抵 −${yuan(state.cart.off)}，合計 ${yuan(state.cart.total)}` : '購物車目前沒有商品'}</aside>`)
 }
 
 export function mount(root, ctx) {
