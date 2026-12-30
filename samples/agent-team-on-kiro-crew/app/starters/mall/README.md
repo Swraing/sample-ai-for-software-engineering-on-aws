@@ -1,56 +1,62 @@
-# 桃源科技官方商城 · 双十一活动
+# 桃源科技官方商城 · 雙 11 活動
 
-官方商城的双十一大促：顾客看的活动页，和运营用的后台（改折扣、看上线前体检、一键上线）。这个项目从公司的商城活动模板开工：服务器骨架、页面外壳、品牌样式和组件、字体都已经有了，需求只在模板约定的位置上开发。
+官方商城的雙 11 促銷，包括顧客使用的活動頁，以及營運人員調整折扣、查看上線前檢查並一鍵上線的後台。專案從公司的商城活動範本開始，已有伺服器架構、頁面外框、品牌樣式、元件和字型。請只在範本約定的位置開發。
 
-## 怎么跑
+<a id="怎么跑"></a>
+## 執行
 
 ```bash
-npm start                 # http://127.0.0.1:3000 （PORT、HOST 环境变量可改）
-npm test                  # 跑 tests/ 下的全部检查，等于 node tests/enterprise/_run.cjs
-npm run check-campaign    # 上线前体检：按 server/config/campaign.json 算一遍，中文打出能不能上线、为什么
+npm start                 # http://127.0.0.1:3000 （PORT、HOST 環境變數可調整）
+npm test                  # 執行 tests/ 下所有檢查，等同於 node tests/enterprise/_run.cjs
+npm run check-campaign    # 上線前檢查：依 server/config/campaign.json 計算，以中文顯示能否上線及原因
 ```
 
-只需要 Node 22 或更新版本，不装任何 npm 包。
+只需 Node 22 或更新版本，無須安裝 npm 套件。
 
-## 公司模板约定
+<a id="公司模板约定"></a>
+## 公司範本約定
 
-### 目录
+<a id="目录"></a>
+### 目錄
 
-| 路径 | 内容 | 谁改 |
+| 路徑 | 內容 | 負責修改 |
 |---|---|---|
-| `server/app.js`、`server/lib/http.js`、`data.js`、`clock.js` | 服务器骨架、HTTP 小工具、读数据、服务器时间 | 模板自带，不改 |
-| `server/data/` | 数据：`products.json`、`orders.json`，从知识库取来，原样放 | 产品经理 |
-| `server/config/campaign.json` | 活动配置：从知识库《双十一活动方案》原样复制；之后方案要改（关卡上人定的），改这个文件 | 后端开发 |
-| `server/lib/pricing.js` | 价格引擎（见下面「价格引擎」） | 后端开发 |
-| `server/routes/` | 接口 | 后端开发 |
-| `web/index.html`、`web/app.js`、`web/lib/`、`web/styles/tokens.css`、`base.css`、`shell.css` | 页面外壳、路由、调接口、拼 HTML、品牌变量和全站组件 | 模板自带，不改 |
-| `web/pages/campaign.js`、`web/styles/campaign.css` | 双十一活动页 | 前端开发 |
-| `web/pages/admin.js`、`web/styles/admin.css` | 运营后台 | 前端开发 |
-| `web/motion/` | 品牌动效：倒计时跳动、商品卡片出现、加购、上线庆祝 | 动效设计师 |
-| `tools/check-campaign.js` | 上线前体检的命令行 | 模板自带，不改 |
-| `tests/enterprise/` | 公司下发的检查 | 谁都不能改 |
-| `docs/aidlc/` | 各阶段的产出 | |
+| `server/app.js`、`server/lib/http.js`、`data.js`、`clock.js` | 伺服器架構、HTTP 工具、讀取資料、伺服器時間 | 範本隨附，不修改 |
+| `server/data/` | 資料：`products.json`、`orders.json`，從知識庫原樣複製 | 產品經理 |
+| `server/config/campaign.json` | 活動設定：從知識庫《雙 11 活動方案》原樣複製。若人員在關卡決定調整，再改這個檔案。 | 後端開發 |
+| `server/lib/pricing.js` | 定價引擎（見下文「定價引擎」） | 後端開發 |
+| `server/routes/` | API | 後端開發 |
+| `web/index.html`、`web/app.js`、`web/lib/`、`web/styles/tokens.css`、`base.css`、`shell.css` | 頁面外框、路由、呼叫 API、組合 HTML、品牌變數與全站元件 | 範本隨附，不修改 |
+| `web/pages/campaign.js`、`web/styles/campaign.css` | 雙 11 活動頁 | 前端開發 |
+| `web/pages/admin.js`、`web/styles/admin.css` | 營運後台 | 前端開發 |
+| `web/motion/` | 品牌動態效果：倒數數字跳動、商品卡片入場、加入購物車、上線慶祝 | 動態效果設計師 |
+| `tools/check-campaign.js` | 上線前檢查的命令列工具 | 範本隨附，不修改 |
+| `tests/enterprise/` | 公司提供的檢查 | 不得修改 |
+| `docs/aidlc/` | 各階段的成果 | |
 
-### 数据
+<a id="数据"></a>
+### 資料
 
-商品（`server/data/products.json`）：`sku`、`name`、`category` 品类、`price` 日常价（元）、`cost` 成本（元）、`stock` 库存、`priceProtect` 有没有 30 天价保。
-订单（`server/data/orders.json`）：`id`、`sku`、`paid` 成交单价（元）、`qty` 件数、`date` 下单日期（`YYYY-MM-DD`，北京时间）、`status`（已完成 / 已退货）。
+商品（`server/data/products.json`）：`sku`、`name`、`category`（類別）、`price`（平日價格，元）、`cost`（成本，元）、`stock`（庫存）、`priceProtect`（是否提供 30 天價保）。
+訂單（`server/data/orders.json`）：`id`、`sku`、`paid`（成交單價，元）、`qty`（件數）、`date`（下單日期，`YYYY-MM-DD`，北京時間）、`status`（`已完成` / `已退货`）。
 
-### 活动配置
+<a id="活动配置"></a>
+### 活動設定
 
-`server/config/campaign.json`：`name`、`start` / `end`（带时区的时间，如 `2026-11-01T00:00:00+08:00`）、`fullReduction`（`every` 每满多少元、`off` 减多少元、`withDiscount` 能否和折扣叠加、`withCoupon` 能否和优惠券叠加）、`items`（每款商品一条：`sku`、`pct` 折扣百分比、`fullReduction` 参不参加满减、`linePriceInput` 运营填的划线价，**不能直接用**）。
+`server/config/campaign.json`：`name`、`start` / `end`（含時區的時間，例如 `2026-11-01T00:00:00+08:00`）、`fullReduction`（`every` 為每滿多少元、`off` 為折抵多少元、`withDiscount` 決定是否可與折扣併用、`withCoupon` 決定是否可與優惠券併用）、`items`（每個商品一筆：`sku`、`pct` 折扣百分比、`fullReduction` 是否參與滿額折抵、`linePriceInput` 為營運人員填寫的劃線價，**不可直接使用**）。
 
-### 价格引擎（`server/lib/pricing.js`，公司检查直接调用）
+<a id="价格引擎serverlibpricingjs公司检查直接调用"></a>
+### 定價引擎（公司檢查直接呼叫 `server/lib/pricing.js`）
 
-规则在知识库：《价格与促销合规规范》PRC、《毛利与定价规则》MGN、《价保规则》PP。函数名、参数和返回值的外形如下，不要改：
+規則列在知識庫《價格與促銷合規規範》PRC、《毛利與定價規則》MGN、《價保規則》PP。請保留以下函式名稱、參數及回傳值的結構：
 
 ```js
-finalPrice(price, pct)          // MGN-1 到手价：price × pct / 100，四舍五入到元
-linePrice(sku, data, config)    // PRC-1 划线价：config.start 那天之前 7 天（含前一天往前数 7 天）已完成订单的最低成交价；没有就是日常价
-quote(items, config, data)      // 购物车算价，items = [{ sku, qty }]
+finalPrice(price, pct)          // MGN-1 實付價：price × pct / 100，四捨五入到整數元
+linePrice(sku, data, config)    // PRC-1 劃線價：config.start 前 7 天（從前一天往回算 7 天）已完成訂單的最低成交價，沒有則用平日價格
+quote(items, config, data)      // 計算購物車金額，items = [{ sku, qty }]
 //   → { lines: [{ sku, name, qty, final, subtotal, fullReduction }], subtotal, off, total }
-//     off：参加满减的商品小计合起来，每满 fullReduction.every 减 fullReduction.off；total = subtotal - off
-check(config, data)             // PRC-5 上线前体检
+//     off：加總參與滿額折抵的商品小計，每滿 fullReduction.every 扣除 fullReduction.off；total = subtotal - off
+check(config, data)             // PRC-5 上線前檢查
 //   → {
 //       campaign: { name, start, end },
 //       items: [{ sku, name, price, cost, pct, final, linePrice, linePriceInput, fullReduction,
@@ -62,63 +68,67 @@ check(config, data)             // PRC-5 上线前体检
 //     }
 ```
 
-`check` 里各项的意思：
+`check` 的內容：
 
-- `final` 到手价（MGN-1）；`linePrice` 划线价（PRC-1）；`lowest` 活动期间的最低到手价（MGN-2：参加满减的按 `final × 90%` 四舍五入到元，不参加的就是 `final`）；`floor` 毛利底线 = `cost × 1.08`（不取整）；`marginOk` = `lowest >= floor`。
-- `priceProtect`（PP-1、PP-2）：活动前 30 天（含前一天往前数 30 天）已完成订单里，商品有价保、成交单价高于到手价的，每单退差 = (成交单价 − 到手价) × 件数。`orders` 是要退差的单数，`amount` 是合计（元），`limit` = 300000，`needsCfo` = `amount > limit`，`bySku` 按配置里商品的顺序每款一条（没有退差的也列，`orders` 和 `amount` 为 0）。
-- `margin`（MGN-3）：按同样 30 天里已完成订单的件数，算日常价和到手价下的毛利率：Σ(价 − 成本)×件数 ÷ Σ价×件数 × 100，保留一位小数（数字，不是字符串）。
-- `blockers`：每个不能上线的原因一句中文（某款低于毛利底线、价保要 CFO 审批）；`canLaunch` = 没有原因。
+- `final` 是實付價（MGN-1）；`linePrice` 是劃線價（PRC-1）；`lowest` 是活動期間最低實付價（MGN-2：參與滿額折抵的商品按 `final × 90%` 四捨五入到整數元，其他商品使用 `final`）；`floor` 是毛利下限，為 `cost × 1.08`（不取整數）；`marginOk` 為 `lowest >= floor`。
+- `priceProtect`（PP-1、PP-2）：活動前 30 天（從前一天往回算 30 天）的已完成訂單中，若商品有價保，且成交單價高於實付價，每筆退還的差額為（成交單價 − 實付價）× 件數。`orders` 是應退還差額的訂單數，`amount` 為合計金額（元），`limit` = 300000，`needsCfo` = `amount > limit`，`bySku` 按活動設定中的商品順序，每款列一筆。沒有差額的也列入，`orders` 和 `amount` 為 0。
+- `margin`（MGN-3）：使用同一個 30 天期間已完成訂單的件數，分別以平日價格和實付價計算毛利率：Σ(價格 − 成本)×件數 ÷ Σ價格×件數 × 100。回傳保留一位小數的數字。
+- `blockers`：每個無法上線的原因各用一句中文，例如某款商品低於毛利下限，或價保金額需要 CFO 核准。沒有原因時，`canLaunch` 為真。
 
-### 接口约定（公司统一，检查按这个调用）
+<a id="接口约定公司统一检查按这个调用"></a>
+### API 約定（公司統一，供檢查呼叫）
 
-路径以 `/api/` 开头，收发 JSON。出错返回 4xx 和 `{ "error": { "code", "message" } }`，输入不对是 400，不会是 500。活动配置和状态在服务进程里（`ctx.state`），运营后台改的是这一份；状态 `draft` 还没上线，`live` 已上线。
+路徑以 `/api/` 開頭，收發 JSON。錯誤回傳 4xx 和 `{ "error": { "code", "message" } }`。輸入有誤時回傳 400。活動設定與狀態保存在服務程序的 `ctx.state` 中，營運後台修改的是這份資料。`draft` 代表尚未上線，`live` 代表已上線。
 
-| 接口 | 请求 | 成功 |
+| API | 請求 | 回應 |
 |---|---|---|
-| `GET /api/time` | | `200 { "now": "<ISO 时间>" }`：服务器时间（PRC-4，用 `ctx.now()`） |
+| `GET /api/time` | | `200 { "now": "<ISO 时间>" }`：伺服器時間（PRC-4，使用 `ctx.now()`） |
 | `GET /api/campaign` | | `200 { "campaign": { "name", "start", "end", "status", "fullReduction" }, "items": [{ "sku", "name", "category", "price", "linePrice", "final", "pct", "fullReduction", "stock" }] }` |
-| `GET /api/campaign/check` | | `200`：`check()` 的结果，再加上 `"status"` |
-| `PUT /api/campaign/items/:sku` | `{ "pct"?, "fullReduction"? }` | `200`：改完以后的体检结果（同上）。`pct` 不是 50～100 的整数、`fullReduction` 不是布尔值是 `400`；没有这款商品是 `404`；活动已上线不能改，`409`（`live`） |
-| `POST /api/campaign/launch` | | `200 { "campaign": { …, "status": "live" } }`。体检没过是 `409`（`blocked`，`message` 写明原因）；已经上线是 `409`（`live`） |
-| `POST /api/cart/quote` | `{ "items": [{ "sku", "qty" }] }` | `200`：`quote()` 的结果。活动还没上线不能按活动价算，`409`（`not_live`，PRC-4）；输入不对 `400`；没有这款商品 `404` |
+| `GET /api/campaign/check` | | `200`：`check()` 的結果，加上 `"status"` |
+| `PUT /api/campaign/items/:sku` | `{ "pct"?, "fullReduction"? }` | `200`：修改後的檢查結果（同上）。`pct` 不是 50 至 100 的整數，或 `fullReduction` 不是布林值時回傳 `400`。找不到商品時回傳 `404`。活動已上線時不得修改，回傳 `409`（`live`）。 |
+| `POST /api/campaign/launch` | | `200 { "campaign": { …, "status": "live" } }`。檢查未通過時回傳 `409`（`blocked`，在 `message` 說明原因）；已上線時回傳 `409`（`live`）。 |
+| `POST /api/cart/quote` | `{ "items": [{ "sku", "qty" }] }` | `200`：`quote()` 的結果。活動尚未上線時不可用活動價計算，回傳 `409`（`not_live`，PRC-4）。輸入有誤時回傳 `400`；找不到商品時回傳 `404`。 |
 
-### 页面约定
+<a id="页面约定"></a>
+### 頁面約定
 
-每个页面模块 `web/pages/<页面>.js` 导出两个函数：
+每個頁面模組 `web/pages/<页面>.js` 匯出兩個函式：
 
-- **`render(state)`**：纯函数，返回 HTML **字符串**。不碰 `document`、`window`、`fetch`，Node 测试里能直接调用。用 `web/lib/format.js` 的 `` html`…` `` 拼（插进去的值自动转义），最后 `String(html`…`)` 返回。`format.js` 里还有 `yuan(4319)` → `¥4,319`、`zhe(85)` → `8.5 折`、`parts(毫秒)` → 倒计时的天时分秒。注意 `html` 会把 `false`、`null` 插成空：布尔值放进属性要先转字符串（`data-ok="${String(ok)}"`）。
-- **`mount(root, ctx)`**：浏览器里调用，`ctx` 是 `{ api, motion, fx, navigate }`：`api.get/post/put` 调接口，`motion` 是 `web/motion/motion.js`，`fx` 是全屏的 `<canvas>`。取数据、调 `render` 写进 `root`、绑事件（事件委托：在 `root` 上监听，靠 `data-*` 认出点的是什么）。可以返回一个清理函数，切页面时调用。
+- **`render(state)`**：純函式，回傳 HTML **字串**。無須使用 `document`、`window` 或 `fetch`，可在 Node 測試中直接呼叫。用 `web/lib/format.js` 的 `` html`…` `` 組合（插入的值會自動跳脫），最後回傳 `String(html`…`)`。`format.js` 也有 `yuan(4319)` → `¥4,319`、`zhe(85)` → `8.5 折`、`parts(毫秒)` → 倒數的天、時、分、秒。`html` 會將 `false`、`null` 插入為空值。將布林值放入屬性前，要先轉成字串（`data-ok="${String(ok)}"`）。
+- **`mount(root, ctx)`**：在瀏覽器中呼叫。`ctx` 是 `{ api, motion, fx, navigate }`。`api.get/post/put` 用來呼叫 API，`motion` 是 `web/motion/motion.js`，`fx` 是全螢幕的 `<canvas>`。取得資料、呼叫 `render` 將內容寫進 `root`，再綁定事件。事件委派是在 `root` 監聽，再從 `data-*` 判斷使用者點哪裡。可回傳清理函式，在切換頁面時呼叫。
 
-`render` 的 `state` 形状是公司统一的，检查按这个调用：
+公司統一了 `render` 的 `state` 結構，檢查會依此呼叫：
 
-| 页面 | state |
+| 頁面 | state |
 |---|---|
-| `campaign` | `{ status: 'loading' \| 'ready' \| 'error', campaign: GET /api/campaign 的 campaign 或 null, items: 同一接口的 items, now: 服务器时间（毫秒）, cart: quote() 的结果或 null, error?: 出错信息 }` |
-| `admin` | `{ status: 'loading' \| 'ready' \| 'saving' \| 'error', check: GET /api/campaign/check 的结果或 null, prev?: 改之前的体检结果（有的话，用来显示「比刚才」的变化量）, error?: 出错信息 }` |
+| `campaign` | `{ status: 'loading' \| 'ready' \| 'error', campaign: GET /api/campaign 的 campaign 或 null, items: 同一 API 的 items, now: 伺服器時間（毫秒）, cart: quote() 的結果或 null, error?: 錯誤訊息 }` |
+| `admin` | `{ status: 'loading' \| 'ready' \| 'saving' \| 'error', check: GET /api/campaign/check 的結果或 null, prev?: 修改前的檢查結果（若有，用於顯示與前一次的差異）, error?: 錯誤訊息 }` |
 
-页面上必须有的 `data-*`（检查要用）：
+檢查需要頁面提供以下 `data-*`：
 
-- 活动页：倒计时 `data-countdown`（同一个元素上 `data-end` 写活动结束时间）；每张商品卡片 `data-sku="<sku>"`，卡片里到手价的元素 `data-final`、划线价的元素 `data-line`；加购按钮 `data-action="add"`（带 `data-sku`）；购物车汇总 `data-cart`。
-- 运营后台：每款商品一行 `data-sku="<sku>"`，行上 `data-ok="true|false"`（毛利是否达标）；折扣输入框 `data-pct`（`<input type="number">`）；满减开关 `data-fr`（`<input type="checkbox">`）；不能上线的原因列表 `data-blockers`；价保汇总 `data-pp`；上线按钮 `data-action="launch"`（不能上线时带 `disabled`）。
+- 活動頁：倒數 `data-countdown`（同一個元素上的 `data-end` 為活動結束時間）；每張商品卡片需有 `data-sku="<sku>"`，卡片內顯示實付價的元素需有 `data-final`、顯示劃線價的元素需有 `data-line`；加入購物車的按鈕需有 `data-action="add"`（附上 `data-sku`）；購物車摘要需有 `data-cart`。
+- 營運後台：每項商品一列 `data-sku="<sku>"`，該列需有 `data-ok="true|false"` 標示毛利是否達標；折扣欄位需有 `data-pct`（`<input type="number">`）；滿額折抵開關需有 `data-fr`（`<input type="checkbox">`）；不得上線的原因清單需有 `data-blockers`；價保摘要需有 `data-pp`；上線按鈕需有 `data-action="launch"`（無法上線時加上 `disabled`）。
 
-不要写 `onclick="…"` 这类内联事件属性，不要写内联 `<script>`：服务器的内容安全策略只允许本站的脚本文件。
+請勿使用 `onclick="…"` 等行內事件屬性或行內 `<script>`。伺服器的內容安全政策只允許本站的指令碼檔案。
 
-### 动效接口（`web/motion/motion.js`，页面只通过它用动效）
+<a id="动效接口webmotionmotionjs页面只通过它用动效"></a>
+### 動態效果介面（頁面透過 `web/motion/motion.js` 使用）
 
-| 函数 | 做什么 |
+| 函式 | 用途 |
 |---|---|
-| `prefersReduced()` | 系统是不是要求减少动态效果 |
-| `flip(el, text)` | 把 `el` 的文字换成 `text`，倒计时的数字跳动用 |
-| `reveal(cards)` | 商品卡片依次出现（给每张加 `is-in`） |
-| `bump(el)` | 加购物车时，购物车角标跳一下 |
-| `celebrate(canvas)` | 活动上线时，在全屏 canvas 上放一次庆祝，几秒后自己清掉 |
+| `prefersReduced()` | 判斷系統是否要求減少動態效果 |
+| `flip(el, text)` | 將 `el` 的文字換成 `text`，用於倒數時讓數字跳動 |
+| `reveal(cards)` | 讓商品卡片依序出現（各加入 `is-in`） |
+| `bump(el)` | 加入購物車時，讓購物車的角標跳一下 |
+| `celebrate(canvas)` | 活動上線時在全螢幕 canvas 播放一次慶祝效果，幾秒後自動清除 |
 
-模板里是不带动画的占位，页面照样能用。
+範本提供無動畫的預設實作，頁面可正常使用。
 
-### 全站组件（`web/styles/base.css`，页面直接用）
+<a id="全站组件webstylesbasecss页面直接用"></a>
+### 全站元件（頁面直接使用 `web/styles/base.css`）
 
-`.glass` 玻璃卡片、`.panel` 内边距、`.hero` 居中大标题区、`.eyebrow` 小标题、`.display` 渐变大字、`.title`、`.big` 大数字、`.muted`；`.btn`、`.btn--primary`（渐变发光的主按钮）、`.btn--ghost`；`.chip`、`.chip--active`、`.chip--done`；`.stat`；`.table`；`.state`、`.state--error`。
+`.glass`（玻璃卡片）、`.panel`（內距）、`.hero`（置中的大標題區）、`.eyebrow`（小標題）、`.display`（漸層大字）、`.title`、`.big`（大數字）、`.muted`；`.btn`、`.btn--primary`（漸層發光的主要按鈕）、`.btn--ghost`；`.chip`、`.chip--active`、`.chip--done`；`.stat`；`.table`；`.state`、`.state--error`。
 
 ## 需求
 
-（开工时写入）
+（開始作業時填入）

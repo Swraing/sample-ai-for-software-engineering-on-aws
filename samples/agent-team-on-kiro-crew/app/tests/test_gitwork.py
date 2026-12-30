@@ -30,8 +30,8 @@ def test_globs():
 def test_the_requirement_replaces_only_its_section():
     readme = (constants.TARGET_TEMPLATE / "README.md").read_text(encoding="utf-8")
     out = gitwork.with_requirement(readme, "做一个读书会报名小站。")
-    assert out.startswith("# 活动报名小站\n\n## 需求\n\n做一个读书会报名小站。\n\n## 约束\n")
-    assert "让主办方发布活动" not in out and out.endswith(readme[readme.index("## 约束"):])
+    assert out.startswith("# 活動報名小站\n\n## 需求\n\n做一个读书会报名小站。\n\n## 限制條件\n")
+    assert "讓主辦方發布活動" not in out and out.endswith(readme[readme.index("## 限制條件"):])
     assert gitwork.with_requirement("# x\n", "要求") == "# x\n\n## 需求\n\n要求\n"
 
 

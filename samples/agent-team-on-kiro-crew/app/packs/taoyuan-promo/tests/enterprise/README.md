@@ -1,7 +1,7 @@
-# 公司下发的检查（法务和价格合规组、财务部、研发中心、设计部）
+# 公司提供的檢查（法務與價格合規組、財務部、研發中心、設計部）
 
-谁都不能改这个目录。`node tests/enterprise/_run.cjs` 跑 `tests/` 下的全部检查（公司的加上项目自己的）；`node tests/enterprise/_run.cjs pp-` 只跑文件名里带 `pp-` 的。
+這個目錄不得修改。`node tests/enterprise/_run.cjs` 會執行 `tests/` 下的所有檢查，包括公司檢查和專案自己的測試。`node tests/enterprise/_run.cjs pp-` 只執行檔名含 `pp-` 的檢查。
 
-检查按 `README.md`「公司模板约定」里的价格引擎、接口、页面和动效约定调用你的代码，规则原文在知识库：《价格与促销合规规范》PRC-n、《毛利与定价规则》MGN-n、《价保规则》PP-n、《前端工程规范》FE-n / UX-n、《品牌规范》BR-n。`data/` 里是知识库数据的副本：检查用它核对 `server/data/`，并按知识库的规则自己算一遍标准答案。活动配置读项目里的 `server/config/campaign.json`：关卡上人改了折扣，标准答案跟着变。
+檢查依照 `README.md` 的「公司範本約定」，以定價引擎、API、頁面和動態效果的約定呼叫程式。規則原文在知識庫，包含《價格與促銷合規規範》PRC-n、《毛利與定價規則》MGN-n、《價保規則》PP-n、《前端工程規範》FE-n / UX-n 及《品牌規範》BR-n。`data/` 是知識庫資料的副本。檢查用它核對 `server/data/`，並依知識庫規則自行算出標準答案。活動設定取自專案中的 `server/config/campaign.json`。若人員在關卡修改折扣，標準答案也會更新。
 
-文件名决定失败归谁：`data-copy` 归产品经理；`prc-line`、`mgn-check`、`pp-check`、`api-campaign` 归后端开发 #1；`fe-campaign`、`fe-site` 归前端开发 #1；`fe-admin` 归前端开发 #2；`ux-motion` 归动效设计师。
+檔名決定檢查失敗時由誰負責：`data-copy` 由產品經理負責；`prc-line`、`mgn-check`、`pp-check`、`api-campaign` 由後端開發 #1 負責；`fe-campaign`、`fe-site` 由前端開發 #1 負責；`fe-admin` 由前端開發 #2 負責；`ux-motion` 由動態效果設計師負責。

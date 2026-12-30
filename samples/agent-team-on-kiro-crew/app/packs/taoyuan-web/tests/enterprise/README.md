@@ -1,7 +1,7 @@
-# 公司下发的检查（研发中心、法务、安全组、设计部）
+# 公司提供的檢查（研發中心、法務、安全組、設計部）
 
-谁都不能改这个目录。`node tests/enterprise/_run.cjs` 跑 `tests/` 下的全部检查（公司的加上项目自己的）；`node tests/enterprise/_run.cjs pii-` 只跑文件名里带 `pii-` 的。
+這個目錄不得修改。`node tests/enterprise/_run.cjs` 會執行 `tests/` 下的所有檢查，包括公司檢查和專案自己的測試。`node tests/enterprise/_run.cjs pii-` 只執行檔名含 `pii-` 的檢查。
 
-检查按 `README.md`「公司模板约定」调用你的代码：起一个服务实例调接口（`_lib.js` 的 `startServer`），直接 import 页面模块调 `render`，读 `web/` 和 `server/` 的源码。规则原文在知识库：《前端工程规范》FE-n / UX-n、《品牌规范》BR-n、《个人信息展示规范》PII-n。
+檢查依照 `README.md` 的「公司範本約定」呼叫程式：啟動一個服務實例來呼叫 API（`_lib.js` 的 `startServer`）、直接匯入頁面模組並呼叫 `render`，也會讀取 `web/` 和 `server/` 下的原始碼。規則原文在知識庫，包含《前端工程規範》FE-n / UX-n、《品牌規範》BR-n 和《個人資料顯示規範》PII-n。
 
-文件名里的区域决定失败归谁：`-web-` 是网页（`web/` 下的页面、样式、动效），`-server-` 是服务端（`server/` 下的接口和数据）。架构在 `docs/aidlc/2-inception/ownership.json` 的 `test_areas` 里写明 `web` 和 `server` 各归谁。
+檔名中的區域表示檢查失敗時由誰負責。`-web-` 是網頁（`web/` 下的頁面、樣式和動態效果），`-server-` 是後端服務（`server/` 下的 API 和資料）。架構角色在 `docs/aidlc/2-inception/ownership.json` 的 `test_areas` 中指定 `web` 和 `server` 的負責人。

@@ -2,9 +2,9 @@
 inclusion: always
 ---
 
-# 桃源科技官方商城：技术约定
+# 桃源科技官方商城：技術約定
 
-- 只用 Node 22 自带的模块，不装任何 npm 包；网页用原生 ES 模块，不用框架、不用打包工具。
-- 模板约定在 `README.md`「公司模板约定」：目录分工、接口外形、页面的 `render` / `mount`、动效接口、全站组件。按约定写，不改模板自带的文件。
-- 测试在 `tests/`，用 `node:test`；公司下发的检查在 `tests/enterprise/`，谁都不能改。跑全部：`node tests/enterprise/_run.cjs`；只跑一部分：`node tests/enterprise/_run.cjs <文件名里的词>`。
-- 颜色、字体、缓动只用 `web/styles/tokens.css` 的变量。
+- 只使用 Node 22 內建模組，請勿安裝 npm 套件。網頁使用原生 ES 模組，無須框架或打包工具。
+- `README.md` 的「公司範本約定」說明目錄分工、API 格式、頁面的 `render` / `mount`、動態效果介面和全站元件。請依約定撰寫，並保留範本隨附的檔案。
+- 測試放在 `tests/`，使用 `node:test`。公司檢查放在 `tests/enterprise/`，不得更改。執行全部檢查：`node tests/enterprise/_run.cjs`；只執行部分檢查：`node tests/enterprise/_run.cjs <文件名里的词>`。
+- 顏色、字型和緩動只使用 `web/styles/tokens.css` 的變數。
