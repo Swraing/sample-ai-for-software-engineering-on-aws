@@ -223,14 +223,14 @@ class Service:
         of every role of this run, a role the team file gives a model of its own included. *source* (optional) is an existing project the team
         takes over instead of the demo template; *team_name* (optional) is a ``team-*.json`` under team/."""
         if not self.started:
-            raise AppError("app 还没启动好，稍后再试", "not_started", 503)
+            raise AppError("app 尚未啟動，請稍後再試", "not_started", 503)
         async with self._creating:
             active = [r.rid for r in self.runs.values() if not r.ended]
             if active:
-                raise AppError(f"已经有一个运行在跑（{active[0]}），先停掉它", "run_active", 409)
+                raise AppError(f"已有執行中的工作（{active[0]}），請先停止", "run_active", 409)
             src = Path(source).expanduser() if source else None
             if src is not None and not src.is_dir():
-                raise AppError(f"接手的项目目录不存在：{source}", "bad_source")
+                raise AppError(f"接手的專案目錄不存在：{source}", "bad_source")
             team_file = TEAM_DIR / team_name if team_name else TEAM_FILE
             try:
                 team = await asyncio.to_thread(load_team, team_file)
@@ -240,13 +240,13 @@ class Service:
                 tmpl_file = TEAM_DIR / tmpl_name if tmpl_name else TASK_TEMPLATE_FILE
                 template = await asyncio.to_thread(tmpl_file.read_text, encoding="utf-8")
             except (OSError, ValueError) as exc:
-                raise AppError(f"读不了团队配置：{exc}", "bad_team", 500)
+                raise AppError(f"無法讀取團隊設定：{exc}", "bad_team", 500)
             if src is None and isinstance(team.get("source"), str):  # the team works on the customer's own repository
                 src = Path(team["source"]).expanduser()
                 if not src.is_dir():
-                    raise AppError(f"这个团队要改的项目不在这台电脑上：{team['source']}", "bad_source")
+                    raise AppError(f"這個團隊要改的專案不在這台電腦上：{team['source']}", "bad_source")
             if team.get("needs_source") and src is None:
-                raise AppError("这个团队要在一个已有的项目上做事：先指定项目目录（source）", "needs_source")
+                raise AppError("這個團隊需要使用既有專案：先指定專案目錄（source）", "needs_source")
             if model:
                 team = {**team, "defaults": {**team.get("defaults", {}), "model": model},
                         "roles": [{**r, "model": model} if r.get("model") else r for r in team["roles"]]}
@@ -264,8 +264,8 @@ class Service:
                 await self.refresh_crew()  # 在职 is which agents are registered now: one added a moment ago counts
                 run.leave_out_unhired(self.member_names(team["workspace"]))
             if state["standards"]:
-                run.emit("standards", "适用公司规范：" + "、".join(f"《{x['title']}》" for x in state["standards"] if x["kind"] != "data")
-                         + ("；用到的数据：" + "、".join(f"《{x['title']}》" for x in state["standards"] if x["kind"] == "data")
+                run.emit("standards", "適用公司規範：" + "、".join(f"《{x['title']}》" for x in state["standards"] if x["kind"] != "data")
+                         + ("，使用的資料：" + "、".join(f"《{x['title']}》" for x in state["standards"] if x["kind"] == "data")
                             if any(x["kind"] == "data" for x in state["standards"]) else ""))
             await run.save()
             self.runs[rid] = run
@@ -276,30 +276,30 @@ class Service:
     async def stop_run(self, rid: str) -> dict[str, Any]:
         run = self.runs.get(rid) if RID_RE.match(rid or "") else None
         if run is None:
-            raise AppError("没有这个运行", "not_found", 404)
+            raise AppError("找不到這筆執行紀錄", "not_found", 404)
         if not await run.stop():
-            raise AppError(f"运行已经结束了（{run.s['status']}）", "run_ended", 409)
+            raise AppError(f"執行已結束（{run.s['status']}）", "run_ended", 409)
         return {"ok": True, "run": rid, "status": run.s["status"]}
 
     def _run(self, rid: str) -> TeamRun:
         run = self.runs.get(rid) if RID_RE.match(rid or "") else None
         if run is None:
-            raise AppError("没有这个运行", "not_found", 404)
+            raise AppError("找不到這筆執行紀錄", "not_found", 404)
         return run
 
     async def retry(self, rid: str, roles: Any = None, note: str = "") -> dict[str, Any]:
         """重试: the failed roles of *rid* (all of them, or those named) get another round; an ended run carries on."""
         run = self._run(rid)
-        self._not_imported(run, "重试")
+        self._not_imported(run, "重試")
         if roles is not None and (not isinstance(roles, list) or not all(isinstance(r, str) for r in roles)):
-            raise AppError("roles 必须是角色名的列表", "invalid_roles")
+            raise AppError("roles 必須是角色名的清單", "invalid_roles")
         async with self._creating:
             active = [r.rid for r in self.runs.values() if not r.ended and r.rid != run.rid]
             if active:
-                raise AppError(f"已经有一个运行在跑（{active[0]}），一次只跑一个", "run_active", 409)
+                raise AppError(f"已有執行中的工作（{active[0]}），一次只能執行一項工作", "run_active", 409)
             picked = await run.retry(roles or None, note=note)
         if not picked:
-            raise AppError("没有失败的角色可以重试", "nothing_to_retry", 409)
+            raise AppError("沒有失敗的角色可以重試", "nothing_to_retry", 409)
         return {"ok": True, "run": run.rid, "roles": picked, "status": run.s["status"]}
 
     async def gate(self, rid: str, role: str, decision: str, note: str = "", delivery: Any = None,
@@ -311,17 +311,17 @@ class Service:
         spec = run.roles.get(role) or {}
         pending = bool(spec) and run.lane(role).get("gate") == "pending"
         if decision == "discuss" and pending and not note.strip():
-            raise AppError("讨论要写下你想问的或想商量的", "no_message")
+            raise AppError("請輸入要討論的問題或內容", "no_message")
         if decision == "discuss" and pending and not run.discuss_allowed(role):
-            raise AppError("这个关卡不能讨论（团队没有打开，或讨论的轮数用完了）", "no_discuss", 409)
+            raise AppError("這個關卡無法討論（團隊未啟用討論，或已用完輪數）", "no_discuss", 409)
         if decision == "approve" and pending and run.lane(role).get("overrule") and not note.strip():
-            raise AppError("审查还说要改：推翻审查结论放行要写理由（会记在签字单上）", "no_reason")
+            raise AppError("審查還說要改：推翻審查結論放行要寫理由（會記在簽核單上）", "no_reason")
         if (decision == "revise" and pending and not spec.get("writable")
                 and not team_mod.review_targets(note, run.team["roles"])
                 and not team_mod.review_targets(run.overrule_review(role), run.team["roles"])):
-            raise AppError("退回要写明打回给谁，比如「打回：前端开发 #2」", "no_target")
+            raise AppError("退回時請註明要退給誰，例如「打回：前端开发 #2」", "no_target")
         if not await run.gate(role, decision, note, delivery, answers, risk if decision == "revise" else None):
-            raise AppError("这个角色现在没有在等人批准", "not_gated", 409)
+            raise AppError("這個角色目前無須人工核准", "not_gated", 409)
         return {"ok": True, "run": run.rid, "role": role, "decision": decision, "status": run.s["status"]}
 
     async def signoff(self, rid: str, by: str, note: str = "") -> dict[str, Any]:
@@ -329,17 +329,17 @@ class Service:
         machine checks and the independent review are in, the person signs for the release)."""
         run = self._run(rid)
         if not run.ended:
-            raise AppError("运行结束以后才能签字", "run_active", 409)
+            raise AppError("執行結束以後才能簽核", "run_active", 409)
         if run.sign_block():
             raise AppError(run.sign_block(), "not_signable", 409)
         if run.s.get("signoff"):
-            raise AppError(f"已经由 {run.s['signoff']['by']} 签过了", "signed", 409)
+            raise AppError(f"已經由 {run.s['signoff']['by']} 簽過了", "signed", 409)
         t = run.s["tests"]
         run.s["signoff"] = {"by": by, "note": note, "at": self._deps.now(), "tests": f"{t['passed']}/{t['total']}"}
         pr = run.pr() or {}
         run.s["signoff"]["merged"] = await run.merge_pr()
         merged = f"PR #{pr.get('number')} 合入 main（{run.s['signoff']['merged']}）" if run.s["signoff"]["merged"] else ""
-        run.emit("signoff", f"{by} 签字放行" + (f"：{note}" if note else "") + (f"；{merged}" if merged else ""), role=None)
+        run.emit("signoff", f"{by} 簽核放行" + (f"：{note}" if note else "") + (f"；{merged}" if merged else ""), role=None)
         await run.save()
         return {"ok": True, "run": run.rid, "signoff": run.s["signoff"]}
 
@@ -348,16 +348,16 @@ class Service:
         the code and the Kiro Crew sessions stayed there, so it cannot be retried, opened in a folder or run as a site.
         *replace*: a run imported before is replaced by this record (a run of this Mac never is)."""
         if not isinstance(state, dict) or not isinstance(events, list) or not all(isinstance(e, dict) for e in events):
-            raise AppError("导入的内容要有 run（运行记录）和 events（事件列表）", "invalid_import")
+            raise AppError("匯入的內容要有 run（執行記錄）和 events（事件清單）", "invalid_import")
         rid = str(state.get("id") or "")
         if not RID_RE.match(rid):
-            raise AppError(f"运行编号不对：{rid!r}", "invalid_import")
+            raise AppError(f"執行編號不對：{rid!r}", "invalid_import")
         if state.get("status") not in team_mod.ENDED:
-            raise AppError("只能导入已经结束的运行", "invalid_import")
+            raise AppError("只能匯入已經結束的執行", "invalid_import")
         if not isinstance(state.get("lanes"), dict) or not isinstance(state.get("team"), dict):
-            raise AppError("运行记录不完整（缺 lanes 或 team）", "invalid_import")
+            raise AppError("執行記錄不完整（缺 lanes 或 team）", "invalid_import")
         if rid in self.runs and not (replace and self.runs[rid].s.get("imported")):
-            raise AppError(f"已经有这次运行了：{rid}", "exists", 409)
+            raise AppError(f"已經有這次執行了：{rid}", "exists", 409)
         state = {**state, "imported": dict(state.get("imported") or {"from": "另一台 Mac"}), "hidden": False}
         events = sorted(events, key=lambda e: int(e.get("seq") or 0))
         if events:
@@ -369,19 +369,19 @@ class Service:
         try:
             self.runs[rid] = TeamRun(state, self._deps, events[-200:])
         except Exception as exc:  # noqa: BLE001
-            raise AppError(f"运行记录读不了：{exc}", "invalid_import") from exc
+            raise AppError(f"執行記錄無法讀取：{exc}", "invalid_import") from exc
         self._events_cache.pop(rid, None)
         return {"ok": True, "run": rid, "title": state.get("title"), "events": len(events)}
 
     def _not_imported(self, run: TeamRun, what: str) -> None:
         if run.s.get("imported"):
-            raise AppError(f"这是从别的 Mac 导入的运行，只带运行记录，不能{what}", "imported", 409)
+            raise AppError(f"這是從別的 Mac 匯入的執行，只帶執行記錄，不能{what}", "imported", 409)
 
     async def hide_run(self, rid: str) -> dict[str, Any]:
         """从列表里删除: a finished run leaves the page's list; its record, code and sessions stay on disk."""
         run = self._run(rid)
         if not run.ended:
-            raise AppError("运行还在进行，先停止再删除", "run_active", 409)
+            raise AppError("執行還在進行，先停止再刪除", "run_active", 409)
         run.s["hidden"] = True
         await run.save()
         return {"ok": True, "run": run.rid}
@@ -389,29 +389,29 @@ class Service:
     def folder(self, rid: str, role: str | None = None) -> Path:
         """Where a run's code is: the run branch's worktree (everything merged), or one role's own worktree."""
         run = self._run(rid)
-        self._not_imported(run, "打开文件夹（代码在原来那台 Mac 上）")
+        self._not_imported(run, "開啟資料夾（程式碼在原本的 Mac 上）")
         if role in (None, "", "run"):
             path = run.s.get("run_wt")
         elif role in run.roles:
             path = run.lane(role).get("worktree")
         else:
-            raise AppError("没有这个角色", "not_found", 404)
+            raise AppError("沒有這個角色", "not_found", 404)
         if not path or not Path(path).is_dir():
-            raise AppError("这个文件夹还没建出来", "no_folder", 404)
+            raise AppError("尚未建立這個資料夾", "no_folder", 404)
         return Path(path)
 
     async def open_folder(self, rid: str, role: Any = None, app: Any = "finder") -> dict[str, Any]:
         """Open the folder on this Mac: in Finder, or in the Kiro IDE. Only a run's own folders, never a path from
         the request."""
         if role is not None and not isinstance(role, str):
-            raise AppError("role 必须是角色名", "invalid_role")
+            raise AppError("role 必須是角色名", "invalid_role")
         if app not in ("finder", "kiro"):
             raise AppError("app 只能是 finder 或 kiro", "invalid_app")
         path = self.folder(rid, role)
         cmd = ["/usr/bin/open", str(path)] if app == "finder" else ["/usr/bin/open", "-a", "Kiro", str(path)]
         rc = await self._opener(cmd)
         if rc not in (0, None):
-            raise AppError("打不开：" + ("没装 Kiro" if app == "kiro" else "open 命令失败"), "open_failed", 502)
+            raise AppError("無法開啟：" + ("未安裝 Kiro" if app == "kiro" else "open 指令失敗"), "open_failed", 502)
         return {"ok": True, "path": str(path), "app": app}
 
     async def events(self, rid: str) -> dict[str, Any]:
@@ -425,7 +425,7 @@ class Service:
 
     async def file_view(self, rid: str, role: str, path: Any, view: str) -> dict[str, Any]:
         run = self._run(rid)
-        self._not_imported(run, "看文件内容（代码在原来那台 Mac 上）")
+        self._not_imported(run, "查看檔案內容（程式碼在原本的 Mac 上）")
         return await outputs.file_view(run, role, path, view)
 
     def site_status(self, rid: str) -> dict[str, Any]:
@@ -433,11 +433,11 @@ class Service:
 
     async def start_site(self, rid: str) -> dict[str, Any]:
         run = self._run(rid)
-        self._not_imported(run, "打开网站（代码在原来那台 Mac 上）")
+        self._not_imported(run, "開啟網站（程式碼在原本的 Mac 上）")
         if not run.ended:
-            raise AppError("运行结束以后才能打开网站：运行中 app 要在这个目录里合并和跑测试", "run_active", 409)
+            raise AppError("執行結束後才能開啟網站。執行期間，應用程式需在該目錄合併變更及執行測試", "run_active", 409)
         if not run.s.get("base"):
-            raise AppError("这个运行还没有代码", "no_code", 409)
+            raise AppError("這次執行尚未產生程式碼", "no_code", 409)
         return await self.site.start(run.rid, Path(run.s["run_wt"]))
 
     async def stop_site(self, rid: str) -> dict[str, Any]:
@@ -473,23 +473,23 @@ class Service:
             try:
                 cfg = json.loads(await asyncio.to_thread(path.read_text, encoding="utf-8"))
             except ValueError as exc:
-                return {"ok": False, "error": f"deploy/local.json 不是合法的 JSON：{exc}"}
+                return {"ok": False, "error": f"deploy/local.json 不是有效的 JSON：{exc}"}
         elif spec.get("config_required", True):
-            return {"ok": False, "error": "没有 deploy/local.json（要写明 port 和 health）"}
+            return {"ok": False, "error": "沒有 deploy/local.json（要寫明 port 和 health）"}
         port = cfg.get("port", spec.get("port", 8080))
         health = cfg.get("health", spec.get("health", "/"))
         if not isinstance(port, int) or not 1024 <= port <= 65535:
-            return {"ok": False, "error": f"deploy/local.json 的 port 要是 1024 到 65535 的整数：{port!r}"}
+            return {"ok": False, "error": f"deploy/local.json 的 port 要是 1024 到 65535 的整數：{port!r}"}
         if not isinstance(health, str) or not health.startswith("/") or len(health) > 200:
-            return {"ok": False, "error": f"deploy/local.json 的 health 要是以 / 开头的路径：{health!r}"}
+            return {"ok": False, "error": f"deploy/local.json 的 health 要是以 / 開頭的路徑：{health!r}"}
         st = await self.site.start(rid, wt, port=port, ttl_s=float(spec.get("ttl_min") or 120) * 60)
         if st["state"] != "running":
-            return {"ok": False, "error": st.get("error") or "服务没起来"}
+            return {"ok": False, "error": st.get("error") or "服務尚未啟動"}
         code = await site_mod.http_status(int(st["port"]), health)
         if code != 200:
             await self.site.stop()
-            return {"ok": False, "error": f"健康检查 GET {health} 返回 {code or '没有应答'}，不是 200"}
-        note = "" if st["port"] == port else f"{port} 被占用，换成了 {st['port']}"
+            return {"ok": False, "error": f"健康檢查 GET {health} 回傳 {code or '沒有回應'}，不是 200"}
+        note = "" if st["port"] == port else f"連接埠 {port} 已被使用，改用 {st['port']}"
         return {"ok": True, "url": st["url"], "note": note}
 
 
@@ -522,7 +522,7 @@ class Service:
         try:
             done = await self.sessions.cleanup(keep)
         except Exception as exc:  # noqa: BLE001
-            raise AppError(f"清理会话失败：{exc}"[:300], "cleanup_failed", 502)
+            raise AppError(f"清理工作階段失敗：{exc}"[:300], "cleanup_failed", 502)
         return {"ok": True, **done, "kept_runs": sorted(r.rid for r in self.runs.values() if not r.ended or r.s.get("signoff"))}
 
     def board(self, rid: str | None = None) -> dict[str, Any]:
@@ -542,7 +542,7 @@ class Service:
         try:
             return await asyncio.to_thread(cto_mod.build, self.runs, self._deps.now(), events_of=self._all_events)
         except (OSError, ValueError, KeyError) as exc:
-            raise AppError(f"CTO 视图的数据读不了：{exc}"[:300], "cto_data", 500)
+            raise AppError(f"CTO 檢視的資料無法讀取：{exc}"[:300], "cto_data", 500)
 
     async def cto_flow(self, rid: str) -> dict[str, Any]:
         """交付详情: the 价值流 of one run (cto.flow): its segments, moments and numbers."""
@@ -556,7 +556,7 @@ class Service:
         try:
             return await asyncio.to_thread(cto_mod.offline, data, generated=stamp)
         except OSError as exc:
-            raise AppError(f"离线版的页面模板读不了：{exc}"[:300], "cto_offline", 500)
+            raise AppError(f"無法讀取離線版的頁面範本：{exc}"[:300], "cto_offline", 500)
 
 
 CREW_REFRESH_S = 5.0

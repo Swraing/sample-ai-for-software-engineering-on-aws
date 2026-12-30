@@ -65,14 +65,14 @@ def test_full_run_parallel_stages_merges_bounce_conflict_and_review(tmp_path):
         finish(mgr.by_role("designer"))
         await run.tick()
         assert run.lane("designer")["status"] == "merged"
-        assert any("app 替UI 设计提交了 2 个文件" in e["text"] for e in kinds(run, "committed"))
+        assert any("app 替UI 设计提交了 2 個檔案" in e["text"] for e in kinds(run, "committed"))
         assert tests.calls == 0  # nothing to test yet
 
         act(mgr.by_role("tester"), {"tests/api-signup.test.js": "//\n", "tests/web-render.test.js": "//\n"})
         finish(mgr.by_role("tester"), "2 个测试，全红")
         await run.tick()  # tester merged: backend and frontend start, ops still works; the app tests the run branch
         assert sorted(mgr.role_of(a) for a in mgr.live()) == ["backend", "frontend", "ops"]
-        assert tests.calls == 1 and kinds(run, "tests")[-1]["text"] == "测试 0/2：实现还没写，全红"
+        assert tests.calls == 1 and kinds(run, "tests")[-1]["text"] == "測試 0/2：尚未實作，全部未通過"
         assert not kinds(run, "bounce")
 
         backend1, frontend1 = mgr.by_role("backend"), mgr.by_role("frontend")
@@ -92,7 +92,7 @@ def test_full_run_parallel_stages_merges_bounce_conflict_and_review(tmp_path):
         await run.tick()  # frontend conflicts on backend/server.js: aborted, recorded, sent back
         assert [m["status"] for m in run.s["merges"] if m["role"] == "frontend"] == ["conflict"]
         assert run.s["merges"][-1]["note"] == "backend/server.js"
-        assert kinds(run, "conflict")[0]["text"] == "前端合入冲突：backend/server.js"
+        assert kinds(run, "conflict")[0]["text"] == "前端合併衝突：backend/server.js"
         [bounce] = kinds(run, "bounce")
         assert (bounce["from"], bounce["to"]) == ("run", "frontend")
         assert run.lane("frontend")["violations"] == ["backend/server.js"] and len(kinds(run, "violation")) == 1
@@ -123,7 +123,7 @@ def test_full_run_parallel_stages_merges_bounce_conflict_and_review(tmp_path):
         act(backend2, {"backend/server.js": "// v2\n"})
         finish(backend2, "名额判断改成 >=")
         await run.tick()  # backend merged, all green; the reviewer waits for the next tick
-        assert kinds(run, "tests")[-1]["text"] == "测试 2/2：全绿"
+        assert kinds(run, "tests")[-1]["text"] == "測試 2/2：全部通過"
         assert run.lane("reviewer")["status"] == "waiting"
         await run.tick()
         reviewer = mgr.by_role("reviewer")
@@ -134,8 +134,8 @@ def test_full_run_parallel_stages_merges_bounce_conflict_and_review(tmp_path):
         finish(reviewer, "可以交付")
         await run.tick()
         assert run.s["status"] == "done" and run.ended
-        assert kinds(run, "review")[0]["text"] == "审查：可以交付"
-        assert kinds(run, "run")[-1]["text"] == "运行完成：审查说可以交付"
+        assert kinds(run, "review")[0]["text"] == "審查：可以交付"
+        assert kinds(run, "run")[-1]["text"] == "執行完成：審查判定可以交付"
         assert [m["role"] + ":" + m["status"] for m in run.s["merges"]] == [
             "pm:merged", "architect:merged", "designer:merged", "tester:merged", "backend:merged", "ops:merged",
             "frontend:conflict", "frontend:merged", "backend:merged"]
@@ -184,7 +184,7 @@ def test_restart_mid_run_then_the_reviewer_saying_needs_changes_fails_the_run(tm
         await drive(again, mgr, behave)
         assert again.s["status"] == "failed" and again.lane("reviewer")["status"] == "done"
         assert again.lane("reviewer")["summary"] == "要改：后端没校验邮箱（后端）"
-        assert kinds(again, "run")[-1]["text"] == "运行结束：评审要改"
+        assert kinds(again, "run")[-1]["text"] == "執行結束：審查要求修改"
 
     asyncio.run(go())
 
@@ -218,7 +218,7 @@ def test_stop_cancels_every_live_agent(tmp_path):
         assert sorted(mgr.cancelled) == live and not mgr.live()
         assert run.s["status"] == "stopped" and run.s["ended_at"]
         assert status(run)["architect"] == "failed" and status(run)["tester"] == "waiting"
-        assert run.events[-1]["text"] == "运行已停止"
+        assert run.events[-1]["text"] == "執行已停止"
         n = len(mgr.spawned)
         await run.tick()
         assert len(mgr.spawned) == n and await run.stop() is False
@@ -267,7 +267,7 @@ def test_tests_that_cannot_run_stop_the_run_instead_of_bouncing(tmp_path):
         act(mgr.by_role("backend"), {"backend/server.js": "//\n"})
         finish(mgr.by_role("backend"))
         await run.tick()
-        assert run.s["status"] == "failed" and kinds(run, "run")[-1]["text"].startswith("运行失败：app 跑不了测试")
+        assert run.s["status"] == "failed" and kinds(run, "run")[-1]["text"].startswith("執行失敗：應用程式無法執行測試")
         assert not mgr.live() and not kinds(run, "bounce") and mgr.cancelled == [mgr.by_role("frontend").id]
 
     asyncio.run(go())
@@ -281,7 +281,7 @@ def test_refused_spawn_fails_the_lane_and_the_stuck_run(tmp_path):
         await run.tick()
         assert run.lane("pm")["status"] == "failed" and run.s["status"] == "failed"
         assert "cwd is not under any allowed root" in kinds(run, "failed")[0]["text"]
-        assert kinds(run, "run")[-1]["text"].startswith("运行失败：产品经理没做完")
+        assert kinds(run, "run")[-1]["text"].startswith("執行失敗：产品经理未完成")
 
     asyncio.run(go())
 
@@ -361,7 +361,7 @@ def test_a_fix_round_that_changes_nothing_is_not_merged_or_sent_back_again(tmp_p
         assert [a["kind"] for a in lane["attempts"]] == ["work", "fix"] and lane["stuck"] is True
         assert [m["role"] for m in run.s["merges"]].count("backend") == 1
         assert len([e for e in kinds(run, "bounce") if e["to"] == "backend"]) == 1
-        assert "后端第 2 轮没有改动：AC-6 要改的文件不归我" in [e["text"] for e in kinds(run, "failed")]
+        assert "后端第 2 轮沒有變更：AC-6 要改的文件不归我" in [e["text"] for e in kinds(run, "failed")]
         assert run.lane("reviewer")["status"] == "done" and run.s["status"] == "failed"  # the reviewer said 要改
 
     asyncio.run(go())
@@ -430,7 +430,7 @@ def test_a_test_the_implementer_says_is_wrong_goes_back_to_its_author_and_the_en
         assert any("说测试本身有问题，打回测试" in t for t in bounces), bounces
         assert seen and "这些测试是你写的" in seen[0] and "测试自身的问题，用例共用了一个服务" in seen[0]
         assert run.s["tests"]["failed"] == 0 and run.s["status"] == "done"
-        assert kinds(run, "run")[-1]["text"] == "运行完成：审查说可以交付"
+        assert kinds(run, "run")[-1]["text"] == "執行完成：審查判定可以交付"
 
     asyncio.run(go())
 
@@ -453,7 +453,7 @@ def test_a_run_that_ends_red_says_so(tmp_path):
 
         await drive(run, mgr, behave, ticks=80)
         assert run.s["status"] == "done"
-        assert kinds(run, "run")[-1]["text"] == "运行结束：审查说可以交付，但测试还有 1 项没过，交给人决定"
+        assert kinds(run, "run")[-1]["text"] == "執行結束：審查判定可以交付，但仍有 1 項測試未通過，待人工決定"
         reviewer_task = run.lane("reviewer")["attempts"][-1]["task"]
         assert "app 刚跑的测试：0/1 通过，没过的：AC-10: 用例" in reviewer_task
 
@@ -506,10 +506,10 @@ def test_the_deploy_role_runs_after_the_review_and_the_app_deploys_what_it_confi
         await drive(run, mgr, behave)
         assert order.index("reviewer") < order.index("deploy")  # the review first, and it did not end the run
         assert len(calls) == 2 and '"health"' in calls[1][1]  # the first deployment failed and went back to the role
-        assert any("部署没成功，打回部署" in e["text"] for e in kinds(run, "bounce"))
+        assert any("部署失敗，退回部署" in e["text"] for e in kinds(run, "bounce"))
         assert run.lane("deploy")["deployed"]["url"] == "http://127.0.0.1:8080/"
-        assert [e["text"] for e in kinds(run, "deployed")] == ["部署到本机：http://127.0.0.1:8080/（编排器按部署写的配置起的服务，健康检查通过）"]
-        assert run.s["status"] == "done" and kinds(run, "run")[-1]["text"] == "运行完成：审查说可以交付，已部署到本机 http://127.0.0.1:8080/"
+        assert [e["text"] for e in kinds(run, "deployed")] == ["部署到本機：http://127.0.0.1:8080/（協調程式依部署寫的設定啟動服務，健康檢查通過）"]
+        assert run.s["status"] == "done" and kinds(run, "run")[-1]["text"] == "執行完成：審查判定可以交付，已部署到本機 http://127.0.0.1:8080/"
 
     asyncio.run(go())
 
@@ -533,7 +533,7 @@ def test_nothing_red_is_deployed(tmp_path):
 
         await drive(run, mgr, behave, ticks=80)
         assert run.lane("deploy")["status"] == "waiting" and run.s["status"] == "done"
-        assert kinds(run, "run")[-1]["text"] == "运行结束：审查说可以交付，但测试还有 1 项没过，没有部署，交给人决定"
+        assert kinds(run, "run")[-1]["text"] == "執行結束：審查判定可以交付，但仍有 1 項測試未通過，尚未部署，待人工決定"
 
     asyncio.run(go())
 
@@ -726,8 +726,8 @@ def test_a_gated_review_that_still_says_needs_changes_waits_for_the_person_who_s
         await until(run, mgr, behave, overruled)
         # one round as the review said, then the rounds are used up: the person decides, the run does not end
         assert run.s["review_rounds"] == 1 and not run.ended and run.s["status"] == "gating"
-        assert kinds(run, "gate")[-1]["text"] == "等人决定上线：审查打回 1 轮后仍要改，人可以再退回一轮，或写明理由推翻审查放行"
-        assert run.lane("deploy")["status"] == "waiting" and run.sign_block() == "运行结束以后才能签字"
+        assert kinds(run, "gate")[-1]["text"] == "等人决定上线：审查打回 1 輪後仍需修改，人可以再退回一轮，或写明理由推翻审查放行"
+        assert run.lane("deploy")["status"] == "waiting" and run.sign_block() == "執行結束後才能簽核"
         assert not await run.gate("reviewer", "approve", "  ")  # overruling the review takes a reason
         assert await run.gate("reviewer", "revise", "价保按 28 万预留")  # names nobody: back to whom the review named
         assert kinds(run, "bounce")[-2]["text"] == "人在上线关卡退回：按审查意见再改一轮：价保按 28 万预留"
@@ -741,7 +741,7 @@ def test_a_gated_review_that_still_says_needs_changes_waits_for_the_person_who_s
         assert run.s["overruled"] == {"role": "reviewer", "note": "风险我担：价保按 28 万预留，活动后财务复核",
                                       "review": "要改：F-1 价保退差超过 30 万"}
         assert kinds(run, "approved")[-1]["text"] == "人推翻审查结论，批准了上线：风险我担：价保按 28 万预留，活动后财务复核"
-        assert kinds(run, "run")[-1]["text"] == "运行完成：人推翻了审查结论放行，已部署到本机 http://127.0.0.1:8080/"
+        assert kinds(run, "run")[-1]["text"] == "執行完成：人工推翻審查結論並放行，已部署到本機 http://127.0.0.1:8080/"
         board = mod("board").detail(run, mgr=mgr, scrub=str, now=1.0)
         assert board["overruled"]["note"].startswith("风险我担") and board["sign_block"] == ""
 
@@ -750,13 +750,13 @@ def test_a_gated_review_that_still_says_needs_changes_waits_for_the_person_who_s
 
 def test_only_a_run_that_delivered_can_be_signed_off(tmp_path):
     run = make_run(tmp_path, FakeManager(), team=deploy_team())
-    assert run.sign_block() == "运行结束以后才能签字"
+    assert run.sign_block() == "執行結束後才能簽核"
     run.s["status"] = "failed"
-    assert run.sign_block() == "运行失败了，没有交付，不能签字放行（可以重试失败的角色）"
+    assert run.sign_block() == "執行失敗，未交付，無法簽核放行（可重試失敗的角色）"
     run.s["status"] = "stopped"
-    assert run.sign_block() == "运行停下了，没有交付，不能签字放行"
+    assert run.sign_block() == "執行已停止，未交付，無法簽核放行"
     run.s["status"], run.s["tests"]["failed"] = "done", 2
-    assert run.sign_block() == "没有部署，不能签字放行（测试还有 2 项没过）"
+    assert run.sign_block() == "尚未部署，無法簽核放行（仍有 2 項測試未通過）"
     run.lane("deploy")["deployed"] = {"url": "http://127.0.0.1:8080/", "at": 1.0}
     assert run.sign_block() == ""
     without = make_run(tmp_path / "b", FakeManager(), team=mini_team())

@@ -38,28 +38,28 @@ def build_routes(svc: Any, AppRoute: Any, *, web: Any = None, is_owner: Any = No
         body = await kit.body(request)
         requirement = body.get("requirement")
         if requirement is not None and not isinstance(requirement, str):
-            raise AppError("requirement 必须是字符串", "invalid_requirement")
+            raise AppError("requirement 必須是字串", "invalid_requirement")
         requirement = (requirement or "").strip()
         if len(requirement) > MAX_REQUIREMENT:
-            raise AppError(f"需求太长了（最多 {MAX_REQUIREMENT} 字）", "requirement_too_long")
+            raise AppError(f"需求太長了（最多 {MAX_REQUIREMENT} 字）", "requirement_too_long")
         model = body.get("model")
         if model is not None and (not isinstance(model, str) or not MODEL_RE.match(model)):
-            raise AppError("model 不是合法的模型名", "invalid_model")
+            raise AppError("model 不是有效的模型名稱", "invalid_model")
         source = body.get("source")
         if source is not None and (not isinstance(source, str) or not source.startswith(("/", "~"))):
-            raise AppError("source 必须是项目目录的绝对路径", "invalid_source")
+            raise AppError("source 必須是專案目錄的絕對路徑", "invalid_source")
         team_name = body.get("team")
         if team_name == "auto":  # 组队: the orchestrator picks the team by the requirement's keywords
             team_name = ((svc.route(requirement).get("team") or {}).get("file")) or None
         if team_name is not None and (not isinstance(team_name, str) or not re.fullmatch(r"team-[\w-]+\.json", team_name)):
-            raise AppError("team 必须是 team/ 下的 team-*.json，或者 auto", "invalid_team")
+            raise AppError("team 必須是 team/ 下的 team-*.json，或者 auto", "invalid_team")
         return kit.json({"run": await svc.create_run(requirement, model or None, source or None, team_name or None)})
 
     async def route(request: Any) -> Any:
         body = await kit.body(request)
         requirement = body.get("requirement")
         if requirement is not None and not isinstance(requirement, str):
-            raise AppError("requirement 必须是字符串", "invalid_requirement")
+            raise AppError("requirement 必須是字串", "invalid_requirement")
         return kit.json(svc.route((requirement or "")[:MAX_REQUIREMENT]))
 
     async def models(request: Any) -> Any:
@@ -75,7 +75,7 @@ def build_routes(svc: Any, AppRoute: Any, *, web: Any = None, is_owner: Any = No
         body = await kit.body(request)
         note = body.get("note")
         if note is not None and not isinstance(note, str):
-            raise AppError("note 必须是文字", "invalid_note")
+            raise AppError("note 必須是文字", "invalid_note")
         return kit.json(await svc.retry(str(request.match_info.get("rid", "")), body.get("roles"), (note or "").strip()[:4000]))
 
     async def events(request: Any) -> Any:
@@ -85,15 +85,15 @@ def build_routes(svc: Any, AppRoute: Any, *, web: Any = None, is_owner: Any = No
         body = await kit.body(request)
         role, decision, note = body.get("role"), body.get("decision"), body.get("note")
         if not isinstance(role, str) or decision not in ("approve", "revise", "discuss") or (note is not None and not isinstance(note, str)):
-            raise AppError("要写明 role、decision（approve、revise 或 discuss），note 是文字", "invalid_gate")
+            raise AppError("要寫明 role、decision（approve、revise 或 discuss），note 是文字", "invalid_gate")
         delivery, answers = body.get("delivery"), body.get("answers")
         if delivery is not None and not isinstance(delivery, dict):
-            raise AppError("delivery 是交付标签 {name, kind, size, line}", "invalid_gate")
+            raise AppError("delivery 是交付標籤 {name, kind, size, line}", "invalid_gate")
         if answers is not None and not (isinstance(answers, dict) and all(isinstance(v, dict) for v in answers.values())):
-            raise AppError("answers 是每个问题的选择 {id: {choice, text}}", "invalid_gate")
+            raise AppError("answers 是每個問題的選擇 {id: {choice, text}}", "invalid_gate")
         risk = body.get("risk")
         if risk is not None and not isinstance(risk, dict):
-            raise AppError("risk 是拦下的风险 {what, amount}（amount 以元计）", "invalid_gate")
+            raise AppError("risk 是攔下的風險 {what, amount}（amount 以元計）", "invalid_gate")
         return kit.json(await svc.gate(str(request.match_info.get("rid", "")), role, decision, (note or "").strip()[:4000],
                                        delivery, answers, risk))
 
@@ -110,7 +110,7 @@ def build_routes(svc: Any, AppRoute: Any, *, web: Any = None, is_owner: Any = No
         body = await kit.body(request)
         by, note = body.get("by"), body.get("note")
         if not isinstance(by, str) or not by.strip() or (note is not None and not isinstance(note, str)):
-            raise AppError("要写明谁签字（by），note 是文字", "invalid_signoff")
+            raise AppError("要寫明誰簽核（by），note 是文字", "invalid_signoff")
         return kit.json(await svc.signoff(str(request.match_info.get("rid", "")), by.strip()[:60], (note or "").strip()[:2000]))
 
     async def import_run(request: Any) -> Any:

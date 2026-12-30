@@ -34,12 +34,12 @@ def lang_of(path: str) -> str:
 def safe_path(path: Any) -> str:
     """A repository-relative path as the page sent it, or AppError: no absolute paths, no ``..``, no control chars."""
     if not isinstance(path, str) or not 0 < len(path) <= 400:
-        raise AppError("path 不对", "invalid_path")
+        raise AppError("path 不正確", "invalid_path")
     p = path.strip().removeprefix("./")
     if not p or p.startswith("/") or "\\" in p or any(ord(c) < 32 for c in p):
-        raise AppError("path 不对", "invalid_path")
+        raise AppError("path 不正確", "invalid_path")
     if any(part in ("", ".", "..") for part in p.split("/")):
-        raise AppError("path 不对", "invalid_path")
+        raise AppError("path 不正確", "invalid_path")
     return p
 
 
@@ -55,7 +55,7 @@ def _where(run: Any, key: str) -> tuple[Path, str | None, str | None]:
 
 def _role(run: Any, key: str) -> dict[str, Any]:
     if key != RUN and key not in run.roles:
-        raise AppError("没有这个角色", "not_found", 404)
+        raise AppError("沒有這個角色", "not_found", 404)
     return run.roles.get(key, {})
 
 
@@ -113,7 +113,7 @@ async def role_output(run: Any, key: str, *, mgr: Any, scrub: Any) -> dict[str, 
     return {
         "run": run.rid,
         "role": key,
-        "title": "整个产品" if key == RUN else role["title"],
+        "title": "整個產品" if key == RUN else role["title"],
         "emoji": "📦" if key == RUN else role.get("emoji", ""),
         "status": run.s["status"] if key == RUN else lane["status"],
         "branch": ref,
@@ -136,16 +136,16 @@ async def file_view(run: Any, key: str, path: Any, view: str) -> dict[str, Any]:
         raise AppError("view 只能是 content 或 diff", "invalid_view")
     repo, base, ref = _where(run, key)
     if not ref or not base:
-        raise AppError("这个角色还没开工", "not_started", 404)
+        raise AppError("這個角色尚未開始", "not_started", 404)
     if view == "diff":
         rc, out, _ = await gitwork.git(repo, "diff", "--no-color", "--no-renames", "--no-ext-diff", base, ref, "--", p,
                                        ok=None, locks=False)
         if rc != 0:
-            raise AppError("看不了这个文件的改动", "no_diff", 404)
+            raise AppError("無法查看這個檔案的變更", "no_diff", 404)
     else:
         rc, out, _ = await gitwork.git(repo, "show", f"{ref}:{p}", ok=None, locks=False)
         if rc != 0:
-            raise AppError("这个分支里没有这个文件（可能被删了）", "no_file", 404)
+            raise AppError("這個分支找不到該檔案（可能已刪除）", "no_file", 404)
     binary = "\x00" in out[:8000]
     return {"path": p, "view": view, "lang": "diff" if view == "diff" else lang_of(p), "binary": binary,
             "size": len(out), "truncated": len(out) > FILE_MAX, "text": "" if binary else out[:FILE_MAX]}

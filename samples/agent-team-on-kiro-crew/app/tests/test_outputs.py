@@ -44,7 +44,7 @@ def test_each_role_shows_its_task_reply_and_delivered_files(tmp_path):
         product = await outputs.role_output(run, "run", mgr=mgr, scrub=str)
         owners = {f["path"]: f["owner"] for f in product["files"]}
         assert owners["backend/server.js"] == "backend" and owners["tests/api-signup.test.js"] == "tester"
-        assert owners["frontend/styles/main.css"] == "designer" and product["title"] == "整个产品" and product["ended"]
+        assert owners["frontend/styles/main.css"] == "designer" and product["title"] == "整個產品" and product["ended"]
         assert set(owners) == {p for files in OUTPUTS.values() for p in files}
 
         view = await outputs.file_view(run, "pm", "docs/product/acceptance.md", "content")
@@ -185,7 +185,7 @@ def test_a_site_that_cannot_start_says_why(tmp_path):
         empty.mkdir()
         assert site_mod.entry_of(empty) is None
         st = await site.start("r2", empty)
-        assert st["state"] == "failed" and "找不到服务的入口" in st["error"]
+        assert st["state"] == "failed" and "找不到服務的入口" in st["error"]
 
     asyncio.run(go())
 

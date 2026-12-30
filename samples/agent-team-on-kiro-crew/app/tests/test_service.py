@@ -68,7 +68,7 @@ def test_create_board_runs_and_stop_through_the_routes(tmp_path):
             r = await call(routes, "POST", f"/runs/{rid}/stop")
             assert (r.status, r.code) == (409, "run_ended")
             r = await call(routes, "POST", f"/runs/{rid}/signoff", json_body={"by": "研发负责人"})
-            assert (r.status, r.code) == (409, "not_signable") and "运行停下了" in r.body["error"]  # nothing was delivered
+            assert (r.status, r.code) == (409, "not_signable") and "執行已停止" in r.body["error"]  # nothing was delivered
             for bad in ("r1006zzzz", "x.y"):
                 r = await call(routes, "POST", f"/runs/{bad}/stop")
                 assert (r.status, r.code) == (404, "not_found")

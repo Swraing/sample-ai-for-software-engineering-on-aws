@@ -89,7 +89,7 @@ def check(team: dict[str, Any]) -> None:
     dd = team.get("delivery_defaults")
     if dd is not None:
         if not isinstance(dd, dict):
-            raise ValueError("team.json：delivery_defaults 要写成 {kind, size, line}")
+            raise ValueError("team.json：delivery_defaults 要寫成 {kind, size, line}")
         for key, allowed in FIELDS.items():
             if key in dd and dd[key] not in allowed:
                 raise ValueError(f"team.json：delivery_defaults.{key} 只能是 {'、'.join(allowed)}")
@@ -98,9 +98,9 @@ def check(team: dict[str, Any]) -> None:
         if rel is None:
             continue
         if not isinstance(rel, str) or not rel.endswith(".json") or rel.startswith(("/", "~")) or ".." in rel.split("/"):
-            raise ValueError(f"team.json：{r.get('key')} 的 delivery 要写成运行分支里的相对路径（.json）")
+            raise ValueError(f"team.json：{r.get('key')} 的 delivery 要寫成執行分支裡的相對路徑（.json）")
         if r.get("gate") != "human":
-            raise ValueError(f"team.json：{r.get('key')} 写交付标签，它后面要有人的关卡（gate: human）")
+            raise ValueError(f"team.json：{r.get('key')} 寫交付標籤，它後面要有人的關卡（gate: human）")
 
 
 def label(d: dict[str, Any]) -> str:

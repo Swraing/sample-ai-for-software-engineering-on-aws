@@ -39,9 +39,9 @@ async def read_body(request: Any) -> dict[str, Any]:
     try:
         data = await request.json()
     except (ValueError, UnicodeDecodeError):
-        raise AppError("请求体不是合法 JSON", "invalid_json")
+        raise AppError("請求內容不是有效的 JSON", "invalid_json")
     if not isinstance(data, dict):
-        raise AppError("请求体必须是 JSON 对象", "invalid_json")
+        raise AppError("請求內容必須是 JSON 物件", "invalid_json")
     return data
 
 
